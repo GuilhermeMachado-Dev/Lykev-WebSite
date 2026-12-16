@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR" data-realm="aether">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050406">
+<title>Aether — Design System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f5cc91' d='M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0'/%3E%3C/svg%3E">
+<link rel="preload" href="eclipse.png" as="image">
+<link rel="stylesheet" href="../auralis-design-system/assets/overview/assets/css/fonts.css">
+<link rel="stylesheet" href="system.css">
+<script defer src="../aether-design-system/assets/js/webgl-stage.js"></script>
+<script defer src="../aether-design-system/assets/js/wordmark-gl.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="scene.js"></script>
+</head>
+<body class="onest_variable googleSans_variable is-overview">
+<a class="skip" href="#tipografia">Ir ao catálogo</a>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="brand" viewBox="0 0 44 44">
+    <g fill="none" stroke="currentColor" stroke-width="1.05">
+      <circle cx="22" cy="22" r="15.5"/><ellipse cx="22" cy="22" rx="21.4" ry="7.6" transform="rotate(-48 22 22)"/>
+      <path d="M22 0v44M0 22h44" opacity=".6"/>
+    </g>
+    <path fill="currentColor" stroke="none" d="M22 2Q23 21 39 22Q23 23 22 42Q21 23 5 22Q21 21 22 2"/>
+  </symbol>
+</svg>
+<div id="aether-stage" aria-hidden="true"><canvas id="aether-canvas"></canvas><div id="aether-vignette"></div></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header id="ds-nav">
+  <a href="#inicio" class="ds-brand" aria-label="Aether, início"><svg class="ds-brand-mark"><use href="#brand"/></svg>Aether</a>
+  <nav class="ds-views catalog-nav" aria-label="Seções" id="ds-menu">
+    <a class="ds-view-link is-active" href="#inicio" aria-current="location">Início</a>
+    <a class="ds-view-link" href="#tipografia">Tipografia</a>
+    <a class="ds-view-link" href="#cores">Cores</a>
+    <a class="ds-view-link" href="#componentes">Componentes</a>
+    <a class="ds-view-link" href="#icones">Ícones</a>
+    <a class="ds-view-link" href="#movimento">Movimento</a>
+  </nav>
+  <div class="ds-nav-right">
+    <button class="ae-btn-glass customize" data-open-drawer aria-haspopup="dialog" aria-label="Personalizar"><i data-icon="sliders"></i><span>Personalizar</span></button>
+    <button id="ds-burger" aria-controls="ds-menu" aria-expanded="false" aria-label="Menu de seções"><span></span><span></span></button>
+  </div>
+  <span id="progress"></span>
+</header>
+<main id="view-overview">
+  <section id="inicio" class="ov-section" aria-label="Apresentação">
+    <div class="scape" aria-hidden="true"><div class="landscape"></div><div class="flare"></div></div>
+    <div class="registration" aria-hidden="true"><i></i><i></i></div>
+    <div class="ov-hero-wrap">
+      <div class="kicker t-eyebrow-arch"><i></i>Design System<i></i></div>
+      <h1 id="hero-cascade" class="t-monument t-fade-trailing ae-cascade is-center" data-cascade-title>AETHER</h1>
+      <p class="t-lead ov-hero-sub">Luz, matéria e movimento em uma linguagem visual.</p>
+      <div class="ov-hero-actions">
+        <a href="#tipografia" class="ae-btn-aurora">Explorar sistema <i data-icon="down"></i></a>
+        <button class="ae-btn-glass" data-cinema><span class="ae-ring"></span><i data-icon="play"></i>Ver experiência</button>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <div class="scenes" role="group" aria-label="Cenas">
+        <button class="circle" data-step="-1" aria-label="Cena anterior"><i data-icon="left"></i></button>
+        <button class="circle" data-step="1" aria-label="Próxima cena"><i data-icon="right"></i></button>
+        <div class="scene-info" aria-live="polite"><span class="micro">Cena <b id="scene-no">01</b> <em>/</em> 03</span><span id="scene-name">Eclipse dourado</span></div>
+      </div>
+      <a href="#tipografia" class="scroll-cue micro">Role para explorar<span class="ae-scroll-track"><span class="ae-scroll-pulse"></span></span></a>
+      <div class="utilities"><button class="sound" aria-pressed="false"><span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Som desligado</span></button>
+        <button class="fullscreen" aria-label="Tela cheia"><i data-icon="expand"></i></button></div>
+    </div>
+  </section>
+  <section class="component-group ds-group" id="tipografia" aria-labelledby="tipografia-title">
+    <div class="chapter" data-reveal><div class="micro">01 <i></i> Fundamentos</div>
+      <h2 class="t-display t-fade-trailing" id="tipografia-title">Tipografia</h2><p>Quatro famílias para títulos, leitura, controles e dados. Selecione um estilo para consultar as medidas nesta tela. Amostras grandes são reduzidas para caber na linha.</p>
+    </div>
+    <div class="families" data-reveal id="families"></div>
+    <div class="type-tools" data-reveal><label class="field"><i data-icon="type"></i><input id="specimen" placeholder="Digite para testar a escala" aria-label="Texto de amostra" maxlength="60" autocomplete="off"></label><button class="subtle" id="reset-type"><i data-icon="reset"></i>Restaurar</button></div>
+    <div class="type-list plate" id="types" data-reveal></div>
+  </section>
+  <section class="component-group ds-group" id="cores" aria-labelledby="cores-title">
+    <div class="chapter" data-reveal><div class="micro">02 <i></i> Fundamentos</div>
+      <h2 class="t-display t-fade-trailing" id="cores-title">Cores</h2><p>Alterne a cena para comparar as paletas. Os índices de contraste usam o fundo Obsidiana ou, para as superfícies escuras, o texto Marfim.</p>
+    </div>
+    <div class="theme-line" data-reveal><div class="ds-realm-pills" role="group" aria-label="Paleta"></div><button class="subtle" data-copy-theme><i data-icon="copy"></i>Copiar CSS</button></div>
+    <div id="palette" class="ds-colors" data-reveal></div>
+    <div class="color-notes plate" data-reveal>
+      <div><h3>Gradiente Aurora</h3><div class="spectrum"></div><p>95° · Primária 0% → Acento 50% → Secundária 100%. Use em métricas grandes, filetes e reflexos.</p></div>
+      <div><h3>Superfícies e estados</h3><p>Marfim a 11% delimita superfícies e a 22% reforça bordas. Ao passar o cursor, o vidro sobe de 4,5% para 9,5%. Use a primária no foco. Controles desativados ficam a 40%.</p></div>
+      <div><h3>Contraste de texto</h3><p>Texto comum pede 4,5 ∶ 1 para AA e 7 ∶ 1 para AAA. Texto grande pede 3 ∶ 1 e 4,5 ∶ 1. Os índices das amostras valem para cores sólidas. Sobre imagens, confira o trecho mais claro.</p></div>
+    </div>
+  </section>
+  <section class="component-group ds-group" id="componentes" aria-labelledby="componentes-title">
+    <div class="chapter" data-reveal><div class="micro">03 <i></i> Interface</div>
+      <h2 class="t-display t-fade-trailing" id="componentes-title">Componentes</h2><p>Experimente os controles e abra a ficha de cada componente para ver dimensões, estados e comportamento.</p>
+    </div>
+    <div class="spec-grid" id="components"></div>
+  </section>
+  <section class="component-group ds-group" id="icones" aria-labelledby="icones-title">
+    <div class="chapter" data-reveal><div class="micro">04 <i></i> Interface</div>
+      <h2 class="t-display t-fade-trailing" id="icones-title">Ícones</h2><p>Grade de 24 unidades, traço de 1,5 e terminais redondos. Selecione um ícone para copiar seu SVG no tamanho escolhido.</p>
+    </div>
+    <div class="icon-tools" data-reveal><label class="field"><i data-icon="search"></i><input type="search" placeholder="Buscar ícone" id="search" aria-label="Buscar ícone"></label>
+      <label class="slider micro">Tamanho <input type="range" min="16" max="48" step="4" value="24" id="size"><output id="size-val">24 px</output></label></div>
+    <div id="icon-list" class="ds-icons" data-reveal></div>
+  </section>
+  <section class="component-group ds-group" id="movimento" aria-labelledby="movimento-title">
+    <div class="chapter" data-reveal><div class="micro">05 <i></i> Coreografia</div>
+      <h2 class="t-display t-fade-trailing" id="movimento-title">Movimento</h2><p>Reproduza cada gesto para observar a curva, a duração e o intervalo entre elementos.</p>
+    </div>
+    <div class="ds-springs" id="motions"></div>
+    <div class="finale plate" data-reveal><div><span class="micro">Aether WebGL</span><h3>Cinco atos de luz</h3></div><button class="ae-btn-aurora" data-cinema><i data-icon="play"></i>Ver experiência</button></div>
+  </section>
+</main>
+<footer class="colophon"><div id="wordmark">AETHER</div>
+  <div><span>Aether <span>×</span> Auralis <span>×</span> Mission IX-7</span><a class="subtle" href="#inicio">Voltar ao início <i data-icon="up"></i></a></div>
+</footer>
+<dialog id="atelier" aria-labelledby="settings-title">
+  <div class="topline"><span class="micro">Ateliê visual</span><button class="circle" data-close aria-label="Fechar"><i data-icon="close"></i></button></div>
+  <h2 id="settings-title">Personalizar</h2><p>Os ajustes se aplicam à página inteira.</p><div class="mini-sky"></div>
+  <h3 class="micro">Cena</h3><div class="ds-realm-pills" role="group" aria-label="Cena"></div>
+  <label class="setting">Brilho da atmosfera<input id="bloom" type="checkbox" role="switch" checked></label>
+  <label class="setting">Movimento ambiente<input id="animation" type="checkbox" role="switch" checked></label>
+  <label class="setting">Som ambiente<input id="audio" type="checkbox" role="switch"></label>
+  <button class="ae-btn-aurora" data-close>Concluir <i data-icon="check"></i></button>
+</dialog>
+<dialog id="theater" aria-label="Experiência Aether">
+  <div class="topline"><div class="micro" id="act"></div><button class="circle" data-close aria-label="Sair da experiência"><i data-icon="close"></i></button></div>
+  <div id="act-name" class="ae-cascade is-center" aria-live="polite"></div>
+  <div class="player"><button id="playback" class="circle" aria-label="Pausar"></button><input id="scrub" type="range" min="0" max="20" step=".05" value="0" aria-label="Tempo em segundos"><output id="time">00:00 / 00:20</output></div>
+</dialog>
+<dialog id="copy-fallback" aria-labelledby="copy-title"><div class="topline"><h3 id="copy-title">Copie o conteúdo selecionado</h3><button class="circle" data-close aria-label="Fechar"><i data-icon="close"></i></button></div><textarea readonly aria-label="Conteúdo"></textarea></dialog>
+<div class="toast" role="status"></div>
+</body>
+</html>

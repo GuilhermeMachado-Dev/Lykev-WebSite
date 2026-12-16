@@ -1,0 +1,153 @@
+/* ==========================================================================
+   AETHER DESIGN SYSTEM — TOKENS & CHROMATIC REALMS
+   A synthesis of New Era (cosmic particle glassmorphism & fluid kinetics)
+   and NOIR (architectural obsidian luxury, serif gravitas & molten gold).
+   ========================================================================== */
+
+:root {
+  /* Typography Families */
+  --font-display: 'Cinzel', 'Times New Roman', Georgia, serif;
+  --font-kinetic: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: 'Jost', 'Futura', -apple-system, sans-serif;
+  --font-ui: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Fluid Type Scale (wide -> narrow) */
+  --text-monument: clamp(44px, 7.2vw, 136px);
+  --text-display: clamp(34px, 5.2vw, 82px);
+  --text-display-sm: clamp(28px, 4.1vw, 62px);
+  --text-stat: clamp(44px, 4.8vw, 72px);
+  --text-heading: clamp(22px, 2.4vw, 40px);
+  --text-subhead: clamp(18px, 1.6vw, 24px);
+  --text-lead: clamp(15px, 1.2vw, 18px);
+  --text-body: 15px;
+  --text-body-sm: 13.5px;
+  --text-button: 12px;
+  --text-eyebrow: 10.5px;
+  --text-micro: 9.5px;
+
+  /* Base Ink & Text Neutrals (Warm Alabaster Bone x Crisp Void) */
+  --bg-void: #050406;
+  --bg-obsidian: #08070a;
+  --bg-folio: #0b090c;
+  --bg-plate: #060507;
+  --ink-bone: #f0e8dc;
+  --ink-pure: #ffffff;
+  --ink-sand: #c8beb0;
+  --ink-muted: #a69478;
+  --ink-dim: rgba(240, 232, 220, 0.45);
+  --ink-on-accent: #090705;
+
+  /* Signature Tri-Spectrum Accents (Default Realm 01: AETHER) */
+  --accent-gold: #e8b25a;
+  --accent-gold-deep: #c48836;
+  --accent-warm: #ff9482;
+  --accent-cool: #85a4ff;
+  --accent-gradient: linear-gradient(95deg, var(--accent-gold) 0%, var(--accent-warm) 50%, var(--accent-cool) 100%);
+  --accent-wipe: linear-gradient(90deg, var(--accent-gold-deep), var(--accent-gold));
+
+  /* Realm-Reactive Atmospheric Tokens */
+  --realm-ground: #050406;
+  --realm-room: #07060a;
+  --realm-folio: #0c0a0e;
+  --realm-edge: rgba(232, 178, 90, 0.46);
+  --realm-glow: rgba(232, 178, 90, 0.16);
+  --realm-glow-2: rgba(133, 164, 255, 0.14);
+  --realm-sheen: rgba(255, 228, 184, 0.085);
+
+  /* Hybrid Glass & Architectural Surfaces */
+  --surface-header: linear-gradient(180deg, rgba(240, 232, 220, 0.075), rgba(14, 13, 18, 0.45));
+  --surface-glass: rgba(240, 232, 220, 0.045);
+  --surface-glass-hover: rgba(240, 232, 220, 0.095);
+  --surface-button: rgba(18, 20, 30, 0.56);
+  --surface-button-hover: rgba(28, 30, 44, 0.72);
+  --surface-card: linear-gradient(155deg, rgba(18, 16, 24, 0.72), rgba(9, 8, 12, 0.82));
+  --surface-drawer: linear-gradient(180deg, rgba(16, 14, 18, 0.94), rgba(7, 6, 9, 0.97));
+  --surface-panel: rgba(8, 7, 11, 0.94);
+  --surface-scrim: rgba(5, 4, 6, 0.82);
+
+  /* Hairlines & Glass Borders */
+  --border-hair: rgba(240, 232, 220, 0.11);
+  --border-hair-strong: rgba(240, 232, 220, 0.22);
+  --border-gold: rgba(232, 178, 90, 0.52);
+  --border-gold-soft: rgba(232, 178, 90, 0.28);
+
+  /* Depth & Glass Shadows */
+  --shadow-glass-btn:
+    inset 0 1px 0 rgba(255, 244, 224, 0.28),
+    inset 0 -6px 18px rgba(0, 0, 0, 0.75),
+    0 12px 32px -8px rgba(0, 0, 0, 0.65);
+  --shadow-glass-btn-hover:
+    inset 0 2px 12px rgba(255, 244, 224, 0.4),
+    inset 0 -6px 18px rgba(0, 0, 0, 0.82),
+    0 16px 38px -8px rgba(0, 0, 0, 0.78);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 244, 224, 0.1),
+    0 20px 52px -22px rgba(0, 0, 0, 0.82);
+  --shadow-header:
+    inset 0 1px 0 rgba(255, 244, 224, 0.09),
+    0 22px 54px -28px rgba(0, 0, 0, 0.88);
+  --shadow-drawer:
+    -48px 0 90px -28px rgba(0, 0, 0, 0.9),
+    inset 1px 0 0 rgba(255, 236, 205, 0.06);
+
+  /* Radii (Architectural vs Celestial) */
+  --radius-sharp: 2px;
+  --radius-arch: 10px;
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+
+  /* Motion Curves & Durations */
+  --ease-ceremonial: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.32, 0.5, 1);
+  --dur-fast: 280ms;
+  --dur-med: 650ms;
+  --dur-slow: 1200ms;
+
+  /* Layout Shell */
+  --nav-h: 72px;
+  --nav-top: clamp(12px, 1.6vw, 20px);
+  --inset-x: clamp(14px, 2.8vw, 44px);
+  --card-w: clamp(240px, 76vw, 376px);
+}
+
+/* ==========================================================================
+   REALM 02: SOLSTICE — Ember & Coral Solar Corona
+   ========================================================================== */
+[data-realm="solstice"] {
+  --accent-gold: #f09545;
+  --accent-gold-deep: #c75a26;
+  --accent-warm: #ff6247;
+  --accent-cool: #ffd085;
+  --realm-ground: #080403;
+  --realm-room: #0b0604;
+  --realm-folio: #140b07;
+  --realm-edge: rgba(240, 140, 68, 0.68);
+  --realm-glow: rgba(240, 110, 48, 0.24);
+  --realm-glow-2: rgba(255, 178, 102, 0.14);
+  --realm-sheen: rgba(255, 200, 148, 0.095);
+  --border-gold: rgba(240, 149, 69, 0.58);
+  --border-gold-soft: rgba(240, 149, 69, 0.32);
+}
+
+/* ==========================================================================
+   REALM 03: ECLIPSE — Twilight Veil & Astral Cobalt
+   ========================================================================== */
+[data-realm="eclipse"] {
+  --accent-gold: #c4aee6;
+  --accent-gold-deep: #7f68b5;
+  --accent-warm: #d4a6ff;
+  --accent-cool: #6392ff;
+  --realm-ground: #040409;
+  --realm-room: #06060d;
+  --realm-folio: #0b0a12;
+  --realm-edge: rgba(188, 170, 232, 0.52);
+  --realm-glow: rgba(140, 122, 212, 0.22);
+  --realm-glow-2: rgba(88, 142, 255, 0.2);
+  --realm-sheen: rgba(215, 204, 255, 0.085);
+  --border-gold: rgba(196, 174, 230, 0.55);
+  --border-gold-soft: rgba(196, 174, 230, 0.3);
+}

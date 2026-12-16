@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050406">
+  <meta name="description" content="LYKEV — Crônicas de Talus, Volume I: O Legado de Sangue, por Guilherme Machado. Uma jornada de fantasia épica.">
+  <title>LYKEV — Crônicas de Talus | Volume I — O Legado de Sangue</title>
+
+  <!-- Favicon heráldico inline (espada alada de Talus) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050406'/%3E%3Cpath d='M16 3l2.2 7.5 6.8-2.2-5 5.4 3.5 2.3-5.8-.2L16 29l-1.7-13.2-5.8.2 3.5-2.3-5-5.4 6.8 2.2z' fill='%23e8b25a'/%3E%3C/svg%3E">
+
+  <!-- Fontes do Design System AETHERIS (CDN Google Fonts com preconnect + swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <!-- Pré-carregamento da imagem estática de fallback do quadro inicial -->
+  <link rel="preload" as="image" href="rawarch/lykev-poster.jpg">
+
+  <style>
+    @font-face{font-family:Cinzel;src:url("Assets/atelier/Cinzel.ttf") format("truetype");font-display:swap;font-weight:400 900}
+    @font-face{font-family:googleSans;src:url("Assets/auralis-design-system/assets/overview/assets/fonts/GoogleSansFlex_9pt-Regular.ttf") format("truetype");font-display:swap}
+    @font-face{font-family:"IBM Plex Mono";src:url("Assets/ix7-mission-design-system/assets/fonts/ibm-plex-mono-400.woff2") format("woff2");font-display:swap}
+    /* =========================================================================
+       1. DESIGN SYSTEM TOKENS (AETHERIS — Obsidiana, Osso Alabastro & Ouro)
+       ========================================================================= */
+    :root {
+      --prose: 'Cormorant Garamond', 'Times New Roman', serif;
+      --champagne: #edcc96;
+      --gutter: clamp(36px, 5.55vw, 155px);
+      --font-display: 'Cinzel', 'Times New Roman', Georgia, serif;
+      --font-editorial: 'Jost', googleSans, 'Futura', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Superfícies & Neutros Obsidiana */
+      --bg-void: #050406;
+      --bg-obsidian: #08070a;
+      --bg-folio: #0c0a0e;
+      --ink-bone: #f0e8dc;
+      --ink-pure: #ffffff;
+      --ink-sand: #c8beb0;
+      --ink-muted: #bbaa92;
+      --ink-dim: rgba(240, 232, 220, 0.45);
+      --ink-on-accent: #090705;
+
+      /* Espectro Cromático AETHERIS + Brasa Sanguínea de LYKEV */
+      --accent-gold: #e8b25a;
+      --accent-gold-deep: #c48836;
+      --accent-warm: #ff9482;
+      --accent-cool: #85a4ff;
+      --accent-blood: #9e2620;
+      --accent-gradient: linear-gradient(95deg, var(--accent-gold) 0%, var(--accent-warm) 52%, var(--accent-cool) 100%);
+      --accent-wipe: linear-gradient(90deg, var(--accent-gold-deep), var(--accent-gold));
+
+      /* Atmosfera & Brilhos */
+      --realm-glow: rgba(232, 178, 90, 0.17);
+      --realm-glow-2: rgba(133, 164, 255, 0.11);
+      --realm-blood-glow: rgba(158, 38, 32, 0.16);
+      --realm-sheen: rgba(255, 228, 184, 0.085);
+
+      /* Vidro Arquitetônico */
+      --surface-header: linear-gradient(180deg, rgba(240, 232, 220, 0.065), rgba(10, 9, 14, 0.58));
+      --surface-glass: rgba(240, 232, 220, 0.04);
+      --surface-glass-hover: rgba(240, 232, 220, 0.095);
+      --surface-button: rgba(15, 14, 20, 0.66);
+      --surface-button-hover: rgba(26, 22, 32, 0.84);
+      --surface-card: linear-gradient(155deg, rgba(18, 16, 22, 0.68), rgba(8, 7, 11, 0.82));
+      --surface-card-gold: linear-gradient(155deg, rgba(232, 178, 90, 0.14), rgba(20, 15, 11, 0.78));
+
+      /* Hairlines & Bordas */
+      --border-hair: rgba(240, 232, 220, 0.11);
+      --border-hair-strong: rgba(240, 232, 220, 0.22);
+      --border-gold: rgba(232, 178, 90, 0.52);
+      --border-gold-soft: rgba(232, 178, 90, 0.26);
+
+      /* Sombras & Profundidade */
+      --shadow-glass-btn:
+        inset 0 1px 0 rgba(255, 244, 224, 0.28),
+        inset 0 -6px 18px rgba(0, 0, 0, 0.78),
+        0 14px 36px -8px rgba(0, 0, 0, 0.72);
+      --shadow-glass-btn-hover:
+        inset 0 2px 12px rgba(255, 244, 224, 0.42),
+        inset 0 -6px 18px rgba(0, 0, 0, 0.84),
+        0 18px 42px -8px rgba(0, 0, 0, 0.82),
+        0 0 42px -6px rgba(232, 178, 90, 0.34);
+      --shadow-card:
+        inset 0 1px 0 rgba(255, 244, 224, 0.09),
+        0 22px 56px -24px rgba(0, 0, 0, 0.86);
+      --shadow-header:
+        inset 0 1px 0 rgba(255, 244, 224, 0.08),
+        0 20px 50px -28px rgba(0, 0, 0, 0.88);
+
+      /* Raios */
+      --radius-arch: 10px;
+      --radius-card: 16px;
+      --radius-pill: 9999px;
+
+      /* Curvas de Movimento AETHERIS */
+      --ease-ceremonial: cubic-bezier(0.2, 0.7, 0.2, 1);
+      --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);
+      --ease-spring: cubic-bezier(0.3, 1.32, 0.5, 1);
+      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Layout & Enquadramento */
+      --frame-inset: clamp(12px, 1.6vw, 24px);
+      --stage-pad-x: clamp(18px, 3vw, 48px);
+      --nav-h: 64px;
+      --scroll-track-height: 320vh;
+
+      /* Grão fílmico sutil (AETHERIS / Auralis) */
+      --grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* =========================================================================
+       2. RESET & BASE EDITORIAL
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg-void);
+      color: var(--ink-bone);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: var(--bg-void);
+      color: var(--ink-bone);
+      font-family: var(--font-editorial);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--accent-gold);
+      color: var(--ink-on-accent);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+    :where(a, button, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 16px;
+      top: -60px;
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-gold);
+      color: var(--ink-on-accent);
+      font-family: var(--font-editorial);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      transition: top 0.3s var(--ease-expo);
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* =========================================================================
+       3. BOTÕES DE AQUISIÇÃO E NAVEGAÇÃO
+       ========================================================================= */
+    .ae-btn-aurora {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      height: 52px;
+      padding: 0 10px 0 26px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-button);
+      color: var(--ink-bone);
+      font-family: var(--font-editorial);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      backdrop-filter: blur(26px) saturate(150%);
+      -webkit-backdrop-filter: blur(26px) saturate(150%);
+      box-shadow: var(--shadow-glass-btn);
+      transition:
+        transform 0.42s var(--ease-spring),
+        background-color 0.38s var(--ease-ceremonial),
+        box-shadow 0.45s var(--ease-ceremonial),
+        letter-spacing 0.45s var(--ease-ceremonial),
+        color 0.3s ease;
+    }
+    .ae-btn-aurora::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 244, 224, 0.18) 50%, transparent 70%);
+      background-size: 250% 100%;
+      background-position: 135% 0;
+      transition: background-position 1.05s var(--ease-wipe);
+      pointer-events: none;
+    }
+    .ae-btn-aurora, .ae-btn-aurora:hover {
+      isolation:isolate;
+      color:#231909;
+      background:linear-gradient(115deg,#d9b780,#f5dcb0 54%,#e3bb80);
+      box-shadow:inset 0 1px #ffedcc,0 5px 24px -12px #dfa55066;
+      font-weight:500;
+      letter-spacing:.18em;
+      padding:0 21px 0 24px;
+      gap:18px;
+    }
+    .ae-btn-aurora:hover{box-shadow:0 5px 32px -9px #dfa55085}
+    .ae-btn-aurora:hover::after { background-position: -35% 0; }
+    .ae-btn-aurora:active { transform: translateY(0) scale(0.98); }
+
+    .ae-badge{display:grid;place-items:center;transition:transform .55s var(--ease-ceremonial)}
+    .ae-badge svg{width:17px;height:17px;stroke-width:1.5}
+    .ae-btn-aurora:hover .ae-badge{transform:translate(2px,-2px)}
+    .ae-btn-aurora.is-finale{box-shadow:inset 0 1px #fff9,0 4px 42px -8px #f0ac546b}
+
+    /* Botão Secundário Vidro Fosco (AETHERIS) */
+    .ae-btn-glass {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 52px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-glass);
+      border: 1px solid var(--border-hair-strong);
+      color: var(--ink-sand);
+      font-family: var(--font-editorial);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.42s var(--ease-spring), background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    }
+    .ae-btn-glass:hover {
+      transform: translateY(-2px);
+      background: var(--surface-glass-hover);
+      border-color: var(--border-gold);
+      color: var(--ink-bone);
+    }
+    .ae-btn-glass:active { transform: translateY(0) scale(0.98); }
+
+    /* Botão Compacto Gold-Wipe da Navegação Superior */
+    .ae-nav-cta {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      height: 38px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-gold);
+      background: rgba(232, 178, 90, 0.08);
+      color: var(--ink-bone);
+      font-family: var(--font-editorial);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: color 0.45s ease, border-color 0.45s ease, transform 0.35s var(--ease-spring);
+    }
+    .ae-nav-cta .wipe {
+      position: absolute;
+      inset: 0;
+      background: var(--accent-wipe);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.65s var(--ease-wipe);
+    }
+    .ae-nav-cta > span:not(.wipe) { position: relative; z-index: 1; }
+    .ae-nav-cta .arrow {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+    .ae-nav-cta .arrow-line {
+      display: block;
+      width: 12px;
+      height: 1px;
+      background: currentColor;
+      transition: width 0.55s var(--ease-wipe);
+    }
+    .ae-nav-cta .arrow-head {
+      display: block;
+      width: 5px;
+      height: 5px;
+      margin-left: -4px;
+      border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .ae-nav-cta:hover { color: var(--ink-on-accent); border-color: var(--accent-gold); }
+    .ae-nav-cta:hover .wipe { transform: scaleX(1); }
+    .ae-nav-cta:hover .arrow-line { width: 22px; }
+
+    /* =========================================================================
+       4. ESTRUTURA DE SCROLL VIRTUAL & PALCO PINADO (APPLE-STYLE PIN)
+       ========================================================================= */
+    .lykev-scroll-track {
+      position: relative;
+      width: 100%;
+      /* Altura controlada por CSS + ajustada via JS conforme breakpoint */
+      min-height: var(--scroll-track-height);
+      background: var(--bg-void);
+    }
+
+    .lykev-hero-stage {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse 68% 62% at 50% 48%, rgba(28, 22, 18, 0.62) 0%, rgba(8, 7, 10, 0.94) 64%, #050406 100%);
+    }
+
+    /* =========================================================================
+       5. CAMADAS ATMOSFÉRICAS & COMPOSIÇÃO GEOMÉTRICA (REF.PNG × AETHERIS)
+       ========================================================================= */
+    /* Brilho indireto atmosférico atrás do livro */
+    .stage-atmosphere {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .stage-corona {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(82vmin, 780px);
+      height: min(82vmin, 780px);
+      transform: translate(-50%, -50%) scale(0.94);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 48%,
+          rgba(232, 178, 90, 0.22) 0%,
+          rgba(158, 38, 32, 0.14) 36%,
+          rgba(133, 164, 255, 0.06) 60%,
+          transparent 76%);
+      filter: blur(42px);
+      opacity: 0.85;
+      will-change: transform, opacity;
+    }
+
+    /* Anel orbital heráldico ultrafino ao fundo */
+    .stage-astrolabe{
+      position:absolute;left:50%;top:50%;
+      width:min(72svh,44vw);aspect-ratio:1;
+      transform:translate(-50%,-50%);color:#e8ba77;
+    }
+    .stage-astrolabe svg{width:100%;overflow:visible;stroke-width:.7}
+    .stage-astrolabe .jewel{fill:#ffdb9f;filter:drop-shadow(0 0 4px #ffbc56)}
+    .stage-astrolabe:before{
+      content:"";position:absolute;inset:-12%;border-radius:50%;
+      background:radial-gradient(closest-side,transparent 46%,#c094511c 72%,transparent);
+    }
+    /* Placas geométricas chanfradas em diagonal (reinterpretação direta da ref.png em Obsidiana & Ouro!) */
+    .stage-monolith-plates {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 1.1s var(--ease-soft);
+    }
+    .geo-plate {
+      position: absolute;
+      border: 1px solid rgba(232, 178, 90, 0.16);
+      border-radius: 18px;
+      transform: skewX(-18deg);
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+    .geo-plate--upper {
+      width: min(46vw, 640px);
+      height: clamp(190px, 28vh, 270px);
+      left: 50%;
+      top: 15%;
+      margin-left: min(-20vw, -250px);
+      background:
+        linear-gradient(135deg, rgba(232, 178, 90, 0.12) 0%, rgba(18, 14, 15, 0.56) 52%, rgba(158, 38, 32, 0.12) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.18), 0 32px 80px -28px rgba(0, 0, 0, 0.85);
+    }
+    .geo-plate--upper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(232, 178, 90, 0.03) 0 1px,
+        transparent 1px 16px
+      );
+    }
+    .geo-plate--lower {
+      width: min(36vw, 480px);
+      height: clamp(130px, 19vh, 185px);
+      left: 50%;
+      bottom: 18%;
+      margin-left: min(-25vw, -330px);
+      background:
+        linear-gradient(125deg, rgba(133, 164, 255, 0.08) 0%, rgba(14, 12, 18, 0.54) 55%, rgba(232, 178, 90, 0.09) 100%);
+      border-color: rgba(240, 232, 220, 0.11);
+    }
+
+    /* Marca d'água monumental vazada no plano de fundo */
+    .stage-ghost-word {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(120px, 24vw, 360px);
+      line-height: 0.82;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(240, 232, 220, 0.055);
+      white-space: nowrap;
+      will-change: transform, opacity;
+    }
+
+    /* Aura suave seguindo o cursor (desktop) */
+    .stage-cursor-aura {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 2;
+      width: 460px;
+      height: 460px;
+      margin: -230px 0 0 -230px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(232, 178, 90, 0.11), transparent 64%);
+      mix-blend-mode: screen;
+      transform: translate3d(var(--ax, 50vw), var(--ay, 50vh), 0);
+      transition: transform 0.9s var(--ease-soft);
+    }
+
+    /* Grão fílmico sutil sobre o palco */
+    .stage-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 18;
+      pointer-events: none;
+      background-image: var(--grain-svg);
+      background-size: 160px 160px;
+      mix-blend-mode: overlay;
+      opacity: 0.075;
+    }
+
+    /* Luz rasante do estúdio */
+    .stage-monolith-plates{opacity:.19}
+    .stage-ghost-word{opacity:.4; -webkit-text-stroke-color:#f5d1ac0e}
+    .lykev-hero-stage:before{
+      content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(ellipse 46% 70% at 50% 42%,#926f441c,transparent),
+        linear-gradient(126deg,transparent 25%,#f9d1a809 42%,transparent 53%);
+    }
+
+    /* =========================================================================
+       6. PROTAGONISTA CENTRAL: PALCO DO VÍDEO DO LIVRO LYKEV
+       ========================================================================= */
+    .book-stage-wrap{position:absolute;inset:0;pointer-events:none;z-index:5}
+    .book-viewport{
+      --open:0;
+      --cover-h:min(85svh,54vw);
+      --pages-h:min(74svh,35.4vw);
+      position:absolute;top:50%;left:50%;translate:-50% -50%;
+      margin:0;
+      height:calc(var(--cover-h) + var(--open) * (var(--pages-h) - var(--cover-h)));
+      aspect-ratio:16 / 9;
+      filter:contrast(1.07);
+      /* Dissolve o fundo de estúdio e preserva as pontas superiores na virada. */
+      --edge:calc(32% - var(--open)*12.5%);
+      mask-image:linear-gradient(90deg,transparent calc(var(--edge) - 9%),black var(--edge),black calc(100% - var(--edge)),transparent calc(109% - var(--edge))),
+        linear-gradient(transparent,#000 calc(9% + 11% * var(--open)),#000 calc(88% - 4% * var(--open)),transparent),
+        radial-gradient(ellipse 23% calc(33% + var(--tip,0%)) at 50% 34%,#000 70%,transparent);
+      mask-composite:intersect,add;
+    }
+
+    .book-poster-fallback,
+    .book-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .book-poster-fallback {
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.65s var(--ease-ceremonial);
+    }
+    .book-viewport.is-video-ready .book-poster-fallback {
+      opacity: 0;
+    }
+
+    .book-video {
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.55s ease;
+    }
+    .book-viewport.is-video-ready .book-video {
+      opacity: 1;
+    }
+
+    /* Indicador discreto enquanto os metadados/quadro inicial carregam */
+    .book-loader-pill {
+      position: absolute;
+      bottom: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(8, 7, 11, 0.78);
+      border: 1px solid var(--border-gold-soft);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-sand);
+      transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+    }
+    .book-loader-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      animation: pulse-dot 1.1s ease-in-out infinite alternate;
+    }
+    .book-viewport.is-video-ready .book-loader-pill,
+    .book-viewport.is-static-fallback .book-loader-pill {
+      opacity: 0;
+      visibility: hidden;
+    }
+    @keyframes pulse-dot {
+      from { opacity: 0.25; transform: scale(0.8); }
+      to   { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* =========================================================================
+       7. REGIÃO SUPERIOR: NAVEGAÇÃO MINIMALISTA
+       ========================================================================= */
+    .hero-nav{
+      position:absolute;z-index:15;top:4.4svh;left:var(--gutter);right:var(--gutter);
+      display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;
+    }
+    .nav-brand{
+      justify-self:start;display:inline-flex;align-items:center;gap:14px;
+      font:500 clamp(26px,2.3vw,45px)/1 var(--font-display);letter-spacing:.16em;
+      transition:letter-spacing .6s var(--ease-ceremonial);
+    }
+    .nav-brand:hover{letter-spacing:.19em}
+    .nav-crest{width:1.4em;color:var(--champagne);stroke-width:1.55}
+    .ae-nav-cta{height:43px;border-color:#ebce994d;background:#fff2e005;letter-spacing:.19em}
+
+    .nav-volume-tag {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-editorial);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .nav-volume-tag i {
+      display: block;
+      width: clamp(18px, 2.6vw, 40px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-gold-soft));
+    }
+    .nav-volume-tag i:last-child { transform: scaleX(-1); }
+    .nav-volume-tag b {
+      font-family: var(--font-display);
+      font-weight: 400;
+      color: var(--accent-gold);
+    }
+
+    .nav-right {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       8. CAMADA EDITORIAL ASSIMÉTRICA (ESQUERDA, DIREITA, CARDS & HEADLINE)
+       ========================================================================= */
+    .hero-editorial-layer{
+      position:absolute;inset:14% var(--gutter);z-index:10;
+      display:grid;grid-template-columns:26% 1fr 30%;align-items:center;
+      pointer-events:none;
+    }
+    .col-left,.col-right,.right-bottom-stack{display:flex;flex-direction:column;align-items:flex-start}
+    .col-left>*,.col-right>*{pointer-events:auto}
+    .editorial-kicker,.card-label,.split-kicker{
+      font:400 clamp(10px,.75vw,14px)/1.5 var(--font-editorial);
+      text-transform:uppercase;letter-spacing:.24em;color:var(--champagne);
+    }
+    .editorial-kicker{display:flex;align-items:center;gap:13px}
+    .diamond{width:6px;height:6px;rotate:45deg;border:1px solid currentColor;box-shadow:0 0 10px #e8b25a4d}
+    .editorial-quote-block{margin-top:clamp(17px,2.5svh,42px)}
+    .editorial-quote{
+      font:300 clamp(16px,1.32vw,27px)/1.58 var(--font-editorial);
+      letter-spacing:.012em;color:#e6dfd4;max-width:26ch;text-wrap:balance;
+    }
+    .editorial-quote,.card-sub,.split-author,.mobile-book-meta{margin:0}
+    .lykev-card{
+      display:flex;align-items:center;gap:1.15vw;position:relative;
+      margin-top:clamp(28px,5svh,68px);width:100%;
+      padding:clamp(16px,2.7svh,40px) 0;
+      transition:transform .5s var(--ease-ceremonial);
+    }
+    .lykev-card:before,.lykev-card:after{
+      content:"";position:absolute;inset:0 0 auto;height:1px;
+      background:linear-gradient(90deg,#ebbe7a63,transparent);
+    }
+    .lykev-card:after{top:auto;bottom:0}
+    .lykev-card svg{flex:none;width:clamp(32px,3.1vw,64px);color:var(--champagne);transition:filter .5s}
+    .lykev-card:hover svg{filter:drop-shadow(0 0 8px #efb96e80)}
+    .card-label{display:block;font-size:clamp(9px,.69vw,13px)}
+    .card-title-lg{font:500 clamp(19px,1.75vw,38px)/1.2 var(--prose);margin:.2em 0 .15em}
+    .card-sub{font:300 clamp(14px,1.04vw,20px)/1.42 var(--font-editorial);color:var(--ink-sand);letter-spacing:.045em}
+    #cta-explore{
+      margin-top:2svh;display:flex;align-items:center;gap:13px;min-height:44px;
+      font:400 clamp(10px,.74vw,14px)/1.3 var(--font-editorial);
+      color:var(--ink-bone);letter-spacing:.22em;transition:color .35s;cursor:pointer;background:none;border:0;padding:0;
+    }
+    #cta-explore svg{width:18px;color:var(--champagne);transition:translate .45s var(--ease-ceremonial)}
+    #cta-explore:hover{color:var(--champagne)}
+    #cta-explore:hover svg{translate:0 3px}
+    #cta-explore.at-end svg{rotate:180deg}
+
+    .col-right,.right-bottom-stack{align-items:flex-end;text-align:right}
+    .hero-headline{
+      font:400 min(3.68vw,7.4svh)/1.15 var(--font-display);margin:0;
+      letter-spacing:-.022em;
+    }
+    .hl-line{display:block;white-space:nowrap}
+    .hl-1{font-size:.86em;letter-spacing:.016em}
+    .hl-2{
+      margin:.04em 0 .17em;
+      font:italic 500 1.45em/1.05 var(--prose);letter-spacing:-.035em;
+      color:#e6bd80;transition:color .7s,text-shadow .7s;
+    }
+    .hero-headline.is-lit .hl-2{color:#f6d49c;text-shadow:0 0 32px #ffcd7829}
+    .split-dossier-card{
+      display:flex;align-items:center;gap:10px;
+      margin:clamp(22px,4svh,55px) 0;
+    }
+    .split-dossier-card:before{
+      content:"";width:4.5vw;height:1px;margin-right:4px;
+      background:linear-gradient(90deg,transparent,#ebbe7a85);
+    }
+    .split-author{font:400 clamp(12px,1.04vw,21px)/1.35 var(--font-display);letter-spacing:.08em}
+    .split-kicker{font-size:clamp(9px,.65vw,13px)}
+    .mobile-book-meta{display:none}
+
+    /* =========================================================================
+       9. BARRA INFERIOR DE PROGRESSO & TELEMETRIA DE LEITURA
+       ========================================================================= */
+    .stage-footer-bar {
+      position: absolute;
+      left:var(--gutter); right:var(--gutter);
+      bottom:max(3.8svh,env(safe-area-inset-bottom));
+      z-index: 14;
+      height: 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(140px, 340px) minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .scroll-hint {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .scroll-hint-track {
+      position: relative;
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: rgba(240, 232, 220, 0.2);
+      overflow: hidden;
+    }
+    .scroll-hint-track i {
+      position: absolute;
+      inset: 0;
+      width: 12px;
+      background: var(--accent-gold);
+      animation: cue-slide 2.2s var(--ease-ceremonial) infinite;
+    }
+    @keyframes cue-slide {
+      0%   { transform: translateX(-120%); opacity: 0; }
+      25%  { opacity: 1; }
+      80%  { opacity: 1; }
+      100% { transform: translateX(260%); opacity: 0; }
+    }
+    .scroll-hint b {
+      color: var(--accent-gold);
+      font-weight: 400;
+    }
+
+    /* Barra de progresso fina estilo Apple × AETHERIS */
+    .progress-rail {
+      position: relative;
+      width: 100%;
+      height: 16px;
+      display: flex;
+      align-items: center;
+    }
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 1px;
+      background: rgba(240, 232, 220, 0.16);
+    }
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      background: var(--accent-gradient);
+      box-shadow: 0 0 12px rgba(232, 178, 90, 0.55);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .progress-ticks {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .progress-ticks i {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(240, 232, 220, 0.28);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    .progress-ticks i.is-passed {
+      background: var(--accent-gold);
+      transform: scale(1.3);
+    }
+
+    .phase-readout {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .phase-readout b {
+      font-family: var(--font-display);
+      font-weight: 400;
+      color: var(--accent-gold);
+      letter-spacing: 0.22em;
+    }
+
+    /* =========================================================================
+       10. MODAL EDITORIAL DE AQUISIÇÃO (QUANDO checkoutUrl NÃO ESTÁ DEFINIDO)
+       ========================================================================= */
+    .lykev-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .lykev-modal.is-open { visibility: visible; pointer-events: auto; }
+    .lykev-modal-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 2, 5, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .lykev-modal.is-open .lykev-modal-scrim { opacity: 1; }
+    .lykev-modal-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 426px);
+      max-height: 90svh;
+      overflow:auto;
+      padding: 42px 24px 30px;
+      text-align:center;
+      border-radius: 16px;
+      background: linear-gradient(160deg, rgba(18, 15, 22, 0.96), rgba(7, 6, 10, 0.98));
+      border: 1px solid var(--border-gold-soft);
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.92), 0 0 48px -12px var(--realm-glow);
+      opacity: 0;
+      transform: translateY(18px) scale(0.95);
+      transition: opacity 0.4s ease, transform 0.55s var(--ease-spring);
+    }
+    .lykev-modal.is-open .lykev-modal-card { opacity: 1; transform: none; }
+    .lykev-modal-card .card-label{margin:0 20px 14px}
+    .lykev-modal-card h2{font:500 clamp(27px,5vw,36px)/1.16 var(--prose);margin:0 0 10px}
+    .lykev-modal-card p{font:300 16px/1.5 var(--font-editorial);color:var(--ink-sand)}
+    .lykev-modal-card .sale-note{margin:20px 0;padding-top:18px;border-top:1px solid var(--border-hair)}
+    .lykev-modal-card .ae-btn-glass{height:44px;padding:0 21px;font-size:10px}
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hair);
+      display: grid;
+      place-items: center;
+      color: var(--ink-sand);
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+    .modal-close:hover { border-color: var(--border-gold); color: var(--accent-gold); }
+    .modal-close span {
+      position: absolute;
+      width: 14px;
+      height: 1px;
+      background: currentColor;
+    }
+    .modal-close span:first-child { transform: rotate(45deg); }
+    .modal-close span:last-child { transform: rotate(-45deg); }
+
+    /* =========================================================================
+       11. RESPONSIVIDADE INTENCIONAL (NOTEBOOK · TABLET · MOBILE)
+       ========================================================================= */
+    @media(max-width:1160px){
+      :root{--gutter:4vw}
+      .hero-editorial-layer{grid-template-columns:26% 1fr 31%}
+      .editorial-kicker,.nav-volume-tag{font-size:10px;letter-spacing:.15em}
+      .ae-btn-aurora{height:46px;font-size:10px;letter-spacing:.15em;gap:10px;padding:0 17px}
+      .split-dossier-card:before{width:2.8vw}
+      .split-author{letter-spacing:.03em}
+    }
+    @media(max-width:970px){
+      .nav-volume-tag{display:none}
+      .hero-nav{display:flex;justify-content:space-between}
+      .editorial-kicker{font-size:9px;gap:7px;letter-spacing:.1em}
+      .editorial-quote{font-size:15px}
+      .card-title-lg{font-size:17px}
+      .split-dossier-card:before{display:none}
+      .phase-label,.hint-full{display:none}
+      .stage-footer-bar{grid-template-columns:auto 1fr auto}
+    }
+    @media(max-height:570px) and (orientation:landscape){
+      .hero-nav{top:4svh}
+      .nav-brand{font-size:22px}
+      .ae-nav-cta{height:36px}
+      .lykev-card{display:none}
+      .editorial-quote-block{margin-top:14px}
+      .editorial-quote{font-size:clamp(12px,1.6vw,16px)}
+      .stage-footer-bar{bottom:2svh}
+      .ae-btn-aurora{font-size:9px;height:38px;padding:0 13px}
+      .split-dossier-card{margin:3svh 0}
+      .split-author{font-size:11px}
+      .book-viewport{--cover-h:78svh;--pages-h:min(73svh,36vw)}
+    }
+    @media(max-width:760px) and (min-height:571px),(max-aspect-ratio:10/12),(max-width:600px) and (orientation:portrait){
+      :root{--gutter:5.3vw}
+      .hero-nav{display:flex;top:max(3.4svh,env(safe-area-inset-top));justify-content:center}
+      .nav-volume-tag,.phase-label,.scroll-hint b{display:none}
+      .hint-full{display:inline;letter-spacing:.09em}
+      .scroll-hint{font-size:clamp(8px,2.2vw,11px);gap:8px}
+      .scroll-hint-track{display:none}
+      .stage-footer-bar{grid-template-columns:auto 1fr auto}
+      .nav-brand{font-size:clamp(24px,6vw,38px);gap:10px}
+      .nav-right,.col-center-spacer,.editorial-quote-block,.lykev-card,#cta-explore,.stage-ghost-word,.stage-monolith-plates{display:none}
+      .hero-editorial-layer{inset:0 var(--gutter);display:block}
+      .col-left,.col-right{position:absolute;width:100%;align-items:center;translate:0 -50%}
+      .col-left{top:11.6%}
+      .editorial-kicker{font-size:clamp(9px,2.4vw,14px);letter-spacing:.21em;gap:12px}
+      .editorial-kicker .diamond{display:none}
+      .editorial-kicker:before,.editorial-kicker:after{content:"";height:1px;width:8vw;background:linear-gradient(90deg,transparent,#ebbe7a91)}
+      .editorial-kicker:after{rotate:180deg}
+      .book-viewport{top:36%;--cover-h:min(51svh,114vw);--pages-h:min(43svh,81vw)}
+      .stage-corona,.stage-astrolabe{top:36%;width:min(45svh,86vw);height:auto;aspect-ratio:1}
+      .col-right{top:74.5%}
+      .right-bottom-stack{align-items:center;text-align:center}
+      .hero-headline{font-size:min(6.1vw,3.45svh)}
+      .hl-1,.hl-2{display:inline-block}
+      .hl-2{font-size:1.45em;margin:0 0 .1em .09em}
+      .hl-3{font-size:1.3em}
+      .mobile-book-meta{display:block;font:500 clamp(16px,min(5vw,2.5svh),28px)/1.2 var(--prose);margin-top:1.8svh}
+      .split-dossier-card{margin: .7svh 0 2.4svh}
+      .split-author{font-size:clamp(10px,1.32svh,16px);letter-spacing:.1em}
+      .ae-btn-aurora{width:clamp(220px,66vw,330px);height:clamp(42px,6svh,56px);font-size:clamp(10px,1.22svh,14px);gap:15px}
+      .stage-footer-bar{bottom:max(1.65svh,env(safe-area-inset-bottom));left:var(--gutter);right:var(--gutter);gap:10px;height:30px}
+    }
+    @media(max-width:700px) and (max-height:570px) and (orientation:landscape){
+      .ae-nav-cta{height:34px;padding:0 12px;font-size:9px;letter-spacing:.1em}
+      .ae-nav-cta .arrow{display:none}
+      .editorial-kicker .diamond{display:none}
+      .editorial-kicker{letter-spacing:.04em;font-size:8px}
+      .split-author{font-size:10px;letter-spacing:.01em}
+      .split-dossier-card{gap:6px}
+      .ae-btn-aurora{letter-spacing:.095em;gap:8px;font-size:9px;padding:0 11px}
+      .hl-2{margin-bottom:.2em}
+    }
+    @media(max-height:660px) and (orientation:portrait){
+      .book-viewport{--cover-h:47svh;top:35%}
+      .stage-astrolabe,.stage-corona{top:35%}
+      .mobile-book-meta{font-size:16px;margin-top:1.1svh}
+      .col-right{top:73%}
+    }
+    /* =========================================================================
+       12. ACESSIBILIDADE: PREFERS-REDUCED-MOTION
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      :root { --scroll-track-height: 100svh; }
+      .scroll-hint-track i,
+      .book-loader-pill i { animation: none !important; }
+      #cta-explore,.stage-footer-bar{display:none}
+      .stage-cursor-aura { display: none; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#cta-primary">Ir para aquisição do Volume I</a>
+
+  <!-- =========================================================================
+       TRILHO DE ROLAGEM VIRTUAL + HERO PINADA (APPLE-STYLE PRODUCT SHOWCASE)
+       ========================================================================= -->
+  <main id="lykev-scroll-track" class="lykev-scroll-track" aria-label="Apresentação interativa do livro LYKEV — Crônicas de Talus, Volume I">
+    <section id="lykev-hero-stage" class="lykev-hero-stage" aria-labelledby="hero-headline-title">
+
+      <!-- Camada 0: Iluminação atmosférica, corona dourada e astrolábio -->
+      <div class="stage-atmosphere" aria-hidden="true">
+        <div class="stage-corona" id="stage-corona"></div>
+        <div class="stage-astrolabe" id="stage-astrolabe">
+          <svg viewBox="0 0 600 600" fill="none" stroke="currentColor" opacity=".54">
+          <circle cx="300" cy="300" r="292" opacity=".72"/>
+          <circle class="ticks" cx="300" cy="300" r="286" stroke-dasharray=".6 6.08" stroke-width="4" opacity=".62"/>
+          <circle cx="300" cy="300" r="277" opacity=".45"/>
+          <path d="M42 163A292 292 0 0 1 181 33M419 567A292 292 0 0 0 558 437M490 79A292 292 0 0 1 568 184M32 416A292 292 0 0 0 110 521"/>
+          <g id="axis"><path d="m300-3 6 11-6 11-6-11Z"/><path class="jewel" d="m300 3 2.6 5-2.6 5-2.6-5Z"/></g>
+          <use href="#axis" transform="rotate(90 300 300)"/><use href="#axis" transform="rotate(180 300 300)"/><use href="#axis" transform="rotate(270 300 300)"/>
+          <circle class="jewel" cx="104.6" cy="83" r="2.4"/><circle class="jewel" cx="495.4" cy="517" r="2.4"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Camada 1: Placas geométricas chanfradas (ref.png × AETHERIS) & marca d'água -->
+      <div class="stage-monolith-plates" aria-hidden="true">
+        <div class="geo-plate geo-plate--upper" id="geo-plate-upper"></div>
+        <div class="geo-plate geo-plate--lower" id="geo-plate-lower"></div>
+      </div>
+      <div class="stage-ghost-word" id="stage-ghost" aria-hidden="true">TALUS</div>
+
+      <!-- Camada 2: Aura suave reativa ao cursor -->
+      <div class="stage-cursor-aura" id="stage-cursor-aura" aria-hidden="true"></div>
+
+      <!-- Camada 5: PROTAGONISTA — Vídeo Scroll-Driven do Livro LYKEV -->
+      <div class="book-stage-wrap">
+        <figure class="book-viewport" id="book-viewport" aria-label="Livro LYKEV — Crônicas de Talus, Volume I: O Legado de Sangue, em rotação e folheamento interativo controlado pela rolagem">
+          <img
+            class="book-poster-fallback"
+            id="book-poster"
+            src="rawarch/lykev-poster.jpg"
+            alt="Capa do livro LYKEV — Crônicas de Talus, Volume I: O Legado de Sangue, de Guilherme Machado"
+            decoding="async"
+          >
+          <video
+            id="lykev-video"
+            class="book-video"
+            muted
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload noplaybackrate noremoteplayback"
+            aria-hidden="true"
+          >
+          </video>
+          <div class="book-loader-pill" id="book-loader" role="status" aria-live="polite">
+            <i aria-hidden="true"></i>
+            <span>Preparando edição…</span>
+          </div>
+          <figcaption class="sr-only">
+            Apresentação cinematográfica do livro LYKEV — Crônicas de Talus, Volume I: O Legado de Sangue, escrito por Guilherme Machado. Role a página para rotacionar, abrir e folhear as páginas ilustradas.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Camada 15: Navegação Superior Minimalista -->
+      <header class="hero-nav" id="hero-nav">
+
+        <a href="#lykev-scroll-track" class="nav-brand" aria-label="LYKEV — Voltar ao início da apresentação">
+          <svg class="nav-crest" viewBox="0 0 100 64" fill="none" stroke="currentColor" aria-hidden="true">
+            <defs>
+      <g id="wing">
+        <path d="M44 26C33 12 22 22 2 6c5 13 13 18 25 19M41 28C32 20 21 24 12 17m6 7q8 10 22 7M27 31q7 6 15 3M34 37l10-1M8 13q12 9 20 8M41 29q-4-1-10-1"/>
+        <path d="M38 22q-4 1 1 5M38 25q-4-1-5-6" stroke-width="1"/>
+      </g>
+      <symbol id="sigil" viewBox="0 0 100 64">
+        <use href="#wing"/><use href="#wing" transform="translate(100 0) scale(-1 1)"/>
+        <path d="M50 2l3 12-3 7-3-7zM50 19l7 10-7 31-7-31zM50 21v37M41 36l9-5 9 5M47 42l-5-3m11 3 5-3"/>
+        <path d="M44 18Q32 32 50 41Q68 32 56 18M50 24l3 5-3 4-3-4Z"/>
+      </symbol>
+            </defs>
+            <use href="#sigil"/>
+          </svg>
+          <span>LYKEV</span>
+        </a>
+
+        <div class="nav-volume-tag" aria-label="Volume I — O Legado de Sangue">
+          <i aria-hidden="true"></i>
+          <span><b>VOLUME I</b> · O LEGADO DE SANGUE</span>
+          <i aria-hidden="true"></i>
+        </div>
+
+        <div class="nav-right">
+          <button type="button" class="ae-nav-cta" data-checkout-trigger aria-label="Adquirir o Volume I de LYKEV">
+            <span class="wipe" aria-hidden="true"></span>
+            <span>ADQUIRIR VOLUME I</span>
+            <span class="arrow" aria-hidden="true">
+              <span class="arrow-line"></span>
+              <span class="arrow-head"></span>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Camada 10: Composição Editorial Assimétrica ao Redor do Livro -->
+      <div class="hero-editorial-layer">
+
+        <!-- REGIÃO ESQUERDA -->
+        <div class="col-left" id="col-left">
+          <div class="editorial-kicker" data-intro>
+            <span class="diamond" aria-hidden="true"></span>
+            <span>FANTASIA ÉPICA • VOLUME I</span>
+          </div>
+
+          <div class="editorial-quote-block" data-intro>
+            <p class="editorial-quote">
+              Em um mundo marcado pela guerra, um jovem herdeiro precisa descobrir o verdadeiro peso de seu legado.
+            </p>
+          </div>
+
+          <article class="lykev-card lykev-card--volume" data-intro data-card-tilt>
+            <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+        <path d="M27 45C21 39 12 42 3 39V14l4 1M27 45c6-6 15-3 24-6V14l-4 1M27 19C23 12 13 14 7 10v25c6 4 16 1 20 8 4-7 14-4 20-8V10c-6 4-16 2-20 9v24"/>
+        <path d="M11 17c5 2 9 1 13 5m-13 0c5 2 9 1 13 5m-13 0c5 2 9 1 13 5m19-15c-5 2-9 1-13 5m13 0c-5 2-9 1-13 5m13 0c-5 2-9 1-13 5M22 43q5 7 10 0"/>
+        <path d="M27 2l1.6 4.5L33 8l-4.4 1.5L27 14l-1.6-4.5L21 8l4.4-1.5Z" fill="currentColor" stroke-width=".5"/>
+            </svg>
+            <div>
+              <span class="card-label">Volume I</span>
+              <h2 class="card-title-lg">O Legado de Sangue</h2>
+              <p class="card-sub">Crônicas de Talus</p>
+            </div>
+          </article>
+          <button type="button" id="cta-explore" data-intro>
+            <span>EXPLORE A OBRA</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg>
+          </button>
+        </div>
+
+        <!-- ESPAÇO CENTRAL LIVRE PARA O LIVRO -->
+        <div class="col-center-spacer" aria-hidden="true"></div>
+
+        <!-- REGIÃO DIREITA -->
+        <div class="col-right" id="col-right">
+          <!-- Título, autoria e aquisição -->
+          <div class="right-bottom-stack">
+            <h1 class="hero-headline" id="hero-headline-title" data-intro>
+              <span class="hl-line hl-1" id="hl-1">UM NOME.</span>
+              <span class="hl-line hl-2" id="hl-2">Um legado.</span>
+              <span class="hl-line hl-3" id="hl-3">UM DESTINO.</span>
+            </h1>
+
+            <p class="mobile-book-meta">O Legado de Sangue · Crônicas de Talus</p>
+            <aside class="split-dossier-card" data-intro>
+              <span class="split-kicker">Por</span><p class="split-author">Guilherme Machado</p>
+            </aside>
+            <div class="cta-cluster" data-intro>
+              <button type="button" class="ae-btn-aurora" id="cta-primary" data-checkout-trigger data-magnetic aria-label="Adquirir o Volume I de LYKEV">
+                <span>ADQUIRIR O VOLUME I</span>
+                <span class="ae-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M7 17L17 7M17 7H7M17 7v10"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camada 14: Barra Inferior de Progresso & Indicador de Rolagem -->
+      <footer class="stage-footer-bar" aria-label="Progresso da apresentação">
+        <div class="scroll-hint" id="scroll-hint">
+          <span class="scroll-hint-track" aria-hidden="true"><i></i></span>
+          <span class="hint-full" id="scroll-hint-text">ROLE PARA FOLHEAR</span>
+          <b id="scroll-pct">00%</b>
+        </div>
+
+        <div class="progress-rail" role="progressbar" aria-label="Progresso da apresentação do livro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-aria">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-ticks" id="progress-ticks" aria-hidden="true">
+            <i class="is-passed"></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+
+        <div class="phase-readout" aria-live="polite">
+          <span class="phase-label" id="phase-label">APRESENTAÇÃO</span>
+          <b id="phase-roman">I / IV</b>
+        </div>
+      </footer>
+
+      <!-- Camada 18: Grão fílmico sutil -->
+      <div class="stage-grain" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       MODAL EDITORIAL DE AQUISIÇÃO (FALLBACK QUANDO checkoutUrl ESTÁ VAZIO)
+       ========================================================================= -->
+  <div class="lykev-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="lykev-modal-scrim" data-modal-close></div>
+    <div class="lykev-modal-card">
+      <button type="button" class="modal-close" data-modal-close aria-label="Fechar janela de aquisição">
+        <span></span><span></span>
+      </button>
+
+      <span class="card-label">LYKEV · Volume I</span>
+      <h2 id="modal-title">O Legado de Sangue</h2>
+      <p>Crônicas de Talus<br>Guilherme Machado</p>
+      <p class="sale-note">O link de compra ainda não foi publicado nesta página.</p>
+      <button type="button" class="ae-btn-glass" data-modal-close>Voltar à obra</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       DEPENDÊNCIAS CDN (GSAP 3.13.0 + ScrollTrigger 3.13.0 — mesma versão)
+       ========================================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    /* =========================================================================
+       CONFIGURAÇÃO CENTRALIZADA DA EXPERIÊNCIA LYKEV
+       Edite os parâmetros abaixo para personalizar checkout, vídeo e motion.
+       ========================================================================= */
+    const LYKEV_CONFIG = {
+      // Insira aqui a URL final de compra.
+      // Enquanto permanecer vazio "", o CTA abre o modal informativo de aquisição.
+      checkoutUrl: "",
+      checkoutOpenInNewTab: true,
+
+      // Fontes de vídeo (prioridade para versão all-keyframe otimizada para scrubbing)
+      video: {
+        primarySrc: "rawarch/LivroLykev.scrub.mp4",
+        fallbackSrc: "rawarch/LivroLykev.mp4",
+        posterSrc: "rawarch/lykev-poster.jpg",
+        endTrimSeconds: 0.0208,     // Evita tela preta no último timestamp do decoder
+        lerpFactor: 0.16,           // Suavização da interpolação do tempo do vídeo (0.10–0.28)
+        seekThreshold: 0.008        // Mínima variação em segundos antes de disparar novo seek
+      },
+
+      // Extensão virtual da área de rolagem por dispositivo (em vh)
+      scrollDistanceVh: {
+        desktop: 320,
+        tablet: 280,
+        mobile: 260
+      },
+
+      // Breakpoints de adaptação responsiva (px)
+      breakpoints: {
+        mobile: 640,
+        tablet: 920
+      },
+
+      // Intensidade de microinterações e movimento
+      motion: {
+        parallaxStrength: 8,
+        magneticStrength: 0.105,
+        cardTiltDegrees: 3
+      },
+
+      // Fases editoriais da coreografia (0% -> 100%)
+      phases: [
+        { min: 0.00, roman: "I / IV",   label: "APRESENTAÇÃO",   hint: "ROLE PARA FOLHEAR" },
+        { min: 0.20, roman: "II / IV",  label: "O DESPERTAR",    hint: "EXPLORANDO A OBRA" },
+        { min: 0.50, roman: "III / IV", label: "AS CRÔNICAS",    hint: "FOLHEANDO TALUS" },
+        { min: 0.80, roman: "IV / IV",  label: "O LEGADO",       hint: "EDIÇÃO VOLUME I" }
+      ]
+    };
+
+    /* =========================================================================
+       MOTOR DA EXPERIÊNCIA HERO SCROLL-DRIVEN (GSAP + SCROLLTRIGGER + VIDEO)
+       ========================================================================= */
+    (function initLykevHero() {
+      "use strict";
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+      const hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+
+      // Elementos do DOM
+      const trackEl       = document.getElementById("lykev-scroll-track");
+      const stageEl       = document.getElementById("lykev-hero-stage");
+      const viewportEl    = document.getElementById("book-viewport");
+      const videoEl       = document.getElementById("lykev-video");
+      const posterEl      = document.getElementById("book-poster");
+      const coronaEl      = document.getElementById("stage-corona");
+      const astrolabeEl   = document.getElementById("stage-astrolabe");
+      const plateUpperEl  = document.getElementById("geo-plate-upper");
+      const plateLowerEl  = document.getElementById("geo-plate-lower");
+      const platesWrapEl  = document.querySelector(".stage-monolith-plates");
+      const ghostEl       = document.getElementById("stage-ghost");
+      const auraEl        = document.getElementById("stage-cursor-aura");
+      const colLeftEl     = document.getElementById("col-left");
+      const colRightEl    = document.getElementById("col-right");
+      const headlineEl    = document.getElementById("hero-headline-title");
+      const hl1El         = document.getElementById("hl-1");
+      const hl2El         = document.getElementById("hl-2");
+      const hl3El         = document.getElementById("hl-3");
+      const ctaPrimaryEl  = document.getElementById("cta-primary");
+      const ctaExploreEl  = document.getElementById("cta-explore");
+      const progressFill  = document.getElementById("progress-fill");
+      const progressAria  = document.getElementById("progress-aria");
+      const progressTicks = Array.from(document.querySelectorAll("#progress-ticks i"));
+      const scrollPctEl   = document.getElementById("scroll-pct");
+      const scrollHintTxt = document.getElementById("scroll-hint-text");
+      const phaseLabelEl  = document.getElementById("phase-label");
+      const phaseRomanEl  = document.getElementById("phase-roman");
+      const modalEl       = document.getElementById("checkout-modal");
+
+      // Estado do controlador de vídeo
+      const videoState = {
+        duration: 0,
+        ready: false,
+        failed: false,
+        targetProgress: 0,
+        smoothProgress: 0,
+        lastSeekTime: -1,
+        isSeeking: false,
+        pendingSeekTime: null
+      };
+
+      /* -----------------------------------------------------------------------
+         1. AJUSTE RESPONSIVO DA ÁREA DE ROLAGEM VIRTUAL
+         ----------------------------------------------------------------------- */
+      function applyScrollTrackHeight() {
+        if (prefersReducedMotion) {
+          document.documentElement.style.setProperty("--scroll-track-height", "100svh");
+          return;
+        }
+        const w = window.innerWidth;
+        const vh = w <= LYKEV_CONFIG.breakpoints.mobile
+          ? LYKEV_CONFIG.scrollDistanceVh.mobile
+          : w <= LYKEV_CONFIG.breakpoints.tablet
+            ? LYKEV_CONFIG.scrollDistanceVh.tablet
+            : LYKEV_CONFIG.scrollDistanceVh.desktop;
+        document.documentElement.style.setProperty("--scroll-track-height", vh + "vh");
+      }
+      applyScrollTrackHeight();
+
+      /* -----------------------------------------------------------------------
+         2. PREPARAÇÃO, METADADOS E CONTROLE EFICIENTE DO VÍDEO HTML5
+         ----------------------------------------------------------------------- */
+      function enableStaticFallback() {
+        videoState.failed = true;
+        viewportEl.classList.remove("is-video-ready");
+        viewportEl.classList.add("is-static-fallback");
+        viewportEl.style.setProperty("--open", "0");
+        if (posterEl && LYKEV_CONFIG.video.posterSrc) {
+          posterEl.src = LYKEV_CONFIG.video.posterSrc;
+        }
+      }
+
+      let seekWatchdog = 0;
+      function commitVideoSeek(timeSec) {
+        if (!videoState.ready || videoState.failed || !videoState.duration) return;
+        const maxTime = Math.max(0, videoState.duration - LYKEV_CONFIG.video.endTrimSeconds);
+        const clamped = Math.max(0, Math.min(maxTime, timeSec));
+
+        if (clamped === videoState.lastSeekTime || (clamped > 0 && clamped < maxTime && Math.abs(clamped - videoState.lastSeekTime) < LYKEV_CONFIG.video.seekThreshold)) {
+          videoState.pendingSeekTime = null;
+          return;
+        }
+
+        if (videoState.isSeeking) {
+          videoState.pendingSeekTime = clamped;
+          return;
+        }
+
+        videoState.isSeeking = true;
+        videoState.lastSeekTime = clamped;
+        clearTimeout(seekWatchdog);
+        seekWatchdog = setTimeout(function () { videoState.isSeeking = false; }, 180);
+        try {
+          videoEl.currentTime = clamped;
+        } catch (err) {
+          videoState.isSeeking = false;
+        }
+      }
+      
+      // Usa o quadro decodificado para ajustar o enquadramento, inclusive na volta.
+      function frameBook() {
+        if (!videoState.duration) return;
+        const p = videoEl.currentTime / videoState.duration;
+        const ramp = (a, b) => {
+          const t = Math.min(1, Math.max(0, (p - a)/(b - a)));
+          return t * t * (3 - 2*t);
+        };
+        const open = ramp(.11,.25) * (1 - ramp(.79,.88));
+        viewportEl.style.setProperty("--open", open.toFixed(4));
+        viewportEl.style.setProperty("--tip", (p > .18 && p < .25) ? "18%" : "0%");
+      }
+
+      function markVideoReady() {
+        if (!videoEl.duration || !isFinite(videoEl.duration)) return;
+        videoState.duration = videoEl.duration;
+        videoState.ready = true;
+        videoEl.pause();
+
+        // Garante que o primeiro quadro esteja decodificado e visível
+        const initialTime = videoState.targetProgress * videoState.duration;
+        commitVideoSeek(initialTime);
+      }
+
+      if (!prefersReducedMotion && videoEl) {
+        videoEl.pause();
+        videoEl.muted = true;
+
+        videoEl.addEventListener("loadedmetadata", markVideoReady, { once: true });
+        videoEl.addEventListener("loadeddata", function () {
+          if (!videoState.ready) markVideoReady();
+          viewportEl.classList.add("is-video-ready");
+        });
+
+        videoEl.addEventListener("seeked", function () {
+          frameBook();
+          clearTimeout(seekWatchdog);
+          videoState.isSeeking = false;
+          if (videoState.pendingSeekTime !== null) {
+            const nextTime = videoState.pendingSeekTime;
+            videoState.pendingSeekTime = null;
+            commitVideoSeek(nextTime);
+          }
+        });
+
+        // Se a fonte principal falhar, tenta o arquivo original antes do fallback estático
+        let triedFallbackSrc = false;
+        videoEl.addEventListener("error", function () {
+          if (!triedFallbackSrc) {
+            triedFallbackSrc = true;
+            videoState.ready = false;
+            videoState.isSeeking = false;
+            videoState.pendingSeekTime = null;
+            videoState.lastSeekTime = -1;
+            videoEl.src = LYKEV_CONFIG.video.fallbackSrc;
+            videoEl.load();
+          } else {
+            enableStaticFallback();
+          }
+        });
+
+        // Conecta a mídia só depois de instalar os eventos. O pôster permanece até o primeiro quadro.
+        videoEl.src = LYKEV_CONFIG.video.primarySrc;
+      } else {
+        enableStaticFallback();
+      }
+
+      /* -----------------------------------------------------------------------
+         3. ATUALIZAÇÃO DE TELEMETRIA E ESTADOS SEMÂNTICOS POR PROGRESSO (0..1)
+         ----------------------------------------------------------------------- */
+      let lastPhaseIdx = -1;
+      function updateTelemetryUI(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        const pct = Math.round(clamped * 100);
+
+        if (progressFill) progressFill.style.transform = "scaleX(" + clamped.toFixed(4) + ")";
+        if (progressAria) progressAria.setAttribute("aria-valuenow", String(pct));
+        if (scrollPctEl) scrollPctEl.textContent = String(pct).padStart(2, "0") + "%";
+
+        const tickThresholds = [0, 0.2, 0.5, 0.8, 0.99];
+        progressTicks.forEach(function (dot, i) {
+          dot.classList.toggle("is-passed", clamped >= tickThresholds[i]);
+        });
+
+        const atEnd = clamped >= .998;
+        if (ctaExploreEl && ctaExploreEl.classList.contains("at-end") !== atEnd) {
+          ctaExploreEl.classList.toggle("at-end", atEnd);
+          ctaExploreEl.querySelector("span").textContent = atEnd ? "VOLTAR À CAPA" : "EXPLORE A OBRA";
+        }
+        if (headlineEl) headlineEl.classList.toggle("is-lit", clamped >= 0.48);
+
+        // Elevação comercial sutil no CTA principal na fase final (80%–100%)
+        if (ctaPrimaryEl) ctaPrimaryEl.classList.toggle("is-finale", clamped >= 0.80);
+
+        // Fase narrativa atual
+        let phaseIdx = 0;
+        for (let i = 0; i < LYKEV_CONFIG.phases.length; i++) {
+          if (clamped >= LYKEV_CONFIG.phases[i].min) phaseIdx = i;
+        }
+        if (phaseIdx !== lastPhaseIdx) {
+          lastPhaseIdx = phaseIdx;
+          const ph = LYKEV_CONFIG.phases[phaseIdx];
+          if (phaseLabelEl) phaseLabelEl.textContent = ph.label;
+          if (phaseRomanEl) phaseRomanEl.textContent = ph.roman;
+          if (scrollHintTxt) scrollHintTxt.textContent = ph.hint;
+        }
+      }
+
+      /* -----------------------------------------------------------------------
+         4. ANIMAÇÃO DE ENTRADA + COREOGRAFIA SCROLL-DRIVEN (GSAP + SCROLLTRIGGER)
+         ----------------------------------------------------------------------- */
+      if (hasGsap && !prefersReducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 4A. Revelação cerimonial inicial (rápida e nítida — não bloqueia o livro)
+        gsap.from("#hero-nav", {
+          y: -18,
+          opacity: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          clearProps: "transform,opacity"
+        });
+        gsap.from("[data-intro]", {
+          y: 18,
+          opacity: 0,
+          duration: 0.78,
+          stagger: 0.05,
+          delay: 0.05,
+          ease: "power3.out",
+          clearProps: "transform,opacity"
+        });
+
+        // 4B. Timeline principal pinada e totalmente reversível (progresso 0 -> 1)
+        const isDesktop = () => window.innerWidth > LYKEV_CONFIG.breakpoints.tablet;
+        gsap.set([plateUpperEl, plateLowerEl], { skewX: -18 });
+
+        const scrollTl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: trackEl,
+            start: "top top",
+            end: "bottom bottom",
+            pin: stageEl,
+            scrub: true,
+            invalidateOnRefresh: true,
+            onUpdate: function (self) {
+              videoState.targetProgress = self.progress;
+              updateTelemetryUI(self.progress);
+            }
+          }
+        });
+
+        // FASE 1 (0% -> 20%): Apresentação inicial, aumento de iluminação e presença do livro
+        scrollTl
+          .to(coronaEl, { scale: 1.08, opacity: 0.94, duration: 0.20 }, 0)
+          .to(astrolabeEl, { rotation: 24, scale: 1.04, opacity: 0.85, duration: 0.20 }, 0)
+          .to(plateUpperEl, { y: -10, opacity: 0.92, duration: 0.20 }, 0)
+
+        // FASE 2 (20% -> 50%): Rotação & abertura ampla — respiro lateral para páginas 100% livres
+          .to(coronaEl, { scale: 1.22, opacity: 0.98, duration: 0.30 }, 0.20)
+          .to(astrolabeEl, { rotation: 78, scale: 1.12, opacity: 0.45, duration: 0.30 }, 0.20)
+          .to(plateUpperEl, { x: () => (isDesktop() ? -28 : 0), y: -22, opacity: 0.52, duration: 0.30 }, 0.20)
+          .to(plateLowerEl, { x: () => (isDesktop() ? 26 : 0), y: 18, opacity: 0.48, duration: 0.30 }, 0.20)
+          .to(ghostEl, { x: -34, opacity: 0.65, duration: 0.30 }, 0.20)
+          .to(colLeftEl, { x: () => (isDesktop() ? -16 : 0), opacity: () => (isDesktop() ? 0.78 : 1), duration: 0.30 }, 0.20)
+          .to(colRightEl, { x: () => (isDesktop() ? 14 : 0), duration: 0.30 }, 0.20)
+
+        // FASE 3 (50% -> 80%): Folheamento das páginas de Talus + parallax tipográfico sutil
+          .to(coronaEl, { scale: 1.16, opacity: 0.88, duration: 0.30 }, 0.50)
+          .to(astrolabeEl, { rotation: 138, scale: 1.08, opacity: 0.38, duration: 0.30 }, 0.50)
+          .to(ghostEl, { x: 24, opacity: 0.9, duration: 0.30 }, 0.50)
+          .to(hl1El, { x: () => (isDesktop() ? -8 : 0), duration: 0.30 }, 0.50)
+          .to(hl2El, { x: () => (isDesktop() ? 4 : 0), duration: 0.30 }, 0.50)
+          .to(hl3El, { x: () => (isDesktop() ? -4 : 0), duration: 0.30 }, 0.50)
+
+        // FASE 4 (80% -> 100%): Retorno à capa final, estabilização e foco comercial no CTA
+          .to(coronaEl, { scale: 1.06, opacity: 1.0, duration: 0.20 }, 0.80)
+          .to(astrolabeEl, { rotation: 180, scale: 1.0, opacity: 0.76, duration: 0.20 }, 0.80)
+          .to(plateUpperEl, { x: 0, y: 0, opacity: 0.88, duration: 0.20 }, 0.80)
+          .to(plateLowerEl, { x: 0, y: 0, opacity: 0.82, duration: 0.20 }, 0.80)
+          .to(ghostEl, { x: 0, opacity: 0.55, duration: 0.20 }, 0.80)
+          .to(colLeftEl, { x: 0, opacity: 1, duration: 0.20 }, 0.80)
+          .to(colRightEl, { x: 0, duration: 0.20 }, 0.80)
+          .to([hl1El, hl2El, hl3El], { x: 0, duration: 0.20 }, 0.80);
+
+        // 4C. Loop de interpolação suave (GSAP ticker) sincronizando o vídeo ao scroll
+        gsap.ticker.add(function () {
+          if (!videoState.ready || videoState.failed) return;
+          const diff = videoState.targetProgress - videoState.smoothProgress;
+          if (Math.abs(diff) > 0.00025) {
+            videoState.smoothProgress += diff * LYKEV_CONFIG.video.lerpFactor;
+          } else {
+            videoState.smoothProgress = videoState.targetProgress;
+          }
+          commitVideoSeek(videoState.smoothProgress * videoState.duration);
+        });
+
+        let resizeTimer = 0;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            applyScrollTrackHeight();
+            ScrollTrigger.refresh();
+          }, 160);
+        });
+      } else if (!prefersReducedMotion) {
+        // Fallback puro em JS caso o CDN do GSAP esteja indisponível
+        stageEl.style.position = "sticky";
+        stageEl.style.top = "0";
+        function syncNativeScroll() {
+          const maxScroll = Math.max(1, trackEl.scrollHeight - window.innerHeight);
+          const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+          videoState.targetProgress = p;
+          updateTelemetryUI(p);
+          if (videoState.ready) {
+            commitVideoSeek(p * videoState.duration);
+          }
+        }
+        window.addEventListener("scroll", syncNativeScroll, { passive: true });
+        syncNativeScroll();
+      } else {
+        updateTelemetryUI(0);
+      }
+
+      /* -----------------------------------------------------------------------
+         5. MICROINTERAÇÕES: AURA DE CURSOR, PARALLAX SUTIL, TILT & MAGNÉTICO
+         ----------------------------------------------------------------------- */
+      if (!prefersReducedMotion && !isCoarsePointer) {
+        const strength = LYKEV_CONFIG.motion.parallaxStrength;
+
+        window.addEventListener("pointermove", function (e) {
+          if (auraEl) {
+            auraEl.style.setProperty("--ax", e.clientX + "px");
+            auraEl.style.setProperty("--ay", e.clientY + "px");
+          }
+          const nx = (e.clientX / window.innerWidth) * 2 - 1;
+          const ny = (e.clientY / window.innerHeight) * 2 - 1;
+          if (platesWrapEl) {
+            platesWrapEl.style.transform =
+              "translate3d(" + (-nx * strength * 0.65).toFixed(1) + "px, " + (-ny * strength * 0.45).toFixed(1) + "px, 0)";
+          }
+        }, { passive: true });
+
+        // Tilt 3D discreto nos cards editoriais
+        const tiltDeg = LYKEV_CONFIG.motion.cardTiltDegrees;
+        document.querySelectorAll("[data-card-tilt]").forEach(function (card) {
+          card.addEventListener("pointermove", function (e) {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform =
+              "perspective(900px) rotateX(" + (-py * tiltDeg).toFixed(2) + "deg) rotateY(" + (px * tiltDeg).toFixed(2) + "deg)";
+          });
+          card.addEventListener("pointerleave", function () {
+            card.style.transform = "";
+          });
+        });
+
+        // Atração magnética sutil nos CTAs
+        const mag = LYKEV_CONFIG.motion.magneticStrength;
+        document.querySelectorAll("[data-magnetic]").forEach(function (btn) {
+          btn.addEventListener("pointermove", function (e) {
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - r.left - r.width / 2) * mag;
+            const dy = (e.clientY - r.top - r.height / 2) * mag - 2;
+            btn.style.transform = "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0)";
+          });
+          btn.addEventListener("pointerleave", function () {
+            btn.style.transform = "";
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         6. AÇÕES COMERCIAIS: CTA PRINCIPAL (CHECKOUT / MODAL) & EXPLORE A OBRA
+         ----------------------------------------------------------------------- */
+      let lastFocused = null;
+      function openCheckoutModal() {
+        if (!modalEl) return;
+        lastFocused = document.activeElement;
+        modalEl.classList.add("is-open");
+        modalEl.setAttribute("aria-hidden", "false");
+        trackEl.inert = true;
+        document.querySelector(".skip-link").inert = true;
+        const closeBtn = modalEl.querySelector("button[data-modal-close]");
+        if (closeBtn) setTimeout(() => closeBtn.focus(), 80);
+      }
+
+      function closeCheckoutModal() {
+        if (!modalEl || !modalEl.classList.contains("is-open")) return;
+        modalEl.classList.remove("is-open");
+        trackEl.inert = false;
+        document.querySelector(".skip-link").inert = false;
+        modalEl.setAttribute("aria-hidden", "true");
+        if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+      }
+
+      document.querySelectorAll("[data-checkout-trigger]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const url = (LYKEV_CONFIG.checkoutUrl || "").trim();
+          if (url) {
+            if (LYKEV_CONFIG.checkoutOpenInNewTab) {
+              window.open(url, "_blank", "noopener,noreferrer");
+            } else {
+              window.location.href = url;
+            }
+          } else {
+            openCheckoutModal();
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-modal-close]").forEach(function (el) {
+        el.addEventListener("click", closeCheckoutModal);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeCheckoutModal();
+        if (e.key === "Tab" && modalEl.classList.contains("is-open")) {
+          const [first,last] = modalEl.querySelectorAll("button");
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      // CTA secundário "EXPLORE A OBRA": conduz suavemente pela apresentação (0% -> 62% ou 100%)
+      if (ctaExploreEl) {
+        ctaExploreEl.addEventListener("click", function () {
+          const maxScroll = Math.max(0, trackEl.scrollHeight - window.innerHeight);
+          if (maxScroll <= 0) return;
+          const p = videoState.targetProgress;
+          const targetY = p >= .998 ? 0 : p < .55 ? maxScroll * .62 : maxScroll;
+          window.scrollTo({top:targetY, behavior:prefersReducedMotion ? "auto" : "smooth"});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

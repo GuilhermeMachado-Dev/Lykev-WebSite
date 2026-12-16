@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080608">
+  <title>LYKEV — Crônicas de Talus | O Legado de Sangue</title>
+  <meta name="description" content="Explore o primeiro volume de LYKEV — Crônicas de Talus. O Legado de Sangue, uma fantasia épica de Guilherme Machado.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23edc181' d='M16 0l4 12 12-5-5 11-8 2-3 12-3-12-8-2L0 7l12 5Z'/%3E%3C/svg%3E">
+  <link rel="preload" href="rawarch/lykev-capa.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="rawarch/talus.png" as="image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script>
+    // Configuração da vitrine. Para ativar a venda, preencha checkout com a URL da loja.
+    const LYKEV = Object.freeze({
+      checkout: "",
+      video: "rawarch/LivroLykev.scroll.mp4",
+      original: "rawarch/LivroLykev.mp4",
+      poster: "rawarch/lykev-capa.jpg",
+      fps: 24,
+      scroll: {desktop: 310, mobile: 255}, // percurso útil em svh
+      mobile: "(max-width: 760px), (max-aspect-ratio: 10/12)",
+      motion: {intensity: .75, smoothingMs: 50, parallaxPx: 6},
+      stops: [0, .285, .746, 1],
+      chapters: ["A capa", "As páginas", "O reino de Talus", "O legado"]
+    });
+  </script>
+  <style>
+    /* 01. Aetheris • Cinzel, Jost e a paleta de obsidiana, osso e ouro. */
+    @font-face{font-family:Cinzel;src:url("Assets/atelier/Cinzel.ttf") format("truetype");font-display:swap;font-weight:400 900}
+    @font-face{font-family:googleSans;src:url("Assets/auralis-design-system/assets/overview/assets/fonts/GoogleSansFlex_9pt-Regular.ttf") format("truetype");font-display:swap}
+    @font-face{font-family:"IBM Plex Mono";src:url("Assets/ix7-mission-design-system/assets/fonts/ibm-plex-mono-400.woff2") format("woff2");font-display:swap}
+    :root{
+      --font-prose:"Cormorant Garamond","Times New Roman",serif;
+      --font-display:Cinzel,"Times New Roman",Georgia,serif;
+      --font-editorial:Jost,googleSans,"Trebuchet MS",sans-serif;
+      --font-mono:"IBM Plex Mono",Consolas,monospace;
+      --bg-void:#050406; --ink-bone:#f0e8dc; --ink-sand:#c8beb0; --ink-on-accent:#090705;
+      --accent-gold:#e8b25a; --accent-gold-deep:#c48836; --gold:#eac084; --pale:#f9e3b9;
+      --border-hair:rgba(240,232,220,.11); --border-gold:rgba(232,178,90,.52);
+      --border-gold-soft:rgba(232,178,90,.28); --realm-glow:rgba(232,178,90,.16);
+      --radius-arch:10px; --radius-pill:9999px;
+      --ease-quart:cubic-bezier(.25,1,.5,1); --ease-expo:cubic-bezier(.16,1,.3,1);
+      --ease-wipe:cubic-bezier(.7,0,.2,1); --ease-spring:cubic-bezier(.3,1.32,.5,1);
+      --sx-spring-soft:cubic-bezier(.22,1,.36,1);
+      --margin:clamp(30px,5.3vw,148px);
+      --track:310svh;
+      color-scheme:dark;
+    }
+    *{box-sizing:border-box}
+    html,body,h1,p,figure,ol{margin:0;padding:0}
+    html{background:var(--bg-void);color:var(--ink-bone);-webkit-text-size-adjust:100%}
+    body{font:400 16px/1.55 var(--font-editorial);-webkit-font-smoothing:antialiased}
+    button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;-webkit-tap-highlight-color:transparent}
+    button:disabled{opacity:.34;cursor:default}
+    :focus-visible{outline:2px solid var(--pale);outline-offset:5px}
+    ::selection{background:var(--gold);color:var(--ink-on-accent)}
+    svg,img,video{display:block}
+    svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+    .defs{position:absolute;width:0;height:0;overflow:hidden}
+    [hidden]{display:none!important}
+    .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .label{font:500 clamp(10px,.78vw,14px)/1.4 var(--font-editorial);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+    .journey{height:calc(100svh + var(--track))}
+    .hero{
+      --spread:0;--depth:0;--resolve:0;--dx:0px;--dy:0px;--p:0;
+      --cx:47%;--cy:49.5%;--closed:min(84svh,54vw);--open:min(77svh,37.5vw);
+      position:sticky;top:0;isolation:isolate;height:100vh;height:100dvh;
+      overflow:hidden;background:#0d0b0b;
+    }
+    /* 02. Paisagem, luz e o astrolábio gravado em torno da capa. */
+    .world,.veil,.air,.particles,.product,.cut{position:absolute;pointer-events:none}
+    .world,.veil,.air,.particles{inset:0}
+    .world{inset:-3%;background:url("rawarch/talus.png") center 50% / cover no-repeat;
+      transform:translate3d(var(--dx),var(--dy),0) scale(calc(1 + var(--depth)*.07));
+      transition:translate 1.2s var(--sx-spring-soft);animation:dawn 2.2s var(--ease-expo) both}
+    .veil{background:
+      linear-gradient(180deg,rgba(3,3,5,.7),transparent 26%,transparent 69%,rgba(5,4,6,.46) 92%,rgba(5,4,6,.96)),
+      linear-gradient(90deg,#050407c2,#09060979 18%,transparent 35% 60%,#0604084a 77%,#050406a8),
+      radial-gradient(ellipse 70% 65% at 50% 49%,transparent 35%,#0005)}
+    .air{background:radial-gradient(ellipse 30% 50% at var(--cx) var(--cy),#efa75942,#e4853724 57%,transparent 95%);
+      opacity:calc(.94 + var(--depth)*.06);mix-blend-mode:screen}
+    .particles{width:100%;height:100%;z-index:1}
+    .astrolabe{position:absolute;pointer-events:none;left:var(--cx);top:var(--cy);
+      width:min(78svh,41vw);aspect-ratio:1;translate:-50% -50%;
+      transform:rotate(calc(var(--p)*32deg)) scale(calc(1 + var(--spread)*.075));
+      opacity:calc(1 - var(--spread)*.52);color:#efb463}
+    .astrolabe svg{width:100%;height:100%;overflow:visible;stroke-width:.75;animation:trace-in 2.2s var(--ease-quart) both}
+    .astrolabe .ticks{stroke-linecap:butt;animation:drift 200s linear infinite;transform-origin:center}
+    .astrolabe .jewel{fill:#ffd388;stroke:none;filter:drop-shadow(0 0 5px #ffa031)}
+    .product{
+      left:var(--cx);top:var(--cy);translate:-50% -50%;z-index:2;
+      height:calc(var(--closed) + (var(--open) - var(--closed))*var(--spread) - 13px); /* ~10 px na altura visível do livro */
+      aspect-ratio:16/9;transform:translateY(calc(1.5% * var(--spread)));
+      animation:materialize 1.5s var(--ease-expo) both
+    }
+    /* O vídeo mantém sua proporção original. Só o contorno do livro é opaco. */
+    .cut{inset:0}
+    .cut :is(video,img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:contrast(1.075) saturate(1.075)}
+    .cut img{clip-path:polygon(35.521% 12.222%,37.708% 10.741%,40.625% 9.444%,42.188% 9.630%,65.000% 13.704%,66.458% 82.037%,41.875% 85.741%,36.875% 85.370%)}
+    .cut video,.cut canvas,.has-frame .cut img{visibility:hidden}
+    .has-frame .cut canvas,.has-frame .cut.direct video{visibility:visible}
+    .hero.static .product{animation:none}
+    /* 03. Identidade, navegação e aquisição. */
+    .mast,.foot{position:absolute;left:var(--margin);right:var(--margin);display:flex;align-items:center;justify-content:space-between;z-index:5}
+    .mast{top:max(3.7svh,env(safe-area-inset-top));gap:clamp(22px,3vw,64px);animation:enter 1.1s var(--ease-expo) both}
+    .identity{display:flex;align-items:center;gap:clamp(18px,1.5vw,36px)}
+    .logo{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--font-display);color:#f9e8cc;line-height:1}
+    .logo strong{font-size:clamp(32px,2.58vw,58px);font-weight:500;letter-spacing:.095em;line-height:1;padding-left:.095em}
+    .logo small{font:500 clamp(8px,.62vw,12px)/1.25 var(--font-display);letter-spacing:.29em;color:var(--gold);margin-top:4px}
+    .edition{padding-left:clamp(18px,1.65vw,36px);border-left:1px solid var(--border-gold-soft);line-height:28px;white-space:nowrap;color:#deceb5}
+    .rule{height:1px;background:linear-gradient(90deg,transparent,#edbd744d 21% 79%,transparent);flex:1;position:relative;transform-origin:center;animation:rule-in 1.6s .18s var(--ease-expo) backwards}
+    .rule:before,.rule:after{content:"";position:absolute;top:-2px;width:5px;height:5px;transform:rotate(45deg);background:#dbaf6c}
+    .rule:before{left:0}.rule:after{right:0}
+    .mast .ornament{position:absolute;left:46.65%;translate:-50% 0;width:min(32vw,640px)}
+    .ae-btn-aurora{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:20px;height:clamp(46px,3.45vw,58px);padding:0 22px 0 26px;white-space:nowrap;
+      font:500 clamp(10.5px,.77vw,14px)/1 var(--font-editorial);text-transform:uppercase;letter-spacing:.19em;
+      background:linear-gradient(110deg,#e2bb83,#f7dfb7 48%,#e5c28b);color:#25190e;
+      border:1px solid #f4d6a2;border-radius:var(--radius-pill);isolation:isolate;overflow:hidden;
+      box-shadow:inset 0 1px 0 #fff6,0 3px calc(22px + 24px * var(--resolve)) -6px rgb(218 147 58 / calc(.24 + .26 * var(--resolve)));
+      transition:transform .52s var(--ease-quart),box-shadow .45s ease}
+    .ae-btn-aurora:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 32%,#fff9,transparent 68%) 130% 0/250% 100%;transition:background-position 1.1s var(--ease-wipe)}
+    .ae-btn-aurora:hover:after{background-position:-30% 0}
+    .ae-btn-aurora:hover{transform:translateY(-2px);box-shadow:0 3px 32px -7px #ffba5d6b}
+    .ae-btn-aurora:active{transform:scale(.985);transition-duration:.14s}
+    .ae-badge{display:grid;place-items:center;width:18px;aspect-ratio:1;transition:transform .55s var(--ease-quart)}
+    .ae-btn-aurora:hover .ae-badge{transform:translate(2px,-2px)}
+    .ae-badge svg{width:100%;stroke-width:1.55}
+    /* 04. Texto editorial e fichas de leitura. */
+    .intro,.statement{z-index:3;position:absolute;top:var(--cy);translate:0 -50%}
+    .intro{left:var(--margin);width:21%;max-width:480px;transform:translateX(calc(var(--spread)*-1.1vw))}
+    .kicker{display:flex;align-items:center;gap:12px;white-space:nowrap;letter-spacing:.24em}
+    .kicker i{width:4px;height:4px;rotate:45deg;background:var(--accent-gold)}
+    .t-lead{margin-top:clamp(18px,2.25svh,32px);font:300 clamp(17px,1.35vw,28px)/1.6 var(--font-editorial);
+      letter-spacing:.017em;color:#f3ecdf;text-shadow:0 2px 8px #000,0 0 26px #000;text-wrap:balance;max-width:26ch}
+    .library{display:grid;margin-top:clamp(26px,4.4svh,62px);width:min(100%,clamp(235px,19vw,400px))}
+    .sx-panel{position:relative;display:flex;align-items:center;gap:clamp(15px,1.23vw,26px);padding:clamp(15px,2svh,28px) 0;
+      text-shadow:0 2px 8px #080404;transition:transform .72s var(--sx-spring-soft)}
+    .sx-panel:before,.sx-panel:after{content:"";position:absolute;pointer-events:none;inset:0}
+    .sx-panel:before{height:1px;background:linear-gradient(90deg,#dec08c78,transparent)}
+    .sx-panel:after{opacity:0;background:radial-gradient(ellipse at var(--sx,18%) var(--sy,50%),#ffc67c16,transparent 65%);transition:opacity .5s}
+    .sx-panel:is(:hover,.lit):after{opacity:1}
+    .sx-panel .glyph{width:clamp(31px,2.6vw,56px);height:auto;color:var(--gold);stroke-width:1.25;transition:filter .45s,color .45s}
+    .sx-panel:is(:hover,.lit) .glyph{color:var(--pale);filter:drop-shadow(0 0 7px #ffbf637a)}
+    .sx-panel .label{font-size:clamp(9px,.67vw,12px);letter-spacing:.26em;display:block;margin-bottom:4px}
+    .sx-panel strong{display:block;font:500 clamp(19px,1.55vw,31px)/1.14 var(--font-prose);color:#fff3df}
+    .statement{right:var(--margin);width:30.5%;text-align:right;transform:translateX(calc(var(--spread)*1.3vw))}
+    .t-monument{font:500 min(5.48vw,9.6svh)/1.06 var(--font-prose);letter-spacing:-.032em;filter:drop-shadow(0 3px 12px #0007)}
+    .line{display:block;white-space:nowrap;transform-origin:100% center}
+    .line:nth-child(1){font-size:.88em;transform:translateX(calc(var(--spread)*-1vw))}
+    .line:nth-child(2){margin-block:.03em .075em;transform:translateX(calc(var(--spread)*-.45vw))}
+    .line:nth-child(3){font-size:1.13em;font-style:italic;color:var(--gold)}
+    .ae-ch{display:inline-block;animation:letter 1.18s var(--ease-quart) calc(.14s + var(--i)*120ms) backwards}
+    .line:last-child .ae-ch{padding:0 .08em .15em;margin:0 -.08em -.15em;background:linear-gradient(152deg,#fae5bd 10%,#eeca95 57%,#d4a363 85%);background-clip:text;color:transparent}
+    .ornament{display:flex;align-items:center;gap:16px;color:var(--gold)}
+    .ornament .rule{background:linear-gradient(90deg,transparent,#edbd7491)}
+    .ornament .rule:last-child{transform:scaleX(-1)}
+    .ornament .rule:before{display:none}
+    .crest{width:clamp(46px,3.8vw,78px);stroke-width:1.35;filter:drop-shadow(0 0 8px #e9a05342)}
+    .author{display:flex;justify-content:flex-end;align-items:center;margin-top:clamp(27px,5svh,64px);font:400 clamp(13px,1.07vw,22px)/1.5 var(--font-display);letter-spacing:.09em;color:var(--ink-bone)}
+    .author:before{content:"";width:clamp(32px,4.7vw,100px);height:1px;background:linear-gradient(90deg,transparent,#e9ba75a3);margin-right:16px}
+    .author .label{margin-right:10px;font-size:.68em;letter-spacing:.2em}
+/* 05. Navegação pela animação, sem interferir no scroll nativo. */
+    .foot{bottom:max(4.2svh,calc(env(safe-area-inset-bottom) + 14px));min-height:48px}
+    .timeline,.steps,.hint,.step,.folio{display:flex;align-items:center}
+    .timeline{gap:18px;font:400 14px/1 var(--font-display);letter-spacing:.09em}
+    .folio{gap:10px;font:400 clamp(11px,.86vw,16px)/1 var(--font-mono);letter-spacing:.1em;color:var(--ink-sand)}
+    .folio b{font-weight:400;color:var(--gold)}
+    .track{height:1px;width:clamp(76px,8vw,160px);background:#efdfc445;position:relative}
+    .track:before{content:"";position:absolute;inset:0;background:var(--gold);scale:var(--p) 1;transform-origin:left}
+    .track:after{content:"";position:absolute;top:50%;left:calc(var(--p)*100%);translate:-50% -50%;rotate:45deg;width:6px;height:6px;background:var(--gold);box-shadow:0 0 12px #ffa32a}
+    .chapter{color:#e7d8c6;font:300 clamp(13px,.99vw,18px)/1.3 var(--font-editorial);letter-spacing:.075em}
+    .steps{gap:10px}
+    .step{width:clamp(44px,3.15vw,56px);aspect-ratio:1;justify-content:center;
+      border:1px solid #edd2a651;background:#0a07094d;border-radius:50%;transition:background .4s,border-color .4s,transform .42s var(--ease-spring)}
+    .step svg{width:46%;stroke-width:1.15}
+    .step:not(:disabled):hover{border-color:var(--gold);transform:scale(1.08);background:var(--realm-glow)}
+    .step:active{scale:.95}
+    .hint{position:absolute;left:50%;translate:-50% 0;gap:13px;white-space:nowrap;height:44px;color:var(--ink-sand);transition:color .4s}
+    .hint:hover{color:var(--pale)}
+    .mouse{position:relative;border:1px solid var(--gold);width:16px;height:25px;border-radius:12px}
+    .mouse:before{content:"";width:2px;height:5px;position:absolute;left:6px;top:4px;background:var(--gold);border-radius:2px;animation:scroll-drop 2.6s var(--ease-quart) infinite}
+    .end .mouse{rotate:180deg}
+    .hint .label{color:inherit;letter-spacing:.21em}
+    .wait{position:absolute;left:50%;bottom:12%;translate:-50% 0;font-size:10px;text-align:center;z-index:4;text-shadow:0 2px 8px black}
+    .retry{padding:10px 15px;border:1px solid var(--border-gold);background:#08070acc;border-radius:40px}
+    /* Ficha de aquisição exibida até que a loja seja configurada. */
+    .sx-modal-card{color:var(--ink-bone);width:min(430px,92vw);text-align:center;
+      padding:42px 30px 32px;background:radial-gradient(ellipse at top,#37261977,transparent 60%),#0b090c;
+      border:1px solid var(--border-gold-soft);border-radius:14px;box-shadow:0 40px 120px #000a}
+    .sx-modal-card::backdrop{background:#030205b3;backdrop-filter:blur(9px)}
+    .sx-modal-card[open]{animation:dialog-in .48s var(--sx-spring-soft)}
+    .sx-modal-card h2{font:400 27px/1.2 var(--font-display);margin:12px 0}
+    .sx-modal-card p{font-size:16px;color:var(--ink-sand)}
+    .sx-modal-card .note{margin-top:22px;padding-top:20px;border-top:1px solid var(--border-hair)}
+    .sx-modal-card .crest{color:var(--gold);margin:0 auto 20px}
+    .close{position:absolute;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center}
+    .close svg{width:22px}
+    .back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;margin-top:22px;background:#fff1;border-radius:30px;border:1px solid var(--border-gold-soft)}
+    .back:hover{border-color:var(--gold)}
+    /* 06. Revelações independentes do tempo do vídeo. */
+    .sx-rise{animation:enter 1.2s var(--ease-quart) var(--d,0s) backwards}
+    @keyframes enter{from{opacity:0;translate:0 18px;filter:blur(8px)}}
+    @keyframes letter{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+    @keyframes materialize{from{opacity:0;filter:blur(5px);scale:.95}}
+    @keyframes dawn{from{filter:brightness(.4);scale:1.045}}
+    @keyframes rule-in{from{opacity:0;scale:0 1}}
+    @keyframes trace-in{from{opacity:0;rotate:-12deg}}
+    @keyframes drift{to{rotate:360deg}}
+    @keyframes scroll-drop{0%{opacity:0;translate:0 0}25%{opacity:1}68%,100%{opacity:0;translate:0 9px}}
+    @keyframes dialog-in{from{opacity:0;transform:scale(.94) translateY(18px)}}
+    .compact-only{display:none}
+    @media(max-width:1160px){
+      :root{--margin:4vw}
+      .intro{width:24%}
+      .kicker{gap:9px;font-size:10px;letter-spacing:.14em}
+      .sx-panel{padding:14px 0;gap:11px}
+      .sx-panel .glyph{width:32px}
+      .sx-panel strong{font-size:18px}
+      .t-lead{font-size:16px}
+      .author{font-size:clamp(12px,1.4vw,16px);letter-spacing:.05em}
+    }
+    @media(min-aspect-ratio: 21/10){
+      :root{--margin:7vw}
+      .hero{--closed:83svh;--open:78svh}
+      .intro{width:24%}.statement{width:33%}
+      .library{margin-top:3svh}
+      .sx-panel{padding:1.7svh 0}
+      .sx-panel .glyph{width:32px}
+      .t-lead{font-size:min(1.35vw,3svh);max-width:29ch}
+    }
+    @media(max-height:620px) and (orientation:landscape){
+      .mast{top:3.4svh}.foot{bottom:2.2svh}.logo strong{font-size:27px}
+      .intro{width:24%}.kicker{font-size:9px;gap:6px;letter-spacing:.1em}
+      .library{gap:7px;margin-top:4svh}
+      .t-lead{font-size:clamp(13px,2.8svh,16px);line-height:1.43;margin-top:12px}
+      .sx-panel{padding:9px 0}.sx-panel strong{font-size:16px}.sx-panel .glyph{width:26px}
+      .hero{--closed:79svh;--open:min(70svh,38vw)}
+      .ae-btn-aurora{height:42px;font-size:10px;gap:12px;padding-left:17px}
+      .step{width:38px}.hint .label{font-size:9px}.chapter{display:none}
+    }
+    @media(max-height:480px) and (orientation:landscape){
+      .library .entry:last-child,.edition,.ornament .rule,.logo small{display:none}
+      .ornament{margin:0}.crest{width:42px}
+      .sx-panel .label{font-size:8px}.author{font-size:11px}
+      .foot{min-height:36px}.hint{height:36px}.mast{top:10px}
+    }
+    /* 07. No retrato, capa, título e sinopse ocupam faixas distintas. */
+    .compact{--margin:clamp(17px,5.4vw,54px)}
+    .compact .hero{--cx:50%;--cy:37.6%;--closed:min(48svh,110vw);--open:min(43svh,81vw)}
+    .compact .mast{top:max(2.6svh,env(safe-area-inset-top));gap:8px}
+    .compact .logo strong{font-size:clamp(24px,6.9vw,39px)}
+    .compact .logo small{font-size:clamp(6px,1.52vw,9px)}
+    .compact .ae-btn-aurora{font-size:clamp(9px,2.35vw,13px);letter-spacing:.13em;height:clamp(42px,5.2svh,55px);padding:0 16px;gap:11px}
+    .compact .ae-badge{width:15px}
+    .compact .mast .rule,.compact .edition,.compact .library,.compact .ornament,.compact .intro .kicker{display:none}
+    .compact .world{background-position:32% center}
+    .compact .veil{background:linear-gradient(#050406c9,transparent 30%,#09050929 45%,#05040791 63%,#060408e6 95%)}
+    .compact .astrolabe{width:min(46svh,84vw)}
+    .compact .compact-only{display:flex;align-items:center;justify-content:center;position:absolute;top:12.5%;left:0;width:100%;z-index:4;gap:12px}
+    .compact .compact-only .label{font-size:clamp(9px,2vw,14px);letter-spacing:.2em}
+    .compact .compact-only .rule{flex:0 0 9vw;background:linear-gradient(90deg,transparent,#edbd7499)}
+    .compact .compact-only .rule:before{display:none}
+    .compact .compact-only .rule:last-child{transform:scaleX(-1)}
+    .compact .statement,.compact .intro{left:var(--margin);right:var(--margin);width:auto;max-width:none;transform:none;text-align:center}
+    .compact .statement{top:67%}
+    .compact .t-monument{font-size:min(8.2vw,4.25svh);line-height:1.04;letter-spacing:-.023em;word-spacing:.02em}
+    .compact .line:nth-child(-n+2){display:inline;font-size:1em;margin:0}
+    .compact .line:nth-child(2){margin-left:.08em}
+    .compact .line:nth-child(3){font-size:1.35em;margin-top:.12em}
+    .compact .author{justify-content:center;font-size:clamp(11px,1.46svh,16px);letter-spacing:.08em;margin-top:1.6svh}
+    .compact .author:before{display:none}
+    .compact .author .label{font-size:.78em}
+    .compact .intro{top:82.3%}
+    .compact .t-lead{margin:0 auto;font-size:clamp(13px,min(3.9vw,1.85svh),20px);line-height:1.48;max-width:36ch;text-wrap:balance}
+    .compact .foot{bottom:max(2.3svh,env(safe-area-inset-bottom));min-height:40px}
+    .compact .track{width:clamp(34px,10vw,90px)}
+    .compact .folio{font-size:10px;gap:7px}
+    .compact .chapter{display:none}
+    .compact .hint{gap:7px}.compact .hint .label{font-size:9px;letter-spacing:.14em}
+    .compact .mouse{width:13px;height:20px}.compact .mouse:before{left:5px}
+    .compact .step{width:40px}.compact .steps{gap:5px}
+    .compact .wait{bottom:auto;top:54%}
+    @media(max-width:390px){
+      .compact .hint .mouse{display:none}
+      .compact .hint .label{letter-spacing:.07em}
+      .compact .ae-btn-aurora{padding-left:11px;gap:5px}
+      .compact .step{width:36px}
+    }
+    @media(max-height:690px){
+      .compact .author{margin-top:.7svh}.compact .t-lead{line-height:1.32}
+      .compact .foot{bottom:1.2svh}
+      .compact .hero{--cy:38%;--closed:46svh}
+      .compact .compact-only{top:13.3%}
+    }
+    @media(max-width:950px) and (min-height:560px){
+      :root:not(.compact) .library .glyph{width:28px}
+      :root:not(.compact) .library .sx-panel{gap:9px;padding:12px 0}
+      :root:not(.compact) .library strong{font-size:16px}
+      :root:not(.compact) .kicker{font-size:9px;gap:6px}
+      :root:not(.compact) .t-lead{font-size:15px}
+    }
+    @media(max-height:480px) and (orientation:landscape){
+      .library{display:none}
+      .intro{width:25%}
+      .foot .hint{gap:8px}
+      .mast .edition{display:none}
+      .mast .ornament{justify-content:center}
+      .statement .author:before{display:none}
+      .t-lead{font-size:clamp(12px,1.78vw,15px)}
+      .statement .author{margin-top:12px;font-size:clamp(9px,1.4vw,12px)}
+      .statement .author .label{font-size:9px}
+    }
+    @media(max-width:830px) and (orientation:landscape){
+      .mast .ornament{width:22vw}
+      .mast .edition{display:none}
+      .ae-btn-aurora{padding-inline:15px;gap:10px}
+    }
+    @media(max-width:660px) and (orientation:landscape){
+      .mast .ornament{display:none}
+      .kicker{font-size:8px;gap:5px}
+      .statement .author{letter-spacing:0;font-size:10px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;transition:none!important}
+      .particles,.foot{display:none}
+      .journey{height:100dvh}
+      .hero{position:relative}
+    }
+  </style>
+  <script>
+    // A mesma consulta governa o layout e o percurso. Celulares deitados usam a composição larga.
+    const portrait = matchMedia(LYKEV.mobile);
+    const shortWide = matchMedia("(orientation: landscape) and (max-height: 560px)");
+    function layout() {
+      const compact = portrait.matches && !shortWide.matches;
+      document.documentElement.classList.toggle("compact", compact);
+      document.documentElement.style.setProperty("--track", LYKEV.scroll[compact ? "mobile" : "desktop"] + "svh");
+    }
+    layout();
+    portrait.addEventListener("change",layout);
+    shortWide.addEventListener("change",layout);
+  </script>
+</head>
+<body>
+  <!-- Motivos originais em traço de ouro, inspirados na lombada e na capa. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+    <defs>
+      <g id="wing">
+        <path d="M44 26C33 12 22 22 2 6c5 13 13 18 25 19M41 28C32 20 21 24 12 17m6 7q8 10 22 7M27 31q7 6 15 3M34 37l10-1M8 13q12 9 20 8M41 29q-4-1-10-1"/>
+        <path d="M38 22q-4 1 1 5M38 25q-4-1-5-6" stroke-width="1"/>
+      </g>
+      <symbol id="sigil" viewBox="0 0 100 64">
+        <use href="#wing"/><use href="#wing" transform="translate(100 0) scale(-1 1)"/>
+        <path d="M50 2l3 12-3 7-3-7zM50 19l7 10-7 31-7-31zM50 21v37M41 36l9-5 9 5M47 42l-5-3m11 3 5-3"/>
+        <path d="M44 18Q32 32 50 41Q68 32 56 18M50 24l3 5-3 4-3-4Z"/>
+      </symbol>
+      <symbol id="folio" viewBox="0 0 54 54">
+        <path d="M27 45C21 39 12 42 3 39V14l4 1M27 45c6-6 15-3 24-6V14l-4 1M27 19C23 12 13 14 7 10v25c6 4 16 1 20 8 4-7 14-4 20-8V10c-6 4-16 2-20 9v24"/>
+        <path d="M11 17c5 2 9 1 13 5m-13 0c5 2 9 1 13 5m-13 0c5 2 9 1 13 5m19-15c-5 2-9 1-13 5m13 0c-5 2-9 1-13 5m13 0c-5 2-9 1-13 5M22 43q5 7 10 0"/>
+        <path d="M27 2l1.6 4.5L33 8l-4.4 1.5L27 14l-1.6-4.5L21 8l4.4-1.5Z" fill="currentColor" stroke-width=".5"/>
+      </symbol>
+      <symbol id="keep" viewBox="0 0 54 54">
+        <path d="M2 47h50M5 44h44M9 44V23H7l5-12 5 12h-2v8m24 0v-8h-2l5-12 5 12h-2v21M19 28V16h-2l5-8 4 8h-2v9m2-5V12h-1l4-9 4 9h-1v13m0-7 3-6 3 7h-2v10M15 44V29l3 2 3-4 3 2 3-4 3 4 3-2 3 4 3-2v15"/>
+        <path d="M22 44v-6q5-10 10 0v6m-5-10v10M11 28h2m-2 4h2m28-4h2m-2 4h2M21 20v3m8-7v5m-1-19h7l-2 2 2 1h-5m-19 6V6l5 1-4 2m30 2V6l5 1-4 2M9 38l-5 3m41-3 5 3M18 36v3m18-3v3"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+      <symbol id="diamond" viewBox="0 0 32 44"><path d="M16 1l3 16 12 5-12 5-3 16-3-16-12-5 12-5Z"/></symbol>
+    </defs>
+  </svg>
+  <main class="journey" aria-label="LYKEV — Crônicas de Talus">
+    <section class="hero" aria-labelledby="title">
+      <div class="world" aria-hidden="true"></div>
+      <div class="veil" aria-hidden="true"></div>
+      <div class="air" aria-hidden="true"></div>
+      <div class="astrolabe" aria-hidden="true">
+        <svg viewBox="0 0 600 600">
+          <circle cx="300" cy="300" r="292" opacity=".72"/>
+          <circle class="ticks" cx="300" cy="300" r="286" stroke-dasharray=".6 6.08" stroke-width="4" opacity=".62"/>
+          <circle cx="300" cy="300" r="277" opacity=".45"/>
+          <path d="M42 163A292 292 0 0 1 181 33M419 567A292 292 0 0 0 558 437M490 79A292 292 0 0 1 568 184M32 416A292 292 0 0 0 110 521"/>
+          <g id="axis"><path d="m300-3 6 11-6 11-6-11Z"/><path class="jewel" d="m300 3 2.6 5-2.6 5-2.6-5Z"/></g>
+          <use href="#axis" transform="rotate(90 300 300)"/><use href="#axis" transform="rotate(180 300 300)"/><use href="#axis" transform="rotate(270 300 300)"/>
+          <circle class="jewel" cx="104.6" cy="83" r="2.4"/><circle class="jewel" cx="495.4" cy="517" r="2.4"/>
+        </svg>
+      </div>
+      <canvas class="particles" aria-hidden="true"></canvas>
+
+      <header class="mast">
+        <div class="identity">
+          <div class="logo"><strong>LYKEV</strong><small>CRÔNICAS DE TALUS</small></div>
+          <span class="edition label">Volume I</span>
+        </div>
+        <div class="ornament" aria-hidden="true">
+          <i class="rule"></i><svg class="crest" viewBox="0 0 100 64"><use href="#sigil"/></svg><i class="rule"></i>
+        </div>
+        <a class="ae-btn-aurora" id="buy" href="#aquisicao" aria-haspopup="dialog">
+          Adquirir o volume I
+          <span class="ae-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
+      </header>
+      <div class="compact-only sx-rise"><i class="rule"></i><span class="label">Vol. I &nbsp;·&nbsp; O Legado de Sangue</span><i class="rule"></i></div>
+      <div class="intro">
+        <div class="kicker label sx-rise" style="--d:.2s">Fantasia épica <i></i> Volume I</div>
+        <p class="t-lead sx-rise" style="--d:.32s">Em um mundo marcado pela guerra, um jovem herdeiro precisa descobrir o verdadeiro peso de seu legado.</p>
+        <div class="library">
+          <div class="entry sx-rise" style="--d:.48s">
+            <div class="sx-panel" data-tilt>
+              <svg class="glyph" viewBox="0 0 54 54" aria-hidden="true"><use href="#folio"/></svg>
+              <div><span class="label">Volume I</span><strong>O Legado de Sangue</strong></div>
+            </div>
+          </div>
+          <div class="entry sx-rise" style="--d:.58s">
+            <div class="sx-panel" data-tilt>
+              <svg class="glyph" viewBox="0 0 54 54" aria-hidden="true"><use href="#keep"/></svg>
+              <div><span class="label">O universo</span><strong>Crônicas de Talus</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="product">
+        <div class="cut">
+          <img src="rawarch/lykev-capa.jpg" alt="" width="1920" height="1080" fetchpriority="high">
+          <canvas class="silhouette" width="1920" height="1080" aria-hidden="true"></canvas>
+          <video id="book" width="1920" height="1080" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+        </div>
+        <figcaption class="sr">Capa de LYKEV, Crônicas de Talus, volume I, O Legado de Sangue, de Guilherme Machado. Um jovem de manto escuro diante de um reino entre montanhas. Ao rolar, o livro gira, revela páginas ilustradas e volta à capa.</figcaption>
+      </figure>
+      <div class="wait" role="status"><span class="label" hidden>Preparando as páginas…</span><button class="retry" hidden>Tentar carregar o livro novamente</button></div>
+
+      <div class="statement">
+        <h1 class="t-monument" id="title" aria-label="LYKEV — O Legado de Sangue. Um nome. Um legado. Um destino.">
+          <span class="line">Um nome.</span> <span class="line">Um legado.</span> <span class="line">Um destino.</span>
+        </h1>
+        <p class="author sx-rise" style="--d:.72s"><span class="label">Por</span>Guilherme Machado</p>
+      </div>
+
+      <nav class="foot sx-rise" style="--d:.8s" aria-label="Folhear o livro">
+        <div class="timeline">
+          <div class="folio" aria-hidden="true"><b id="number">01</b><span class="track"></span><span>04</span></div>
+          <span class="chapter">A capa</span>
+          <span class="sr" id="progress" role="progressbar" aria-label="Progresso da apresentação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+        </div>
+        <button class="hint" type="button"><i class="mouse" aria-hidden="true"></i><span class="label">Role para folhear</span></button>
+        <div class="steps">
+          <button class="step" id="prev" aria-label="Voltar à etapa anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow" transform="rotate(180 12 12)"/></svg></button>
+          <button class="step" id="next" aria-label="Avançar para a próxima etapa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </nav>
+    </section>
+  </main>
+  <dialog class="sx-modal-card" id="aquisicao" aria-labelledby="dialog-title" aria-describedby="sale-status">
+    <form method="dialog">
+      <button class="close" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <svg class="crest" viewBox="0 0 100 64" aria-hidden="true"><use href="#sigil"/></svg>
+      <div class="label">LYKEV · Volume I</div>
+      <h2 id="dialog-title">O Legado de Sangue</h2>
+      <p>Crônicas de Talus<br>Guilherme Machado</p>
+      <p class="note" id="sale-status">O link de compra ainda não foi publicado nesta página.</p>
+      <button class="back">Voltar à obra</button>
+    </form>
+  </dialog>
+  <!-- Pares x,y ao longo da borda em cada quadro de LivroLykev, na ordem de decodificação. -->
+  <script id="book-outlines" type="application/json">
+  [
+    [341,66,362,58,390,51,405,52,624,74,638,443,402,463,354,461],
+    [341,66,394,51,624,73,638,444,399,463,352,461],
+    [341,67,393,51,623,73,639,444,399,463,352,461],
+    [341,67,392,51,623,73,639,444,400,463,352,461],
+    [341,67,392,51,623,73,639,444,400,463,352,461],
+    [341,67,391,51,624,73,639,444,400,463,352,462],
+    [341,68,390,51,624,73,639,445,400,463,351,462],
+    [341,68,389,51,624,73,640,444,400,463,351,462],
+    [341,68,388,51,624,73,640,445,401,463,351,462],
+    [341,68,387,51,624,73,641,445,401,463,351,462],
+    [340,69,386,51,625,73,641,445,401,463,351,462],
+    [340,69,385,51,625,73,642,445,401,463,351,462],
+    [339,69,383,51,625,73,643,445,400,463,351,462],
+    [339,70,382,51,626,73,643,445,400,463,351,462],
+    [339,70,381,51,626,73,644,445,399,463,351,462],
+    [339,70,380,52,626,73,645,445,399,463,350,462],
+    [338,70,378,51,626,72,646,445,399,463,351,462],
+    [338,71,378,52,626,72,647,446,398,463,351,462],
+    [337,71,376,52,627,72,648,446,398,463,351,463],
+    [337,71,375,52,627,72,649,445,397,463,351,463],
+    [337,73,374,53,627,72,650,446,397,463,351,463],
+    [336,73,372,53,627,71,651,446,397,463,350,463],
+    [336,74,371,53,627,71,653,447,396,463,350,463],
+    [335,74,369,54,627,71,654,448,396,463,351,463],
+    [335,75,369,55,627,70,656,449,395,463,351,463],
+    [335,75,368,55,627,70,657,449,395,463,351,463],
+    [334,77,366,56,628,70,658,443,394,463,351,463],
+    [334,78,365,56,627,69,660,444,392,464,351,463],
+    [334,80,364,57,628,69,661,442,658,450,401,462,391,464,351,464],
+    [334,82,363,58,628,69,662,440,661,441,659,451,400,463,390,465,351,464],
+    [333,82,362,59,627,68,664,439,662,440,660,451,398,463,388,465,352,464],
+    [333,83,361,60,627,68,666,438,663,439,660,452,397,463,387,466,352,464],
+    [332,85,359,61,627,68,667,437,663,438,661,452,395,464,385,466,353,464],
+    [332,87,358,62,627,68,668,436,663,437,662,452,394,464,384,467,353,464],
+    [333,89,358,63,626,68,670,434,664,435,663,452,392,464,383,467,353,465],
+    [332,90,356,65,626,67,672,433,665,434,664,452,391,465,381,468,354,465],
+    [332,92,358,66,625,67,674,432,666,433,665,451,389,466,380,468,354,465],
+    [332,94,357,67,625,67,675,431,666,432,666,451,389,466,379,468,354,465],
+    [332,96,357,69,625,66,676,430,666,431,667,451,389,466,379,469,355,465],
+    [332,97,356,71,624,66,678,427,667,428,667,450,389,466,378,469,355,465],
+    [332,99,355,73,623,65,679,424,668,425,668,449,389,467,377,469,356,465],
+    [332,101,355,75,623,65,680,421,669,422,669,449,389,467,377,470,356,465],
+    [332,103,354,77,622,65,681,418,670,419,670,448,388,467,376,470,357,465],
+    [332,105,353,80,621,64,682,415,671,416,671,446,388,468,375,470,358,465],
+    [333,106,353,82,621,64,683,412,672,413,671,445,388,468,374,470,358,465],
+    [333,108,353,84,620,63,684,409,673,410,672,444,388,468,374,471,359,465],
+    [334,110,353,87,619,63,685,406,674,407,673,442,388,468,373,471,360,465],
+    [334,111,352,89,618,62,687,404,676,405,675,440,389,469,374,471,361,465],
+    [335,112,353,92,617,62,687,401,676,402,677,438,389,469,375,471,361,464],
+    [335,114,352,94,617,61,687,396,676,397,679,436,390,469,376,471,362,464],
+    [336,115,352,97,616,61,688,392,677,393,681,434,391,469,377,471,362,463],
+    [336,116,352,99,616,60,688,388,677,389,684,432,391,469,379,471,363,463],
+    [337,117,352,101,615,60,687,383,676,384,686,429,392,469,380,471,363,462],
+    [338,119,352,103,614,60,688,379,683,380,691,427,393,469,381,471,364,462],
+    [338,120,351,106,614,59,687,375,682,376,693,425,393,469,382,471,365,461],
+    [339,121,352,107,613,59,687,370,682,371,695,423,394,469,383,471,365,461],
+    [340,121,352,109,613,58,687,369,682,370,694,421,395,469,384,471,365,461],
+    [340,120,351,111,612,58,688,368,683,369,696,419,395,469,384,471,366,460],
+    [341,120,352,113,612,57,688,367,683,368,696,418,396,468,385,471,366,460],
+    [342,119,352,114,612,57,689,367,684,368,696,416,396,468,386,471,366,459],
+    [342,120,351,115,612,57,689,366,684,367,696,415,397,468,387,471,367,459],
+    [343,121,352,116,612,56,689,365,684,366,696,414,398,468,387,471,367,459],
+    [343,122,352,117,612,56,689,364,684,365,696,412,398,468,388,471,368,458],
+    [344,122,353,117,612,56,689,363,684,364,696,412,399,468,389,471,368,458],
+    [346,122,355,117,613,55,688,362,683,363,697,411,399,469,389,471,369,457],
+    [347,123,356,118,613,52,688,361,683,362,698,410,400,469,390,471,370,457],
+    [348,124,357,119,612,49,689,360,684,361,700,410,403,469,393,471,372,457],
+    [351,125,360,120,611,44,688,359,683,360,701,410,407,469,396,472,373,458],
+    [353,127,362,121,609,38,691,358,686,359,703,410,410,469,398,472,376,458],
+    [355,129,364,123,606,31,707,409,413,470,401,472,378,458],
+    [358,130,367,124,606,22,709,409,416,470,403,472,380,458],
+    [360,130,447,89,492,67,506,58,534,47,578,24,587,22,595,17,598,17,600,21,629,110,710,409,418,471,405,472,382,458],
+    [363,131,363,129,370,128,387,116,395,115,398,111,421,101,429,94,459,80,478,67,511,49,519,47,525,41,588,7,591,7,608,89,620,110,632,108,712,408,422,471,409,472,385,458],
+    [366,132,366,130,380,125,390,116,395,116,398,111,405,109,441,85,455,79,457,75,472,68,484,58,502,49,515,38,528,32,537,24,577,0,581,0,583,4,598,83,607,83,622,109,634,107,714,408,427,471,413,472,387,458],
+    [368,132,373,132,381,127,389,118,395,116,397,112,404,110,427,92,443,81,446,81,455,72,460,70,462,66,497,43,500,38,516,29,544,7,550,0,572,1,587,84,607,80,609,86,624,108,637,106,716,407,431,471,417,472,390,457],
+    [371,133,375,133,384,126,399,110,406,108,411,102,418,98,421,93,436,83,437,79,443,77,456,64,463,61,466,56,475,48,479,47,482,42,502,24,505,24,529,0,558,0,560,21,565,49,567,50,569,74,572,84,589,81,592,77,600,78,609,76,612,87,627,107,640,105,718,406,435,472,421,472,392,457],
+    [373,135,377,135,384,129,385,125,396,113,401,111,417,92,435,77,436,73,452,59,457,50,462,49,467,41,472,38,506,0,538,0,552,83,564,84,608,71,613,86,616,87,629,106,643,104,720,406,439,472,424,472,395,457],
+    [376,137,383,132,404,103,427,76,428,71,432,69,442,54,445,53,451,45,455,38,456,27,461,29,484,0,515,0,528,90,559,82,607,65,611,81,619,88,631,105,634,106,645,103,722,405,443,472,426,472,398,456],
+    [379,139,381,139,409,93,413,81,416,80,424,66,458,0,487,0,498,84,502,97,550,81,603,59,610,85,616,84,620,87,635,104,648,102,724,405,446,472,429,471,400,456],
+    [382,141,384,141,409,77,434,0,457,1,460,39,470,107,535,83,597,52,599,52,606,86,609,84,619,84,638,104,644,103,645,100,651,101,726,404,450,472,431,471,403,455],
+    [390,139,392,121,398,91,409,0,423,0,424,2,432,90,438,122,540,74,589,45,592,47,599,86,622,84,641,103,655,100,728,404,451,472,434,471,408,449],
+    [386,0,388,0,391,0,396,87,397,98,399,99,403,147,406,147,425,132,451,116,539,66,577,38,581,38,590,89,594,87,601,89,612,85,623,84,642,102,658,99,730,404,457,471,435,470,411,448],
+    [350,0,352,0,359,0,363,7,371,39,378,54,379,69,383,73,394,110,395,120,399,132,402,134,406,149,532,59,564,31,567,32,570,39,579,94,611,87,614,83,625,83,646,102,658,98,662,99,732,404,464,470,428,465,358,314],
+    [321,3,323,0,330,0,333,4,362,62,365,63,367,71,372,76,400,133,403,135,411,150,445,118,493,79,546,25,550,25,551,29,557,29,559,33,560,52,568,96,595,92,598,91,600,87,605,86,608,88,628,84,650,102,655,101,657,97,665,98,665,100,734,403,468,470,425,459,323,326],
+    [295,5,295,3,302,2,312,18,415,150,417,150,434,127,493,64,526,19,529,20,532,29,540,23,543,24,554,100,561,101,578,97,581,92,587,94,591,91,598,92,601,88,613,88,625,84,634,85,653,102,669,98,669,100,736,403,472,469,422,453,291,337],
+    [272,15,281,13,294,29,351,82,418,151,421,150,433,127,466,80,502,15,505,15,506,18,508,35,512,33,523,18,526,19,535,88,540,106,580,97,583,92,592,94,596,92,597,89,602,90,605,87,614,88,630,83,637,85,653,100,661,101,668,98,672,98,673,100,737,404,474,468,423,452,264,346],
+    [256,26,256,24,263,25,288,46,308,59,350,94,401,132,421,153,423,153,453,78,476,12,480,14,483,49,486,48,505,15,508,16,521,112,553,104,556,101,558,102,559,99,565,101,575,98,576,95,577,97,581,97,584,92,589,94,594,89,599,92,608,89,609,86,611,88,617,87,632,82,635,82,660,102,672,98,676,98,677,102,739,404,476,468,425,451,242,357],
+    [242,36,249,35,285,60,354,102,357,106,365,109,398,132,401,132,423,151,426,151,429,135,447,12,450,12,451,15,458,73,460,73,462,69,464,60,473,44,484,14,487,14,499,111,502,117,509,117,520,112,579,97,582,93,583,95,584,93,589,93,590,90,597,91,601,88,608,88,611,84,619,85,632,81,633,79,638,79,639,85,662,102,676,98,680,99,680,101,742,404,478,467,426,450,225,366],
+    [233,46,242,48,335,97,353,109,416,141,419,141,420,14,424,16,432,127,434,127,441,105,463,13,465,13,466,16,477,128,505,117,550,105,554,101,557,102,573,98,633,77,638,77,639,83,642,86,666,103,678,99,683,100,744,404,481,467,429,450,212,375],
+    [226,55,238,59,332,101,349,111,360,114,386,128,393,129,394,17,397,17,415,72,432,141,434,141,439,83,440,14,443,14,456,139,515,114,584,93,636,73,638,73,640,85,648,87,668,103,675,103,681,100,687,101,746,405,484,465,431,450,202,382],
+    [221,65,225,64,368,121,370,21,375,23,383,36,405,82,414,99,416,99,417,16,419,16,437,115,441,152,458,140,505,118,575,94,635,69,637,69,640,85,644,89,653,88,672,104,690,101,748,406,486,465,434,450,194,389],
+    [217,74,217,72,346,115,347,37,349,27,354,29,386,73,393,79,394,20,398,20,409,52,412,55,413,63,416,65,418,74,438,121,444,152,459,141,504,118,571,93,633,64,635,65,640,90,643,91,646,88,652,88,663,94,676,106,693,102,750,407,489,463,436,450,189,395],
+    [214,79,223,81,328,113,330,34,334,34,346,48,371,71,372,25,376,25,435,118,447,152,478,131,521,110,570,90,629,60,632,62,638,93,643,89,645,92,657,90,679,107,697,104,752,408,490,463,438,450,186,400],
+    [213,85,310,112,313,42,316,41,321,44,329,53,350,67,352,31,356,31,376,55,388,65,397,79,436,123,443,135,449,152,452,152,468,138,499,119,556,93,623,55,626,55,627,58,633,95,650,92,653,89,660,90,684,109,700,106,754,410,492,461,439,449,183,405],
+    [213,90,213,92,295,111,298,49,308,53,310,56,331,68,333,40,334,38,338,38,434,122,447,140,452,153,489,124,548,93,616,50,620,51,627,96,661,89,663,94,668,95,687,110,699,107,703,108,756,411,493,461,441,448,182,410],
+    [213,96,213,98,282,112,286,58,290,58,316,71,318,44,322,44,329,51,345,60,361,73,371,77,375,82,434,124,449,141,454,151,457,151,478,131,498,117,543,91,577,68,582,62,585,62,607,45,611,44,620,96,645,91,653,86,656,88,662,87,664,93,673,97,687,111,693,112,702,109,706,111,758,412,494,460,442,448,181,413],
+    [213,101,213,103,268,113,269,94,272,94,275,66,302,76,304,54,308,54,417,114,442,133,451,141,456,151,459,151,485,125,551,78,595,40,600,38,610,97,663,84,665,98,674,98,692,114,708,112,760,413,495,459,444,447,181,417],
+    [214,107,262,115,265,76,270,75,289,81,292,62,294,62,416,116,451,140,457,149,461,149,487,121,550,68,584,33,587,33,598,98,662,81,666,101,672,99,677,100,694,116,704,114,710,114,711,116,761,415,497,458,445,447,181,420],
+    [215,112,254,118,258,83,280,88,281,72,286,72,324,86,331,86,336,90,352,94,409,116,440,131,462,150,480,126,530,75,566,31,573,28,583,100,595,98,656,77,661,77,665,103,678,101,696,118,712,116,712,118,762,416,498,458,447,446,181,423],
+    [215,116,248,120,251,92,254,90,271,94,273,81,278,81,399,115,442,133,458,146,464,148,486,114,515,79,546,32,552,24,555,23,567,104,658,72,664,104,671,105,681,103,698,120,714,119,763,418,499,457,448,446,182,425],
+    [217,119,244,124,247,99,264,101,266,90,270,90,409,121,443,134,460,147,466,148,479,117,515,56,530,23,535,19,546,109,583,96,584,94,588,94,654,66,661,108,683,105,700,122,716,121,765,419,499,456,448,446,182,428],
+    [217,123,240,126,243,106,260,108,262,99,265,99,331,110,338,109,339,111,382,117,418,125,445,135,462,148,466,148,511,17,514,17,515,21,525,115,575,95,648,61,657,109,683,106,692,112,702,124,717,123,765,421,500,455,449,445,183,430],
+    [218,127,238,129,240,113,257,114,258,108,262,107,351,117,361,116,362,118,402,123,437,134,442,133,443,136,456,142,462,148,465,148,488,16,490,16,491,23,500,125,574,90,638,55,641,55,650,109,683,105,684,108,693,113,703,126,717,124,766,422,501,455,449,445,183,433],
+    [218,130,235,132,238,119,252,120,256,114,324,119,340,117,347,118,348,120,383,122,414,127,440,134,461,145,463,16,466,17,471,85,472,134,474,142,516,114,572,84,629,48,631,48,632,52,640,108,682,102,684,109,690,111,704,128,718,126,766,424,501,454,450,445,184,435],
+    [218,134,233,135,236,127,249,126,254,122,381,124,407,126,409,128,435,133,437,18,440,19,468,145,473,146,502,120,561,82,616,41,619,42,628,107,680,98,683,110,694,113,704,129,718,128,767,425,502,453,450,444,184,437],
+    [218,137,232,137,234,133,244,132,251,128,316,126,403,126,407,128,409,22,414,26,455,114,466,144,469,146,473,145,497,120,548,81,600,35,604,36,613,104,621,105,678,93,682,113,693,114,704,130,718,129,767,426,510,450,502,453,451,444,449,440,318,437,184,439],
+    [218,141,218,139,231,140,244,136,249,132,381,127,382,28,386,28,388,32,391,33,402,51,407,54,408,59,445,110,465,144,470,146,472,146,488,124,514,100,583,29,587,31,594,90,598,105,618,101,623,97,628,98,674,87,680,114,695,116,705,132,718,130,718,132,766,427,511,450,503,453,451,444,449,440,318,438,184,441],
+    [218,141,237,142,248,136,355,129,358,35,361,35,446,120,463,143,471,145,489,117,535,62,563,24,567,25,576,107,669,80,672,88,675,115,692,115,705,132,718,132,766,428,511,449,503,452,451,444,449,440,318,438,185,442],
+    [219,142,239,144,247,139,254,138,330,132,333,47,335,44,338,44,359,59,368,68,372,69,383,79,426,109,450,129,468,148,474,133,541,20,544,20,545,24,554,109,594,97,662,71,670,116,693,116,704,133,717,132,766,428,511,449,503,452,451,444,449,440,318,439,185,443],
+    [219,142,219,144,239,145,248,140,308,135,313,60,314,55,317,55,371,86,380,89,403,104,409,104,414,110,444,128,463,145,469,146,485,96,489,91,518,16,521,17,528,94,532,112,536,113,550,108,647,64,653,63,661,116,690,115,698,122,704,133,718,132,766,428,511,449,503,452,451,444,449,440,318,439,185,444],
+    [219,142,219,144,239,145,249,140,290,137,295,68,302,67,374,99,396,108,404,109,406,112,446,132,465,148,468,148,472,118,493,15,496,16,498,30,506,123,575,90,641,54,650,117,690,115,695,117,704,133,717,132,766,428,511,449,503,452,451,444,449,440,318,439,185,444],
+    [219,143,240,145,251,139,277,138,282,82,283,78,292,78,306,85,360,101,426,124,447,134,462,146,465,146,467,16,470,16,471,21,477,107,479,111,480,133,483,136,572,82,584,74,586,70,595,67,624,47,627,47,630,51,635,103,639,116,693,115,705,133,717,132,766,428,511,449,503,452,451,444,449,440,318,439,185,444],
+    [219,143,239,145,249,139,267,138,272,89,308,96,313,99,328,101,330,103,365,110,388,117,403,118,405,121,440,132,441,15,444,17,457,92,470,148,501,120,541,92,607,39,611,39,612,43,621,117,685,111,686,115,694,116,705,133,718,132,765,428,511,449,503,452,451,444,449,440,318,439,185,444],
+    [219,143,240,144,250,138,260,138,264,100,330,111,347,112,349,114,414,125,415,20,419,22,424,40,469,148,474,145,504,111,522,97,588,32,593,32,602,116,686,108,688,113,695,116,705,133,717,132,766,428,511,449,503,452,451,444,449,440,318,439,185,444],
+    [219,143,240,144,246,139,256,136,259,110,388,122,389,26,394,28,408,53,431,85,440,102,446,108,468,149,471,148,496,111,499,110,508,97,512,95,517,86,521,84,568,25,571,25,573,37,581,117,682,103,684,112,695,116,704,131,718,131,766,428,511,449,503,452,451,444,449,440,318,439,185,444],
+    [219,144,240,144,246,139,252,138,256,118,363,123,365,33,368,32,393,62,415,83,417,88,430,99,431,103,456,131,466,148,469,149,485,118,545,20,549,22,559,118,603,111,605,108,608,110,615,109,617,105,626,107,637,105,639,102,647,103,679,97,682,114,691,114,697,118,705,132,718,131,766,428,511,449,503,452,451,444,449,440,318,439,185,443],
+    [219,144,240,144,246,139,251,138,255,125,339,127,342,41,346,41,436,116,453,132,466,148,469,149,493,81,521,17,524,17,532,108,536,121,563,115,564,110,573,113,674,89,679,115,692,114,706,132,718,131,766,428,511,449,503,452,451,444,449,440,318,439,185,443],
+    [219,144,240,144,246,139,251,138,255,130,318,130,322,51,325,50,341,62,347,64,418,109,453,135,465,147,468,147,477,95,496,14,499,16,500,25,507,129,548,116,551,110,559,113,669,81,674,115,692,114,698,119,700,125,706,132,718,131,766,427,511,449,503,452,451,444,449,440,318,439,184,443],
+    [219,145,238,145,258,135,299,134,305,60,307,60,428,121,453,136,459,143,465,146,469,14,472,14,473,20,481,141,506,128,538,115,595,97,659,73,661,73,662,78,667,115,692,113,705,131,719,131,766,427,511,449,503,452,451,444,449,440,318,439,184,443],
+    [219,145,239,145,244,140,254,137,286,136,291,71,374,101,377,104,396,110,442,131,444,15,446,15,450,34,465,139,467,147,470,150,492,134,509,125,650,65,652,65,653,70,659,115,692,113,697,117,704,130,719,130,766,427,511,449,503,452,451,444,449,440,318,439,184,444],
+    [219,145,240,145,244,140,250,138,274,138,279,82,396,115,404,120,417,124,418,18,422,19,436,60,439,62,444,80,447,81,456,118,470,150,490,134,520,116,573,91,637,57,641,57,648,113,653,115,656,113,665,115,666,112,668,112,669,115,671,115,672,112,687,111,697,118,706,131,719,130,766,427,511,449,503,452,451,444,449,440,318,439,185,444],
+    [219,146,219,144,239,145,250,138,266,138,271,91,391,118,393,22,397,23,410,46,415,51,428,76,447,104,455,119,459,133,469,150,472,150,482,139,508,119,624,49,627,49,630,63,635,117,652,116,654,113,665,115,666,112,669,114,679,114,680,111,685,111,686,113,694,114,706,131,719,130,766,427,511,449,503,452,451,444,449,440,318,439,185,444],
+    [219,146,239,145,250,138,259,138,264,101,365,116,370,28,374,29,385,42,392,44,393,53,437,102,441,110,451,120,457,136,463,139,469,150,472,150,477,143,502,120,562,77,568,72,571,66,576,66,608,41,611,41,612,45,621,117,649,116,651,113,661,115,664,112,676,114,677,111,683,111,684,113,692,113,695,115,706,131,720,130,766,427,511,449,503,452,451,444,449,440,318,439,184,444],
+    [220,146,241,145,246,140,255,138,260,109,345,118,349,35,355,37,370,52,380,58,388,68,432,105,449,123,451,132,456,137,461,138,469,150,472,150,486,131,509,108,518,102,525,93,528,93,530,89,535,87,591,35,594,35,595,39,603,118,648,116,649,113,656,112,663,112,664,114,675,114,676,111,680,111,681,113,691,112,697,117,706,130,720,129,720,131,766,427,511,449,503,452,451,444,449,440,318,439,184,444],
+    [220,147,220,145,240,146,245,141,253,138,257,117,325,121,328,47,329,44,332,43,335,46,339,46,341,50,344,50,382,78,414,98,446,123,447,131,451,135,455,138,460,138,465,146,469,150,472,150,480,135,492,119,572,29,574,29,575,32,582,110,583,116,586,116,587,119,645,116,655,115,660,112,671,114,674,110,678,113,683,113,684,110,686,110,687,112,691,112,706,130,720,129,766,426,511,448,503,451,451,444,449,440,318,439,184,444],
+    [220,147,220,145,240,146,245,141,252,139,256,123,307,125,312,52,315,52,347,68,351,72,360,75,362,78,371,81,375,85,398,96,420,110,425,110,428,115,443,125,445,133,453,138,458,138,466,148,472,149,480,129,551,24,554,24,563,121,568,118,576,120,629,117,643,116,644,113,654,115,658,112,671,114,674,110,677,113,679,113,680,110,686,110,687,112,693,113,706,130,720,129,766,426,511,449,503,452,451,444,449,440,318,439,184,444],
+    [220,147,241,146,245,141,252,138,255,129,292,129,297,62,300,61,418,112,440,125,441,131,444,134,452,139,457,137,466,148,470,148,528,20,531,20,532,24,538,123,561,121,569,117,577,117,578,119,580,119,581,116,584,116,585,119,608,118,640,116,641,114,653,115,654,113,666,114,667,112,679,113,682,111,692,112,696,115,707,130,720,129,766,426,511,448,503,451,451,444,449,440,318,439,184,444],
+    [220,148,220,146,241,146,245,141,252,138,254,134,281,133,285,75,287,71,290,71,414,114,438,125,439,132,450,139,455,136,460,143,469,148,505,18,508,18,514,128,559,121,568,117,578,119,579,115,587,119,688,111,691,111,699,117,706,129,720,128,720,130,766,426,511,449,503,452,452,444,450,440,318,439,184,444],
+    [220,148,220,146,240,147,254,137,272,136,276,84,277,80,280,80,403,114,430,125,442,136,446,136,448,133,453,134,463,145,464,149,466,149,469,145,474,71,481,17,484,17,485,31,489,138,516,128,551,121,686,111,692,111,697,115,707,130,721,128,721,130,766,426,511,448,503,451,452,444,450,440,318,439,184,444],
+    [220,148,220,146,241,147,245,142,255,138,265,137,270,89,396,115,431,126,435,133,439,133,442,136,444,136,445,132,455,135,457,16,460,16,473,146,477,146,501,133,538,123,581,118,658,114,659,112,691,111,695,113,707,129,721,128,721,130,766,425,511,449,503,452,452,444,450,440,319,439,185,444],
+    [221,148,221,146,241,147,250,140,259,139,264,97,298,103,307,101,310,105,391,118,393,118,394,115,399,115,401,120,430,127,433,17,435,17,438,23,464,112,469,140,474,146,501,133,536,123,579,118,656,114,657,112,691,111,695,113,707,129,721,128,721,130,766,425,511,449,503,452,452,444,450,440,318,439,184,444],
+    [221,149,221,146,240,148,246,142,255,140,261,105,366,117,373,116,374,118,382,119,394,115,396,121,406,121,408,112,410,19,414,21,419,30,451,94,467,130,469,144,474,146,496,135,519,127,549,121,591,118,592,116,608,117,692,110,708,129,722,128,722,130,766,425,511,449,503,452,452,444,450,440,318,440,184,445],
+    [221,149,221,147,240,148,245,143,254,140,258,112,384,121,387,23,391,23,420,62,453,111,467,139,474,146,478,146,488,139,506,131,536,123,589,117,685,111,689,109,702,120,707,128,721,127,721,129,766,425,511,449,503,452,452,444,450,440,318,440,184,445],
+    [221,149,221,147,241,148,247,142,253,140,256,118,334,121,363,120,368,28,384,42,439,100,458,125,467,141,475,146,503,132,531,124,554,121,555,119,563,120,693,110,707,128,722,127,722,129,766,425,511,448,503,451,452,444,450,440,318,440,184,445],
+    [221,150,221,148,241,148,246,143,252,141,256,123,295,124,343,122,348,34,351,34,400,76,412,84,440,109,456,126,468,143,475,146,503,132,526,125,553,121,554,119,562,120,693,110,708,128,722,127,722,129,766,425,511,448,503,451,452,444,450,440,318,440,184,445],
+    [221,150,221,148,240,149,246,143,253,141,255,128,327,126,332,41,338,43,375,70,395,81,398,85,425,102,448,121,467,143,475,146,503,132,535,123,553,121,554,119,562,120,693,110,708,128,722,127,722,129,766,425,511,448,503,451,452,444,450,440,319,440,185,445],
+    [222,147,241,149,247,143,253,141,255,132,311,129,317,50,323,51,424,107,448,124,467,141,469,145,478,146,503,132,540,122,583,118,586,116,599,117,666,112,668,110,678,111,692,109,708,128,722,127,766,425,511,448,503,451,452,444,450,440,319,440,185,445],
+    [223,144,223,148,242,148,246,143,254,140,257,134,299,132,305,58,309,58,415,107,443,123,470,146,478,146,498,134,525,125,570,118,692,109,707,126,722,126,722,124,765,424,511,449,503,452,451,444,449,440,318,440,185,445],
+    [222,141,222,146,241,147,247,141,255,139,256,136,289,133,294,66,301,67,418,112,443,125,466,144,473,146,478,146,505,131,532,123,587,117,590,115,611,115,612,112,628,114,691,108,699,114,708,126,722,125,722,122,765,424,511,448,503,451,451,444,449,440,318,439,185,444],
+    [222,138,222,143,241,144,251,137,280,134,286,73,384,103,422,117,447,129,470,146,480,145,488,139,516,127,545,120,686,106,692,106,708,124,722,123,722,120,765,422,510,449,502,452,451,444,449,440,318,438,184,441],
+    [222,135,222,139,242,140,252,133,274,132,279,82,290,83,376,105,421,119,450,132,464,143,473,147,482,144,501,132,518,126,547,119,587,114,692,104,708,121,723,120,723,118,764,419,510,449,502,452,451,444,449,440,317,436,183,437],
+    [222,132,242,135,252,129,270,129,275,89,292,91,387,112,395,112,396,114,416,119,442,129,471,147,478,147,493,136,511,128,543,119,679,101,691,101,696,107,702,110,708,118,722,116,764,416,510,449,502,452,450,444,448,440,316,434,182,433],
+    [222,129,222,127,243,129,254,123,269,124,272,94,323,103,329,102,330,104,381,112,415,120,443,130,465,145,471,147,477,147,507,129,534,120,570,113,659,101,660,98,665,100,686,96,707,113,722,111,722,113,763,413,510,449,502,452,450,445,448,441,316,432,182,428],
+    [223,121,223,119,247,122,249,119,256,117,269,117,271,98,275,98,408,119,442,130,465,145,476,148,498,133,534,119,673,93,684,92,704,108,721,106,760,408,510,449,502,452,451,445,449,441,317,429,183,422],
+    [225,114,225,111,233,111,245,115,249,115,253,110,270,111,272,100,275,100,381,114,434,127,457,138,468,147,478,149,497,133,516,124,539,116,595,105,597,102,609,102,675,87,680,87,703,103,719,100,757,403,510,450,502,453,451,445,449,441,318,425,185,415],
+    [229,106,229,102,254,106,255,104,271,103,272,100,274,100,363,111,395,117,400,116,442,130,468,147,478,149,491,136,529,118,576,105,652,88,665,83,675,82,699,98,716,94,753,398,510,450,502,453,452,446,450,442,320,422,188,408],
+    [234,98,234,94,255,100,270,95,405,117,441,129,465,145,479,149,493,135,525,118,572,103,645,84,667,76,695,92,709,87,713,88,747,393,510,450,502,453,452,447,450,443,323,419,193,400],
+    [241,91,241,86,247,86,261,92,266,92,271,89,280,89,292,93,408,116,439,127,454,135,468,147,479,150,494,134,521,118,559,104,635,81,658,71,668,73,689,85,708,81,740,388,510,450,502,453,453,447,451,443,326,415,199,393],
+    [248,83,248,77,255,77,268,84,287,81,303,87,413,115,447,130,465,144,469,145,471,149,478,151,484,143,500,129,529,113,632,75,652,65,683,80,688,80,702,74,702,76,733,382,510,451,502,454,453,447,451,443,331,412,208,387],
+    [256,76,256,69,262,69,278,78,286,75,296,75,415,113,453,132,475,151,478,151,499,129,521,115,618,74,642,61,658,65,677,75,681,75,692,68,696,68,697,71,725,377,510,452,502,455,453,448,451,444,335,409,217,380],
+    [266,69,266,62,271,62,285,71,303,68,406,106,443,124,464,140,471,150,476,152,479,151,497,130,515,117,601,75,635,56,672,71,686,63,690,64,690,68,717,373,510,452,502,455,452,448,450,444,339,406,226,373],
+    [274,63,274,56,280,56,295,66,312,63,429,113,453,129,465,140,470,148,476,152,480,150,492,134,513,117,541,100,583,79,626,52,666,67,680,59,684,60,684,65,709,369,510,452,502,455,452,448,450,444,345,404,237,369],
+    [283,56,283,51,290,52,300,59,301,62,323,59,427,109,452,126,476,152,479,152,492,134,513,116,550,91,557,89,594,66,617,49,620,49,621,52,632,53,661,64,673,56,679,56,679,61,702,366,510,453,502,456,451,448,449,444,349,401,247,364],
+    [290,49,290,47,295,47,309,58,320,55,331,55,417,100,440,115,462,133,476,152,479,152,491,135,513,115,570,77,610,46,612,46,613,51,619,49,620,51,634,53,655,61,660,61,670,53,675,53,675,57,696,364,510,453,502,456,451,448,449,444,354,400,256,361],
+    [294,48,294,44,300,44,314,55,340,52,419,98,452,122,462,132,472,149,477,153,479,153,489,137,506,120,558,80,566,76,602,45,606,44,607,49,614,47,615,51,624,50,653,60,668,51,672,51,672,56,693,362,510,453,502,456,451,448,449,444,357,399,263,359],
+    [296,47,296,44,302,43,315,55,333,51,346,51,376,69,437,109,461,130,477,153,479,153,496,129,512,114,563,75,599,42,601,42,602,49,610,46,611,53,623,50,653,60,660,57,666,51,671,51,671,54,692,362,510,453,502,456,451,448,449,444,359,399,266,359],
+    [295,46,302,45,314,55,327,52,336,52,343,55,345,48,351,50,436,108,456,126,470,143,472,150,477,152,479,152,480,148,500,124,541,88,560,74,595,41,598,42,599,49,609,45,611,54,625,51,652,60,658,60,669,52,673,52,694,363,510,453,502,456,451,448,449,444,358,399,265,359],
+    [291,49,291,47,297,46,310,57,332,53,343,58,345,47,351,49,441,113,458,129,467,141,470,142,472,150,479,150,493,130,517,106,557,73,592,39,595,40,596,53,608,45,611,45,613,56,618,56,626,52,658,63,672,54,676,54,676,56,698,365,510,453,502,456,451,448,449,444,356,399,261,360],
+    [286,52,286,49,292,49,304,59,325,55,335,60,339,60,342,48,348,49,438,112,470,143,471,149,475,153,478,152,490,131,508,111,552,73,588,37,590,37,591,42,592,60,612,46,616,48,617,59,621,59,623,56,630,54,665,65,675,58,681,58,681,60,703,367,510,453,502,456,451,448,449,444,353,401,254,363],
+    [279,55,279,53,288,55,291,59,299,63,312,59,321,59,328,63,335,64,337,49,343,51,441,116,460,134,470,146,472,152,478,150,486,134,508,106,549,70,583,34,585,34,587,70,595,67,620,48,622,48,623,62,627,62,631,58,636,57,665,68,672,68,682,61,686,62,710,371,510,452,502,455,451,448,449,444,349,403,246,367],
+    [272,58,276,58,290,67,312,63,322,68,327,68,329,54,330,51,332,51,429,110,453,128,473,151,477,149,488,127,505,105,523,85,543,67,574,32,577,32,580,81,627,52,630,52,632,66,640,61,644,61,674,73,679,72,687,66,691,66,718,375,510,452,502,455,451,448,449,444,344,405,236,371],
+    [264,65,268,64,282,72,299,68,316,72,319,68,320,56,324,55,432,115,454,131,471,150,475,150,487,124,496,110,516,85,538,62,564,28,567,29,572,92,636,58,639,58,640,68,651,65,679,77,692,71,697,71,725,379,510,451,502,454,451,447,449,443,339,407,227,377],
+    [255,72,262,71,274,78,289,74,308,77,310,61,314,59,427,115,454,133,471,152,474,152,480,133,496,104,512,80,525,66,552,24,554,24,560,101,578,95,646,64,649,64,650,71,658,69,683,82,702,76,702,78,733,383,510,451,502,454,451,447,449,443,335,410,218,383],
+    [248,79,258,80,265,84,273,84,281,80,298,83,300,65,305,65,394,102,431,120,454,134,471,152,473,151,486,112,505,78,514,66,537,22,540,24,547,110,635,80,655,71,670,76,689,87,703,82,707,83,740,388,510,451,502,454,451,447,449,443,330,413,209,388],
+    [241,86,246,86,258,91,265,91,275,87,286,88,290,72,293,72,412,114,456,136,469,151,472,151,475,132,483,107,503,63,516,27,520,19,522,19,530,118,591,99,642,86,663,78,674,80,692,92,711,88,711,90,746,393,510,450,502,453,451,446,449,442,327,416,202,396],
+    [235,93,252,98,276,94,280,81,286,80,420,120,453,136,471,151,473,128,478,105,492,55,496,30,500,18,503,17,511,126,598,102,603,97,620,97,635,90,658,87,671,83,675,83,695,97,715,95,751,398,510,450,502,453,451,446,449,442,324,420,196,403],
+    [231,100,231,102,255,105,259,102,269,101,272,89,298,93,419,122,444,132,469,148,479,18,481,18,489,137,533,119,586,108,588,105,594,106,604,100,617,99,620,101,621,99,631,97,638,93,679,87,699,102,717,99,755,403,510,450,502,453,451,446,449,442,321,423,191,409],
+    [227,107,227,110,251,112,254,109,264,108,266,97,271,97,403,120,436,130,454,138,456,16,459,18,472,148,477,147,506,129,529,120,565,111,593,107,598,104,604,105,612,103,613,101,620,102,622,99,635,96,683,92,702,107,719,105,759,407,510,450,502,453,451,446,449,442,320,426,188,415],
+    [224,114,224,117,245,120,252,115,259,114,261,106,267,106,378,118,429,129,430,17,435,18,462,109,471,147,478,146,502,130,536,117,666,90,672,90,674,97,687,97,705,112,721,110,761,412,510,449,502,452,451,445,449,441,319,428,186,421],
+    [223,120,223,124,244,126,248,122,255,120,258,114,403,124,405,20,409,20,433,64,458,114,469,144,475,146,508,126,542,113,665,83,669,83,672,102,688,100,705,116,721,114,763,415,510,449,502,452,451,445,449,441,318,431,184,427],
+    [221,127,221,130,242,132,257,122,378,124,380,24,386,27,443,101,457,121,469,145,477,145,503,126,537,111,658,74,662,74,666,106,690,104,708,120,722,118,764,419,510,448,502,451,451,444,449,440,318,433,184,432],
+    [221,134,241,137,250,130,264,128,354,125,357,31,360,31,366,36,431,98,453,122,468,145,477,144,501,124,541,104,647,63,651,63,653,67,658,110,691,107,708,124,723,122,723,124,765,422,510,448,502,451,451,444,449,440,317,435,183,436],
+    [221,141,241,141,250,134,331,129,336,39,340,39,434,109,457,131,468,145,477,143,496,124,527,104,633,51,637,51,638,54,645,113,692,110,697,113,708,127,723,126,723,129,766,424,510,449,502,452,451,444,449,440,317,437,183,440],
+    [221,142,221,144,240,145,245,140,255,137,288,135,290,133,311,133,317,48,323,49,426,109,451,128,468,147,472,147,490,125,516,103,614,40,618,40,619,43,627,115,693,112,708,129,722,128,766,426,510,448,502,451,451,444,449,440,318,439,185,443],
+    [222,142,222,147,241,147,245,142,255,139,295,136,300,58,304,58,419,110,447,127,471,148,490,119,511,97,592,29,596,32,605,118,693,113,699,118,708,131,721,130,766,428,510,448,502,451,451,444,449,440,318,440,185,445],
+    [222,143,222,147,240,148,251,140,282,137,287,69,290,68,417,113,447,129,471,148,491,107,566,20,570,21,578,119,627,117,661,113,694,114,708,131,721,130,766,428,510,448,502,451,451,444,449,440,318,440,185,445],
+    [222,143,222,148,241,148,245,143,251,140,272,139,277,80,281,79,365,102,372,102,407,113,443,128,471,149,475,128,482,107,535,14,540,14,541,16,549,121,679,108,680,115,693,114,708,131,721,130,766,428,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,144,222,147,240,148,251,140,265,139,270,89,407,116,441,128,469,147,470,131,481,80,504,13,507,10,510,10,517,126,555,118,677,101,679,115,693,114,708,131,721,130,766,428,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,144,222,147,240,148,250,140,260,139,265,99,400,117,439,128,467,145,468,63,474,10,477,11,479,27,485,141,486,146,490,149,498,151,499,134,507,128,510,128,511,138,513,138,516,127,523,123,668,93,673,93,676,115,693,114,708,131,721,130,766,428,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,145,222,147,240,148,246,142,257,139,261,108,371,115,404,120,442,130,443,24,445,24,448,40,451,68,455,77,470,139,473,154,475,154,477,154,480,154,482,150,491,149,497,151,498,134,500,131,508,128,509,148,511,148,516,128,521,122,648,86,662,83,667,84,671,115,693,114,708,131,722,130,765,428,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,145,222,147,240,148,246,142,256,139,259,116,357,117,410,123,412,15,415,17,430,56,439,71,451,103,462,124,469,149,472,150,473,154,475,154,480,154,481,152,483,150,495,151,496,134,498,131,506,128,507,154,509,154,515,137,517,122,521,119,655,70,658,72,663,116,693,114,702,122,708,131,721,130,766,428,510,448,502,451,451,444,449,440,318,440,185,445],
+    [221,146,240,148,246,142,256,139,259,122,322,120,381,121,383,22,386,22,415,65,433,87,463,133,468,150,472,153,473,154,475,154,481,154,483,151,493,151,494,134,496,130,501,129,504,151,506,151,512,136,514,119,559,96,642,59,645,60,646,66,651,116,693,114,702,122,708,131,721,130,766,428,510,448,502,451,451,444,449,440,318,440,185,445],
+    [221,146,240,148,246,142,257,139,259,128,264,127,354,122,357,30,361,30,400,71,424,91,460,132,466,152,471,151,472,153,473,154,475,154,482,154,483,151,490,150,491,135,494,129,498,128,500,152,502,152,505,148,508,119,512,115,625,48,629,49,636,117,693,113,708,131,722,130,766,428,510,448,502,451,451,444,449,440,318,440,185,445],
+    [221,147,240,148,246,142,257,139,259,132,330,125,334,38,338,39,366,61,398,82,406,91,419,98,454,128,462,140,465,155,467,155,469,151,472,153,473,154,475,154,483,154,484,151,488,151,490,129,494,129,496,152,498,152,501,146,504,115,606,37,609,37,614,103,617,118,693,113,700,119,708,131,722,129,766,428,510,448,502,451,451,444,449,440,318,440,185,445],
+    [221,147,240,148,246,142,257,139,259,136,309,129,313,50,317,49,353,71,418,105,454,131,461,140,463,152,465,152,466,148,471,152,472,154,474,154,476,154,481,154,482,151,484,149,486,129,489,128,490,151,494,151,497,114,531,82,544,66,569,43,582,28,586,29,591,73,593,117,614,118,617,116,636,117,694,113,708,130,722,129,766,427,510,448,502,451,451,444,449,440,318,440,185,445],
+    [221,148,240,148,246,142,253,139,292,133,297,64,298,61,302,61,350,83,391,98,428,116,449,129,457,136,463,155,465,155,466,148,471,152,472,154,474,154,478,154,482,128,484,128,485,151,487,151,492,111,558,20,560,20,562,47,563,98,566,118,568,120,693,113,708,130,722,129,766,427,510,448,502,451,451,444,449,440,318,440,185,445],
+    [221,148,241,148,250,140,279,136,285,73,290,73,359,96,387,103,432,121,451,132,455,136,457,146,462,142,463,148,468,147,471,153,472,154,474,154,477,154,480,146,482,146,485,107,515,42,525,27,529,15,532,16,537,124,577,119,693,113,708,130,722,128,766,427,510,448,502,451,451,444,449,440,318,440,185,445],
+    [222,149,241,148,250,140,271,137,275,88,276,84,281,84,414,116,448,131,454,136,455,145,458,146,459,143,462,143,465,149,467,148,472,157,474,157,476,117,480,90,491,39,494,35,499,16,501,16,502,30,505,132,530,125,555,121,689,112,693,112,708,129,723,129,766,427,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,149,240,149,251,140,264,138,268,94,407,117,448,132,456,138,462,146,465,146,468,37,471,39,474,149,493,137,511,130,540,123,574,119,693,112,708,129,723,128,766,426,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,150,222,148,241,149,246,143,252,140,259,140,263,103,392,117,435,126,438,14,441,14,442,28,446,38,448,61,451,67,459,108,464,115,468,146,471,153,481,144,502,133,534,124,573,119,693,112,708,129,723,128,766,426,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,150,241,149,250,141,256,140,260,111,405,121,410,16,414,17,417,30,422,38,428,57,453,110,460,119,469,154,473,153,481,144,502,133,529,125,561,120,615,117,618,114,621,116,632,116,693,112,698,115,708,128,723,127,723,129,766,426,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,151,222,149,240,150,250,141,254,141,258,118,343,118,349,120,379,120,384,20,387,21,421,76,426,80,453,121,460,128,462,141,469,159,471,159,474,151,481,144,497,135,517,128,552,121,611,117,616,115,627,116,628,114,645,115,693,111,701,117,708,128,723,127,723,129,766,426,510,448,502,451,451,444,449,440,318,440,185,446],
+    [223,151,223,149,241,150,246,144,254,141,257,123,351,123,359,27,363,28,420,92,455,127,462,137,463,148,468,156,487,140,499,134,528,125,558,120,693,111,709,128,723,127,723,129,766,425,510,448,502,451,451,444,449,440,318,440,185,446],
+    [222,151,241,150,246,144,254,141,256,128,330,125,336,34,339,34,363,56,368,58,379,70,453,128,460,136,463,149,467,156,470,156,487,140,499,134,532,124,556,120,693,111,697,113,708,127,723,126,723,129,766,425,510,448,502,451,451,444,449,440,319,441,186,447],
+    [223,151,242,150,247,144,255,141,257,132,311,129,316,43,327,48,347,63,352,64,363,74,410,101,452,130,463,141,464,151,468,156,484,142,504,132,536,123,564,119,692,110,698,114,708,127,723,126,723,128,767,425,510,448,502,451,451,444,449,440,318,441,185,447],
+    [223,152,223,150,240,151,247,144,255,142,257,135,293,132,300,53,403,104,446,128,467,146,468,155,496,135,519,127,554,120,628,115,629,113,644,114,693,110,709,127,724,126,724,128,766,425,510,447,502,450,451,444,449,440,319,441,186,447],
+    [223,152,223,150,241,151,246,145,256,142,257,137,280,135,287,64,296,66,360,94,381,101,444,129,467,146,468,155,496,135,519,127,553,120,624,115,625,113,641,114,693,110,708,126,724,126,724,128,767,424,510,448,502,451,451,444,449,440,319,441,186,447],
+    [223,152,242,151,248,144,256,142,258,138,269,138,276,74,384,108,434,126,457,138,467,147,470,153,487,140,506,131,530,124,570,118,692,109,697,112,708,126,724,125,724,127,767,424,510,448,502,451,451,444,449,440,319,441,186,447],
+    [224,152,242,151,247,145,256,142,257,139,262,139,268,83,346,104,384,112,424,124,456,138,467,146,470,153,487,140,503,132,534,123,568,118,692,109,700,113,709,126,724,125,724,127,767,424,510,448,502,451,451,444,449,440,319,441,186,447],
+    [224,152,241,152,246,146,255,143,257,140,262,93,342,109,362,110,366,113,422,125,457,139,467,146,470,153,490,138,508,130,558,119,628,114,629,112,668,111,669,109,694,109,708,125,724,124,724,127,767,424,510,448,502,451,451,444,449,440,319,441,186,447],
+    [224,152,241,152,248,145,253,143,258,101,321,111,345,112,346,114,416,125,446,134,462,143,471,152,488,139,514,128,550,120,598,116,599,114,613,115,626,114,627,112,640,113,692,108,697,111,709,125,724,124,724,126,767,423,510,448,502,451,451,444,449,440,319,441,186,448],
+    [224,153,242,152,251,144,256,109,357,118,410,125,452,137,466,146,470,151,474,151,488,139,520,126,573,117,692,108,699,112,709,125,724,124,724,126,767,423,510,448,502,451,451,444,449,440,319,441,186,448],
+    [224,153,242,152,250,145,255,115,367,121,411,126,449,136,466,146,470,151,474,151,488,139,513,128,547,120,572,117,621,114,622,112,648,112,670,110,671,108,694,108,709,124,724,123,724,126,767,423,510,448,502,451,451,444,449,440,319,441,187,448],
+    [224,153,243,152,251,144,254,121,346,122,406,126,446,135,457,140,470,151,474,151,488,139,510,129,536,122,570,117,692,107,695,108,709,124,724,123,724,125,767,423,510,448,502,451,451,444,449,440,319,441,187,448],
+    [224,153,242,153,251,144,254,126,341,124,403,126,440,133,455,139,470,151,474,151,482,143,502,132,531,123,551,120,552,118,559,119,614,114,616,112,627,113,628,111,641,112,675,109,676,107,693,107,709,124,724,123,724,125,767,422,510,448,502,451,451,444,449,440,319,441,187,448],
+    [225,153,242,153,252,144,254,131,259,129,352,125,398,126,436,132,450,137,463,144,470,151,474,151,482,143,504,131,535,122,559,118,624,113,625,111,638,112,692,107,697,110,709,124,724,122,724,125,767,422,510,448,502,451,451,444,449,440,319,441,187,448],
+    [225,154,243,153,247,147,253,144,255,133,349,126,395,126,427,130,448,136,463,144,470,151,474,151,482,143,499,133,522,125,543,121,544,119,550,120,609,114,610,112,623,113,693,107,710,124,724,122,724,125,767,422,510,448,502,451,451,444,449,440,319,442,187,449],
+    [225,154,243,153,250,145,254,144,256,135,344,127,390,126,421,129,448,136,466,146,471,151,474,151,491,137,518,126,550,119,607,114,608,112,620,113,626,111,632,112,691,106,709,123,725,122,725,124,767,422,510,447,502,450,451,444,449,440,319,442,187,449],
+    [225,154,242,154,248,147,254,144,256,137,374,126,403,126,404,128,431,131,450,137,471,151,474,151,483,142,501,132,538,121,573,116,617,113,618,111,629,112,630,110,641,111,686,106,692,106,698,109,709,123,725,122,725,124,767,422,510,447,502,450,451,444,449,440,319,442,187,449],
+    [225,154,242,154,248,147,255,144,256,139,360,127,415,127,416,129,431,131,450,137,471,151,474,151,483,142,501,132,533,122,554,119,555,117,562,118,626,112,627,110,662,109,672,108,673,106,692,106,702,113,709,123,725,121,725,124,767,422,510,447,502,450,451,444,449,440,320,442,188,449],
+    [225,154,243,154,249,147,255,144,256,140,333,131,340,130,341,128,411,127,412,129,435,132,450,137,471,151,474,151,489,138,511,128,528,123,554,119,556,117,579,116,580,114,589,115,625,112,626,110,637,111,692,106,710,123,725,121,725,123,767,421,510,448,502,451,451,444,449,440,320,442,188,449],
+    [225,154,243,154,249,147,255,144,256,141,261,140,371,127,411,127,412,129,434,132,454,139,471,151,474,151,483,142,498,133,524,124,553,119,555,117,561,118,623,112,624,110,635,111,689,105,692,105,701,112,709,122,725,121,725,123,767,421,510,448,502,451,451,444,449,440,320,442,188,449],
+    [225,155,243,154,257,141,384,126,388,126,389,128,410,127,411,129,438,133,454,139,471,151,474,151,484,141,494,135,532,122,568,116,621,112,622,110,633,111,687,105,693,105,710,122,725,121,725,123,767,421,510,447,502,450,451,444,449,440,320,442,188,449],
+    [226,155,242,155,248,148,260,141,365,128,406,128,433,132,456,140,471,151,474,151,484,141,500,132,536,121,574,116,575,114,584,115,615,112,616,110,626,111,627,109,636,110,687,104,691,104,701,111,710,122,725,120,725,122,767,421,510,447,502,450,451,444,449,440,320,442,188,449],
+    [226,155,243,155,249,148,255,145,256,142,261,141,368,128,402,128,437,133,456,140,471,151,474,151,484,141,501,131,530,122,576,115,577,113,585,114,612,111,613,109,621,110,623,108,629,109,630,107,640,108,683,102,690,102,710,122,725,120,725,122,767,421,510,447,502,450,451,444,449,440,320,442,188,449],
+    [226,155,243,155,249,148,255,145,256,142,261,141,373,128,410,128,412,130,432,132,449,137,471,151,474,151,480,144,495,134,528,122,560,116,561,114,568,115,686,98,689,98,690,103,701,110,702,114,709,121,725,120,725,122,767,421,510,447,502,450,451,444,449,440,320,442,188,450],
+    [227,155,244,155,248,149,260,141,340,131,383,129,388,127,392,129,419,130,439,134,451,138,471,151,474,151,481,143,496,133,518,124,552,116,553,113,563,114,580,111,581,109,588,110,624,104,625,102,638,102,685,93,688,93,690,104,694,104,695,107,700,108,705,117,710,121,725,119,725,121,767,420,510,448,502,451,451,444,449,440,320,442,188,450],
+    [227,155,244,155,258,141,366,129,405,129,435,133,451,138,471,151,474,151,482,142,497,132,527,120,583,108,587,105,598,105,619,101,620,99,630,99,681,88,686,88,688,103,700,108,710,121,725,119,725,121,767,420,510,448,502,451,451,444,449,440,320,442,188,450],
+    [227,156,244,155,254,146,256,141,370,129,403,129,434,133,455,140,471,151,474,151,491,135,520,121,587,102,679,81,683,83,685,104,692,103,694,106,700,107,702,113,710,121,725,119,725,121,767,420,510,447,502,450,451,444,449,440,320,442,188,450],
+    [227,156,243,156,254,146,255,141,373,129,401,129,434,133,455,140,471,151,474,151,486,138,496,131,525,117,581,99,674,73,677,73,682,104,691,103,694,106,700,107,701,112,710,120,725,119,767,420,510,447,502,450,451,444,449,440,320,442,188,450],
+    [227,156,244,156,254,146,255,141,378,129,412,130,438,134,455,140,470,151,474,151,491,133,523,115,663,64,669,64,674,102,690,102,699,106,702,113,711,120,726,119,767,420,510,447,502,450,451,444,449,440,320,442,188,450],
+    [227,156,244,156,254,146,255,141,363,130,409,130,428,132,448,137,462,144,470,151,474,151,480,142,494,129,528,109,656,54,659,56,664,103,689,99,694,105,699,106,709,119,716,120,726,118,726,120,767,419,510,448,502,451,451,444,449,440,320,442,189,450],
+    [227,156,244,156,254,146,255,141,364,130,409,130,433,133,455,140,471,151,474,151,490,130,513,113,555,89,641,45,645,47,650,100,665,98,668,93,671,93,672,96,687,94,688,100,691,100,692,103,700,108,711,120,726,118,726,120,767,419,510,448,502,451,451,444,449,440,320,443,189,451],
+    [227,156,245,156,248,151,254,147,255,141,365,130,408,130,433,133,455,140,470,151,474,151,487,131,517,104,588,60,624,35,627,35,628,38,633,99,665,92,668,88,684,88,687,103,693,103,698,106,711,120,726,118,726,120,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [228,156,245,156,254,147,255,142,258,141,341,133,342,131,407,130,441,135,465,146,467,148,469,154,472,154,473,153,476,145,494,118,513,99,520,96,527,88,542,77,546,71,572,52,602,25,604,25,605,31,610,98,677,79,680,96,683,101,686,100,695,104,711,120,726,118,726,120,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [228,156,244,157,254,147,255,142,355,131,406,130,444,136,465,146,467,148,469,154,472,154,473,153,480,134,489,118,508,94,566,32,577,17,579,17,581,31,585,99,590,99,603,92,609,92,670,71,674,97,677,97,679,101,684,100,693,103,711,119,726,117,726,120,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [228,156,244,157,254,147,256,142,357,131,406,130,444,136,465,146,467,148,469,154,472,154,473,153,481,125,489,107,549,12,551,12,557,104,563,103,607,82,659,61,664,105,675,104,683,100,693,103,710,119,726,117,726,120,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [228,156,244,157,254,147,255,143,260,142,371,130,418,131,444,136,465,146,467,148,469,154,472,154,473,153,475,152,476,133,482,104,486,98,497,63,518,11,521,11,523,96,526,113,530,113,548,103,549,89,551,89,552,98,558,98,610,70,612,67,644,52,650,106,674,104,675,102,680,103,681,101,692,102,700,107,711,119,726,117,726,119,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [228,156,245,157,256,143,263,142,373,130,418,131,444,136,465,146,467,154,469,154,471,154,476,79,480,47,488,9,490,9,492,132,496,131,523,110,622,42,625,42,626,46,630,104,632,108,691,101,701,108,710,119,726,117,726,119,767,418,510,448,502,451,451,444,449,440,320,443,189,451],
+    [228,156,245,157,254,148,256,143,361,131,417,131,452,139,455,34,457,34,460,48,474,148,477,148,499,123,557,72,562,65,571,60,573,56,600,34,603,34,608,108,617,110,618,108,637,108,691,100,702,108,703,112,712,119,726,117,726,119,767,418,510,448,502,451,451,444,449,440,321,443,190,451],
+    [229,156,245,157,256,144,260,143,361,131,415,131,420,129,424,14,426,14,431,37,438,52,444,81,449,81,472,149,475,149,510,101,575,25,577,25,582,113,604,111,605,109,614,110,615,108,624,109,691,101,701,108,711,119,726,116,726,119,767,418,510,448,502,451,451,444,449,440,320,443,189,451],
+    [228,156,245,157,255,148,256,144,341,133,389,130,394,18,398,19,410,45,416,52,419,60,423,63,429,77,433,80,442,95,472,149,474,149,478,143,493,107,496,105,545,20,548,20,549,73,551,75,554,117,561,116,562,114,574,114,575,112,585,113,599,111,600,109,607,110,608,108,625,108,630,107,631,104,641,106,647,105,648,102,655,104,683,99,689,99,700,107,711,119,726,116,726,119,767,418,510,447,502,450,451,444,449,440,321,443,190,451],
+    [229,156,246,157,249,152,255,148,256,144,360,132,368,25,371,26,413,80,417,81,444,113,470,148,473,148,481,112,513,16,515,15,518,16,519,124,564,114,610,108,611,106,629,105,635,102,643,103,682,95,689,96,690,101,701,108,710,118,727,117,727,119,767,418,510,447,502,450,451,444,449,440,320,443,189,451],
+    [229,156,246,157,250,151,255,148,256,144,336,134,343,34,346,34,358,46,372,56,401,86,412,92,426,104,471,148,472,111,482,14,486,15,487,138,513,126,543,118,545,115,552,116,681,90,685,90,687,99,701,107,711,118,727,116,727,119,767,418,510,447,502,450,451,444,449,440,321,443,190,451],
+    [229,156,246,157,257,144,314,138,322,43,325,43,351,60,394,92,420,107,439,123,445,124,449,15,453,16,463,91,474,145,478,146,507,128,538,117,629,97,678,84,681,84,683,95,685,95,686,99,700,106,710,118,727,116,727,119,767,418,510,447,502,450,451,444,449,440,321,443,190,451],
+    [229,156,245,158,256,145,259,144,296,140,305,54,309,54,350,75,398,103,413,108,417,18,421,18,423,21,474,146,480,145,502,129,529,118,673,77,676,77,678,95,681,101,689,99,700,106,710,118,727,116,727,119,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [229,156,245,158,256,145,283,142,291,65,299,66,351,88,373,100,382,102,388,22,394,25,423,69,443,95,474,147,480,145,499,130,525,117,664,68,668,70,672,101,689,99,700,106,711,118,727,116,727,119,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [229,156,229,158,245,158,256,145,273,143,281,74,348,96,355,96,356,66,359,33,361,30,364,30,371,36,435,100,471,146,479,146,492,133,520,116,653,59,656,59,657,62,661,102,689,97,711,118,723,115,727,116,727,119,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [229,156,229,158,245,158,256,145,266,144,273,84,330,98,336,39,340,39,354,48,356,52,428,104,461,134,471,148,476,148,494,129,520,112,638,50,641,50,642,57,645,101,687,94,688,100,698,104,711,118,727,115,727,119,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [229,156,229,158,246,158,250,152,255,149,256,145,261,144,268,92,307,101,311,100,316,48,329,53,341,62,419,105,434,116,437,116,438,119,453,129,473,148,483,140,491,129,517,108,620,40,623,40,625,56,627,101,685,89,687,100,693,101,710,117,727,115,727,118,766,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,250,152,256,148,263,101,294,105,300,59,425,114,438,123,443,124,471,149,474,149,489,127,518,98,540,81,596,31,599,31,600,36,604,100,681,82,683,98,685,100,692,101,699,105,710,117,727,115,727,118,766,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,250,152,255,149,260,109,282,111,287,70,324,81,328,84,405,110,445,129,470,148,474,148,488,123,507,96,570,24,573,24,576,103,674,74,676,90,680,93,681,102,693,101,699,104,710,117,727,115,727,118,766,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,254,149,259,116,270,116,278,80,411,116,453,134,473,149,475,148,481,127,494,97,539,18,543,19,546,106,562,104,666,66,668,88,678,88,679,102,693,101,710,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,254,149,258,122,265,123,270,90,293,93,403,117,433,126,460,140,469,148,473,148,488,71,507,15,510,16,511,121,515,121,526,114,598,83,652,57,654,57,657,87,674,82,678,102,693,101,710,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,254,149,257,128,261,128,265,99,355,111,405,120,431,127,467,144,471,15,475,16,477,145,524,111,635,48,638,48,639,52,642,84,669,76,673,102,693,101,698,104,699,107,704,108,705,112,711,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,254,149,263,107,373,117,429,127,434,15,439,16,441,22,453,70,455,71,460,100,467,119,470,141,473,147,477,147,494,129,529,100,561,80,616,39,619,39,623,81,628,81,663,69,668,103,692,101,698,104,699,107,704,108,705,112,711,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,254,149,261,114,351,118,394,122,400,20,406,21,472,147,478,146,504,113,593,31,596,32,599,83,655,61,660,104,694,101,711,117,727,115,727,118,767,417,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,254,150,260,121,355,120,362,122,369,27,374,28,428,93,442,107,471,147,478,145,492,119,503,105,506,97,510,96,516,86,566,24,569,24,572,88,645,53,648,106,694,101,711,117,727,115,727,118,767,417,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,255,149,260,127,333,125,340,37,347,39,397,79,410,92,450,124,469,145,476,145,492,99,532,23,536,19,538,19,540,97,629,45,634,107,692,100,712,117,727,115,727,118,767,417,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,258,144,260,132,309,129,317,49,326,52,395,92,410,104,435,118,460,137,467,145,474,148,481,98,502,17,505,17,506,107,508,114,523,104,524,134,526,134,527,99,609,38,612,39,616,109,692,100,711,117,727,115,727,118,767,417,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,255,149,256,145,259,144,260,136,262,135,289,133,298,61,334,75,365,90,370,90,378,96,386,98,423,118,433,121,464,141,467,16,471,18,473,143,478,143,496,121,514,105,519,95,588,31,592,32,596,111,693,101,711,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,255,149,256,144,258,144,261,139,275,138,283,73,288,73,327,86,360,99,380,103,383,106,408,115,420,122,428,123,432,19,434,18,438,19,450,70,455,83,464,128,467,138,472,145,476,145,483,136,491,119,499,112,500,104,507,99,512,90,566,24,569,25,572,114,693,101,711,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,257,144,266,141,273,86,393,114,399,24,405,26,453,114,456,115,457,122,471,146,477,144,486,118,491,115,493,103,499,89,540,19,543,20,546,118,682,101,693,101,711,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,255,149,256,145,260,144,266,98,360,112,367,31,371,31,380,40,388,51,434,99,449,119,451,129,458,131,460,141,466,141,471,147,475,146,477,143,479,118,481,118,482,125,485,126,487,89,511,16,516,16,517,124,561,115,627,108,628,105,639,107,683,101,693,101,710,117,727,115,727,118,767,417,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,255,149,258,140,262,108,332,114,338,40,343,40,354,48,410,91,432,112,437,114,442,119,445,133,450,132,459,143,460,148,462,148,463,141,472,147,474,91,483,13,486,14,487,138,508,128,534,120,576,113,621,109,627,108,628,105,639,107,693,101,711,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,254,150,260,117,308,118,316,51,320,51,338,61,359,75,406,100,423,113,435,119,438,122,439,132,442,132,443,129,446,130,447,148,449,148,454,14,457,16,463,73,471,114,475,149,493,135,516,125,569,114,693,101,698,103,710,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,255,149,259,125,289,124,296,64,301,64,321,72,372,95,378,96,387,102,417,113,423,15,427,16,454,92,471,133,475,149,493,135,508,128,539,119,562,115,686,101,693,101,698,104,710,117,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,252,150,255,149,260,130,276,130,283,76,386,107,392,19,397,20,406,37,464,125,474,149,477,149,493,135,508,128,543,118,562,115,687,101,697,103,711,118,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,452],
+    [230,156,230,158,246,158,251,151,255,149,256,144,258,144,260,134,267,133,273,88,358,106,363,32,365,26,370,28,386,47,444,106,463,129,474,150,495,134,523,123,570,114,625,109,627,106,634,108,691,101,698,104,711,118,727,115,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,451],
+    [229,156,229,158,247,157,255,148,262,132,266,99,333,109,338,36,340,35,346,37,438,109,464,134,474,150,495,134,527,122,563,115,634,108,636,105,643,107,692,101,711,118,727,116,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,451],
+    [229,156,246,157,254,149,258,140,262,110,278,109,279,111,310,113,316,47,318,45,433,112,456,129,474,150,495,134,527,122,571,114,635,108,636,105,645,107,692,101,711,118,727,116,727,118,767,418,510,447,502,450,451,444,449,440,321,443,190,451],
+    [229,156,246,157,254,149,260,118,292,118,299,57,422,111,455,131,466,140,474,150,495,134,527,122,572,114,628,109,629,106,635,108,636,105,646,107,682,103,685,101,697,104,711,118,727,116,727,118,767,418,510,448,502,451,451,444,449,440,321,443,190,451],
+    [229,156,246,157,251,150,255,148,259,125,278,125,284,70,306,75,416,113,452,131,474,150,495,134,520,124,565,115,629,109,630,106,636,108,637,105,648,107,656,106,657,103,666,105,687,101,698,104,699,108,710,118,727,116,727,118,767,418,510,448,502,451,451,444,449,440,321,443,190,451],
+    [229,156,246,157,256,144,258,132,268,131,274,80,413,116,451,132,474,150,495,134,520,124,558,116,630,109,632,106,640,108,656,106,657,103,667,105,688,101,697,103,699,108,711,119,727,116,727,118,767,418,510,448,502,451,451,444,449,440,320,443,189,451],
+    [229,156,245,157,255,148,258,136,261,133,262,113,266,92,363,108,418,121,458,137,473,150,476,150,482,143,495,134,524,123,574,114,622,110,629,106,641,108,668,105,669,103,693,102,711,119,723,116,727,117,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [229,156,246,156,254,148,261,102,370,114,413,122,453,135,473,150,476,150,490,137,511,127,541,119,567,115,693,102,711,119,727,117,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [229,156,246,156,253,148,256,118,259,110,351,116,404,122,449,134,461,140,473,150,476,150,490,137,506,129,528,122,560,116,693,102,711,119,727,117,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [229,155,245,156,252,148,257,118,361,120,406,124,445,133,459,139,473,150,476,150,486,140,506,129,537,120,576,114,664,106,682,104,685,102,696,103,699,109,712,119,727,117,767,419,510,447,502,450,451,444,449,440,320,443,189,451],
+    [228,155,245,156,247,154,253,147,257,124,379,123,403,125,433,130,452,136,473,150,476,150,486,140,506,129,533,121,561,116,627,110,629,108,636,109,637,107,647,108,696,103,697,107,710,119,727,117,767,419,510,447,502,450,451,444,449,440,320,442,189,450],
+    [228,154,228,156,245,156,254,146,257,130,261,129,346,125,404,126,442,133,456,138,473,150,476,150,486,140,509,128,533,121,562,116,692,103,702,110,711,120,726,117,767,419,510,448,502,451,451,444,449,440,320,442,189,450],
+    [228,154,246,155,254,146,257,134,259,133,311,129,361,126,416,128,445,134,460,140,473,150,476,150,492,136,525,123,563,116,628,110,629,107,640,109,641,107,650,108,694,103,711,120,726,117,767,419,510,448,502,451,451,444,449,440,320,442,189,450],
+    [228,153,228,155,245,155,256,144,258,136,346,128,402,127,416,129,418,127,422,130,453,137,465,143,473,150,476,150,492,136,518,125,563,116,630,110,632,107,641,109,642,107,651,108,695,103,711,120,727,118,767,420,510,447,502,450,451,444,449,440,320,442,189,450],
+    [228,153,228,155,245,155,257,143,258,138,376,127,412,129,418,127,421,130,432,131,455,138,476,151,481,144,492,136,522,124,564,116,630,110,631,107,643,109,694,104,711,120,726,118,767,420,510,447,502,450,451,444,449,440,320,442,189,450],
+    [228,152,228,155,245,155,258,143,259,139,368,128,409,128,436,132,455,138,476,151,481,144,492,136,522,124,565,116,626,111,632,110,633,107,646,109,674,106,676,104,696,104,697,108,711,120,726,118,767,420,510,447,502,450,451,444,449,440,320,442,189,450],
+    [228,152,228,154,245,154,250,147,260,140,372,128,406,128,436,132,455,138,476,151,481,144,492,136,522,124,573,115,626,111,627,109,633,110,634,107,647,109,696,104,697,108,706,114,710,120,726,118,767,420,510,447,502,450,451,444,449,440,320,442,188,449],
+    [227,151,244,152,255,141,264,139,368,128,411,128,437,132,453,137,465,143,473,150,476,150,482,143,494,135,512,127,534,121,582,114,626,111,632,110,633,107,646,109,674,106,676,104,696,103,698,109,709,119,716,120,726,118,767,420,510,448,502,451,451,444,449,440,319,441,187,448],
+    [225,151,225,148,243,148,250,141,264,137,368,127,405,127,446,134,463,141,476,150,484,141,501,131,538,120,689,103,696,104,710,120,726,118,767,420,510,448,502,451,451,445,449,441,319,441,186,446],
+    [224,145,224,143,242,144,249,137,260,134,358,126,406,126,441,132,453,136,473,149,476,149,486,139,505,129,532,121,560,117,561,115,567,116,638,109,639,107,648,108,684,104,687,102,696,103,709,119,726,118,766,421,510,448,502,451,450,445,448,441,317,439,184,443],
+    [222,138,241,139,253,130,355,124,397,124,423,127,444,132,460,139,475,149,494,133,522,123,557,117,558,115,564,116,623,110,626,108,633,109,634,106,643,108,692,102,696,103,709,119,725,116,725,119,766,421,510,449,502,452,450,445,448,441,317,438,183,440],
+    [220,132,240,133,251,125,266,124,356,121,397,122,444,131,461,139,474,149,483,140,505,128,533,120,562,115,627,109,628,107,637,108,693,102,696,103,699,109,708,118,724,116,724,118,766,421,509,449,501,452,449,445,447,441,315,436,181,436],
+    [219,125,219,123,239,126,252,118,391,118,441,129,457,136,471,148,474,148,489,135,506,127,531,120,558,116,560,114,566,115,690,101,696,104,697,108,708,117,724,116,724,118,764,422,509,449,501,452,448,446,446,442,314,434,179,431],
+    [218,116,218,114,240,118,248,112,259,110,361,114,403,118,430,124,449,131,461,138,470,147,473,147,489,134,507,126,532,119,562,114,689,101,704,115,723,115,723,117,762,422,501,453,447,446,178,426],
+    [218,106,242,109,245,105,262,102,396,114,441,126,459,136,469,147,472,147,487,134,502,127,534,118,572,112,654,104,655,101,662,103,689,99,704,115,721,113,721,115,761,423,501,453,446,446,182,421],
+    [220,96,219,95,243,100,250,95,262,93,398,111,428,119,446,127,462,138,468,146,483,135,502,126,530,118,567,112,689,99,703,115,716,112,720,113,759,424,501,453,445,447,183,415],
+    [224,86,221,85,245,90,253,85,267,83,393,106,424,115,444,124,457,133,467,145,482,134,499,126,531,117,568,111,680,98,686,98,701,113,718,111,718,113,757,425,501,454,444,448,184,409],
+    [225,75,231,74,250,80,257,76,271,73,381,98,417,109,439,119,451,127,465,144,486,130,504,123,537,115,570,110,683,97,699,112,716,111,755,426,500,454,442,448,186,403],
+    [231,65,231,62,252,70,273,64,282,64,398,98,437,115,458,133,463,143,466,143,478,133,507,121,563,110,679,96,687,100,696,111,714,110,714,112,752,427,500,454,439,448,193,399],
+    [239,54,239,51,243,51,260,61,282,56,283,54,290,54,392,90,438,113,454,127,462,141,484,128,506,120,564,109,669,96,680,96,686,99,687,103,694,110,711,108,711,111,750,427,499,455,437,449,202,393],
+    [249,43,249,40,255,40,268,50,276,50,301,44,394,84,442,113,453,125,460,140,487,125,505,119,565,108,669,95,678,95,692,109,709,108,709,110,747,429,495,456,434,450,214,388],
+    [261,31,267,30,283,41,311,37,312,34,315,34,393,75,438,106,451,121,458,139,476,128,497,120,565,107,668,94,676,94,689,108,706,107,744,430,491,456,430,450,229,384],
+    [276,19,282,20,295,33,333,27,355,40,429,93,448,114,453,124,456,137,474,127,499,118,565,106,667,93,674,93,686,107,703,105,703,107,740,431,484,457,425,450,246,381],
+    [293,6,293,12,300,12,312,25,338,22,348,24,349,20,356,23,414,71,435,92,450,115,455,134,479,123,510,114,665,92,671,92,683,106,700,104,736,432,477,458,420,449,267,379],
+    [310,2,313,6,314,3,319,3,328,14,334,18,366,16,369,21,371,21,372,14,375,14,411,53,439,88,448,106,454,132,492,117,519,111,664,91,669,91,680,105,697,103,697,105,732,433,468,460,420,451,293,379],
+    [334,2,334,0,343,0,350,12,388,12,391,15,392,21,394,21,395,10,400,12,443,82,451,111,452,130,480,119,518,110,663,90,666,90,677,104,694,103,728,435,461,460,420,456,316,375],
+    [359,2,359,0,369,0,375,9,412,10,414,11,416,22,418,22,419,9,423,9,447,71,451,89,454,126,511,110,656,90,665,90,674,103,690,101,690,103,724,436,453,461,420,464,344,376],
+    [385,0,394,0,396,6,400,7,437,10,440,30,442,30,443,9,448,9,456,56,459,122,515,108,656,89,661,89,671,102,687,100,687,102,719,437,455,461,407,453,374,383],
+    [410,0,420,0,421,5,462,11,465,26,467,26,470,8,472,8,475,115,520,106,565,101,570,100,571,97,581,99,649,89,659,89,668,101,683,99,683,102,715,439,455,460,414,455,399,426],
+    [404,100,407,94,409,94,421,55,426,45,435,0,446,0,449,6,486,13,488,25,490,25,494,11,497,11,498,109,650,88,656,88,664,100,680,99,680,102,710,440,453,461,408,455,397,451],
+    [394,121,398,115,412,94,437,45,439,45,461,0,472,0,473,8,509,17,511,23,513,23,517,15,520,15,522,104,650,87,653,87,661,99,676,98,676,101,706,441,451,461,409,457,391,452],
+    [391,117,395,114,413,94,414,90,416,90,430,74,434,66,489,0,497,0,498,12,526,20,532,24,533,28,535,28,539,21,542,21,544,100,644,87,650,87,657,98,672,97,672,100,701,443,446,461,404,457,387,452],
+    [388,114,388,111,392,111,393,107,404,101,411,92,427,78,432,76,452,55,458,52,459,49,472,39,476,38,479,33,494,22,496,18,516,0,520,0,521,2,522,17,550,28,552,33,558,28,561,28,564,97,644,86,648,87,654,97,669,96,669,98,696,444,440,462,399,457,384,453],
+    [385,110,385,108,403,99,471,50,482,47,483,43,490,41,493,35,497,35,500,30,505,30,537,5,542,6,543,23,567,34,569,38,577,35,579,94,645,86,650,96,665,96,692,445,435,462,394,457,381,453],
+    [381,108,381,105,383,106,412,92,454,69,459,64,469,61,478,55,483,56,490,50,503,45,507,39,529,30,531,25,534,25,541,19,555,12,560,13,561,29,581,40,583,45,591,42,593,92,642,85,646,94,661,95,661,97,687,447,430,462,392,458,378,454],
+    [379,107,379,104,426,85,430,81,446,76,462,67,480,61,493,53,509,47,518,46,522,41,530,41,535,34,544,33,551,27,572,19,575,19,576,36,591,46,595,52,602,50,604,90,639,85,645,95,657,94,657,96,683,448,426,463,389,460,374,455],
+    [373,105,376,107,377,101,487,63,529,45,546,41,586,25,589,25,590,43,603,53,604,59,610,57,613,88,637,85,641,94,655,93,655,96,677,449,421,463,387,461,373,456],
+    [371,103,371,101,596,32,599,32,601,52,611,61,612,66,618,65,619,86,634,85,638,93,651,93,651,95,673,451,415,463,384,461,369,457],
+    [369,101,369,97,394,93,407,88,473,73,605,38,608,39,609,59,618,72,623,72,624,85,631,84,636,93,648,92,648,94,669,452,409,463,380,462,367,458],
+    [366,99,366,96,504,68,574,51,586,50,589,49,591,45,598,47,610,44,614,45,616,68,622,78,626,79,627,84,629,84,633,92,645,91,645,93,665,453,403,464,377,462,364,459],
+    [364,97,364,94,445,81,616,49,618,49,619,52,620,72,623,81,627,83,630,91,642,91,661,454,399,464,374,463,362,460],
+    [362,94,362,92,459,79,614,54,621,54,624,83,630,90,639,90,658,455,396,464,370,463,359,460],
+    [359,92,620,57,623,57,626,90,637,89,654,457,367,464,356,461],
+    [357,91,357,89,619,59,624,60,626,89,635,89,635,83,651,458,366,465,353,462],
+    [354,89,354,91,356,91,358,87,619,60,624,61,633,77,648,459,365,465,351,463],
+    [352,88,356,86,373,84,624,61,631,70,646,460,363,466,349,463],
+    [350,86,350,89,352,89,355,84,624,62,629,63,644,461,362,466,347,464],
+    [347,85,364,78,628,62,641,462,362,466,346,464],
+    [346,85,363,77,627,63,639,463,362,467,344,464],
+    [345,84,362,76,626,64,637,464,361,467,343,464],
+    [343,83,360,76,625,64,636,465,361,467,342,464],
+    [341,83,358,75,625,65,634,466,360,467,341,464],
+    [340,82,357,75,626,65,634,467,360,468,340,465],
+    [339,82,356,74,627,66,633,468,359,468,339,465],
+    [339,81,356,74,627,67,633,469,358,468,339,466],
+    [338,81,355,74,628,67,633,470,357,468,338,466],
+    [338,80,355,73,629,68,633,470,357,469,338,466],
+    [337,80,354,73,629,68,633,471,356,469,337,467],
+    [336,79,353,73,630,69,633,471,355,469,336,467],
+    [336,79,353,73,630,69,633,472,355,469,336,467],
+    [336,79,353,73,631,70,633,472,355,469,336,467],
+    [336,79,353,72,631,71,633,472,355,470,336,467],
+    [336,79,353,72,632,71,633,473,355,470,335,467],
+    [335,79,352,72,633,71,633,473,355,470,335,467],
+    [335,79,352,72,633,72,633,473,355,470,335,467],
+    [335,79,352,72,633,72,633,473,355,470,335,467],
+    [335,79,352,72,633,72,633,473,355,470,335,467],
+    [335,79,352,72,633,72,633,473,355,471,335,467],
+    [335,79,352,72,633,72,633,473,355,471,335,467],
+    [335,79,352,71,634,72,633,473,355,471,334,467],
+    [335,79,352,71,634,72,634,472,355,471,334,467],
+    [335,79,352,71,634,73,634,472,355,471,334,467],
+    [334,79,351,71,634,73,634,472,355,472,334,467],
+    [334,79,351,71,634,73,634,472,355,472,334,467],
+    [334,79,351,71,634,73,634,472,355,472,334,467],
+    [334,79,351,70,634,73,634,472,354,472,334,468],
+    [334,79,351,70,634,73,634,472,354,472,334,468],
+    [334,79,351,70,634,73,634,472,354,472,334,468],
+    [334,79,351,70,635,73,634,472,354,473,334,468],
+    [334,79,351,70,635,73,634,471,354,473,334,468],
+    [334,79,351,70,635,74,634,471,354,473,334,468],
+    [334,79,351,70,635,74,634,471,354,473,334,468],
+    [334,79,351,70,635,74,634,471,354,473,333,468],
+    [334,79,351,69,635,74,634,471,354,474,333,468],
+    [334,79,351,69,635,74,634,471,354,474,333,468],
+    [333,79,350,69,635,74,634,471,354,474,333,468],
+    [333,79,350,69,635,74,634,471,354,474,333,468],
+    [333,79,350,69,635,74,634,471,354,474,333,468],
+    [333,79,350,69,635,74,634,470,354,474,333,468],
+    [333,79,350,69,635,74,634,470,354,475,333,468],
+    [333,79,350,69,635,74,634,470,354,475,333,468],
+    [333,79,350,69,635,74,634,470,354,475,333,468]
+  ]
+  </script>
+  <!-- A página continua utilizável se a CDN demorar ou estiver indisponível. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+  (() => {
+    'use strict';
+    const $ = s => document.querySelector(s);
+    const config = LYKEV;
+    const wrap = $('.journey'), stage = $('.hero'), book = $('#book');
+    $('.cut img').src = config.poster;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const waiting = $('.wait .label'), retry = $('.retry');
+    const clamp = n => Math.max(0, Math.min(1, n));
+    const ramp = (lo, hi, p) => {
+      const t = clamp((p - lo) / (hi - lo));
+      return t*t*(3 - 2*t);
+    };
+    const prop = (name, value) => stage.style.setProperty(name, value);
+    const span = () => Math.max(1,wrap.offsetHeight - window.innerHeight);
+    let scene = -1, target = 0, position = 0, duration = 0;
+    let raf = 0, previous = 0, observer, nativeScroll = false, lastSeek = -1;
+    let source = '', generation = 0, slowTimer, stallTimer, objectURL, fetching = false;
+    let isStatic = motion.matches;
+
+    /* Aquisição e revelação por linha, preservando o desenho de cada palavra. */
+    const buy = $('#buy'), dialog = $('#aquisicao');
+    if (config.checkout.trim()) {
+      buy.href = config.checkout;
+      buy.removeAttribute('aria-haspopup');
+    } else {
+      buy.addEventListener('click', e => { e.preventDefault(); dialog.showModal(); });
+      dialog.addEventListener('click', e => {
+        if (e.target !== dialog) return;
+        const r = dialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      });
+    }
+    let index = 0;
+    for (const line of document.querySelectorAll('.line')) {
+      const text = line.textContent;
+      line.replaceChildren();
+      line.setAttribute('aria-hidden','true');
+      const ch = document.createElement('span');
+      ch.className = 'ae-ch';
+      ch.style.setProperty('--i',index++);
+      ch.textContent = text;
+      line.append(ch);
+    }
+
+    /* Contornos medidos no MP4 de 24 fps, em coordenadas de 960 × 540.
+       O recorte e o quadro são desenhados juntos para evitar um contorno atrasado
+       em mudanças rápidas de direção. O vídeo continua sendo a única fonte. */
+    const outlines = JSON.parse($('#book-outlines').textContent);
+    const surface = $('.silhouette');
+    const ink = surface.getContext('2d');
+    const cut = $('.cut');
+    let painted = -1;
+    let canReadFrame = typeof VideoFrame === 'function';
+
+    function paintBook() {
+      if (isStatic || book.readyState < 2 || book.seeking) return;
+      let frame;
+      if (ink && canReadFrame) {
+        try { frame = new VideoFrame(book); }
+        catch { canReadFrame = false; } // Ex.: arquivos locais sem origem HTTP.
+      }
+      try {
+        const time = frame ? frame.timestamp / 1e6 : book.currentTime;
+        const i = Math.min(outlines.length - 1, Math.max(0, Math.floor(time * config.fps + .0001)));
+        if (i === painted) return;
+        const coords = outlines[i];
+        if (ink) {
+          ink.clearRect(0,0,surface.width,surface.height);
+          ink.save();
+          try {
+            ink.scale(surface.width / 960, surface.height / 540);
+            ink.beginPath();
+            for (let j = 0; j < coords.length; j += 2) ink.lineTo(coords[j], coords[j+1]);
+            ink.closePath();
+            ink.clip();
+            ink.drawImage(frame || book,0,0,960,540);
+          } finally { ink.restore(); }
+        } else {
+          const vertices = [];
+          for (let j = 0; j < coords.length; j += 2) {
+            vertices.push(coords[j]/9.6 + '% ' + coords[j+1]/5.4 + '%');
+          }
+          book.style.clipPath = 'polygon(' + vertices.join(',') + ')';
+          cut.classList.add('direct');
+        }
+        painted = i;
+        surface.dataset.frame = i;
+        stage.classList.add('has-frame');
+      } finally { frame?.close(); }
+    }
+
+    /* Scroll → tempo. A cena lê o quadro solicitado, inclusive no retorno. */
+    function render(p) {
+      // A capa começa a girar em 2 s. A página dupla ocupa 4 a 12 s.
+      const spread = ramp(.11,.255,p) * (1 - ramp(.785,.886,p));
+      prop('--spread',spread.toFixed(4));
+      prop('--depth',(ramp(0,.5,p) * (1 - ramp(.81,1,p))).toFixed(4));
+      prop('--resolve',ramp(.82,1,p).toFixed(4));
+      prop('--p',p.toFixed(5));
+      const next = p < .208 ? 0 : p < .696 ? 1 : p < .85 ? 2 : 3;
+      if (next !== scene) {
+        scene = next;
+        $('#number').textContent = String(scene + 1).padStart(2,'0');
+        $('.chapter').textContent = config.chapters[scene];
+        const cards = document.querySelectorAll('.sx-panel');
+        cards[0].classList.toggle('lit',scene === 3);
+        cards[1].classList.toggle('lit',scene === 2);
+        if (!isStatic && p > 0) {
+          $('.chapter').animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
+            {duration:440,easing:'cubic-bezier(.16,1,.3,1)'});
+        }
+      }
+      $('#progress').setAttribute('aria-valuenow',Math.round(100*p));
+      const end = p >= .999;
+      if (stage.classList.contains('end') !== end) {
+        stage.classList.toggle('end',end);
+        $('.hint .label').textContent = end ? 'Voltar ao início' : 'Role para folhear';
+      }
+    }
+
+    function requestPosition(p) {
+      if (isStatic) return;
+      target = clamp(p);
+      $('#prev').disabled = target < .001;
+      $('#next').disabled = target >= .999;
+      schedule();
+    }
+    function schedule() {
+      if (!raf && !isStatic) raf = requestAnimationFrame(tick);
+    }
+    function tick(now) {
+      raf = 0;
+      if (isStatic) return;
+      const dt = previous ? Math.min(now - previous,64) : 16;
+      previous = now;
+      const k = 1 - Math.exp(-dt / config.motion.smoothingMs);
+      position += (target - position)*k;
+      if (Math.abs(position-target) < .00085) position = target;
+      // Não empilha pedidos enquanto o decodificador procura o quadro anterior.
+      if (duration && !book.seeking && !fetching) {
+        const time = Math.min(position*duration, duration - .5/config.fps);
+        const settled = position === target;
+        if (Math.abs(time-lastSeek) > (settled ? .0001 : .6/config.fps)) {
+          lastSeek = time;
+          if (Math.abs(book.currentTime - time) > .0001) {
+            book.currentTime = time;
+            if (Math.abs(book.currentTime - time) > .09 && book.readyState >= 2) bufferLocally();
+          }
+        }
+      }
+      if (!duration || !book.seeking) render(position);
+      if (position !== target) schedule();
+      else previous = 0;
+    }
+    book.addEventListener('seeked', () => {
+      if (!duration || isStatic) return;
+      paintBook();
+      render(book.currentTime > duration - 1/config.fps ? 1 : clamp(book.currentTime / duration));
+      schedule();
+    });
+    book.addEventListener('play', () => book.pause());
+
+    /* Carregamento progressivo, reabertura pelo original e fallback estático.
+       Servidores simples que não oferecem Range podem precisar de uma URL de Blob. */
+    function clearTimers() {
+      clearTimeout(slowTimer);
+      clearTimeout(stallTimer);
+    }
+    function loadVideo(url) {
+      clearTimers();
+      generation++;
+      source = url;
+      duration = 0;
+      lastSeek = -1;
+      painted = -1;
+      fetching = false;
+      book.muted = true;
+      book.playsInline = true;
+      book.pause();
+      book.src = url;
+      book.load();
+      slowTimer = setTimeout(() => {waiting.hidden = false;},1800);
+      stallTimer = setTimeout(onFailure,22000);
+    }
+    function onFailure() {
+      if (isStatic || !source) return;
+      if (source === config.video) { loadVideo(config.original); return; }
+      setStatic(true);
+      retry.hidden = false;
+    }
+    async function bufferLocally() {
+      if (fetching || source.startsWith('blob:') || location.protocol === 'file:') return;
+      const id = generation;
+      fetching = true;
+      try {
+        const response = await fetch(source);
+        if (!response.ok) throw new Error('MP4 ' + response.status);
+        const data = await response.blob();
+        if (id !== generation) return;
+        objectURL = URL.createObjectURL(data);
+        loadVideo(objectURL);
+      } catch {
+        if (id === generation) onFailure();
+      }
+    }
+    book.addEventListener('loadedmetadata', () => {
+      if (isStatic) return;
+      if (!Number.isFinite(book.duration) || book.duration <= 0) { onFailure(); return; }
+      duration = book.duration;
+      book.pause();
+      schedule();
+    });
+    book.addEventListener('loadeddata', () => {
+      if (isStatic) return;
+      clearTimers();
+      waiting.hidden = true;
+      paintBook();
+      if (!book.seekable.length || book.seekable.end(book.seekable.length-1) < duration-.1) bufferLocally();
+      schedule();
+    });
+    book.addEventListener('error',onFailure);
+    $('.cut img').addEventListener('error',function() {
+      if (!this.src.endsWith('inicial.png')) {
+        this.style.clipPath = 'none';
+        this.src = 'rawarch/inicial.png';
+        this.style.height = '77%';
+        this.style.top = '9.5%';
+      }
+    });
+
+    /* O sticky fixa a única seção. GSAP e a alternativa nativa usam o mesmo eixo. */
+    function readScroll() { requestPosition(window.scrollY / span()); }
+    function bindScroll() {
+      if (isStatic) return;
+      if (window.gsap && window.ScrollTrigger && !observer) {
+        gsap.registerPlugin(ScrollTrigger);
+        window.removeEventListener('scroll',readScroll);
+        nativeScroll = false;
+        const driver = {p:0};
+        observer = gsap.to(driver,{
+          p:1, duration:1, ease:'none', onUpdate:() => requestPosition(driver.p),
+          scrollTrigger:{
+            trigger:wrap, start:'top top', end:() => '+=' + span(), scrub:true,
+            invalidateOnRefresh:false, onRefresh:trigger => requestPosition(trigger.progress)
+          }
+        });
+      } else if (!observer && !nativeScroll) {
+        window.addEventListener('scroll',readScroll,{passive:true});
+        nativeScroll = true;
+      }
+      readScroll();
+    }
+    function setStatic(value) {
+      isStatic = value;
+      clearTimers();
+      waiting.hidden = retry.hidden = true;
+      $('.foot').hidden = value;
+      stage.classList.toggle('static',value);
+      wrap.style.height = value ? '100dvh' : '';
+      if (value) {
+        generation++;
+        observer?.scrollTrigger?.kill();
+        observer?.kill();
+        observer = null;
+        window.removeEventListener('scroll',readScroll);
+        nativeScroll = false;
+        source = '';
+        book.pause();
+        book.removeAttribute('src');
+        book.load();
+        if (objectURL) { URL.revokeObjectURL(objectURL); objectURL = null; }
+        stage.classList.remove('has-frame');
+        position = target = duration = 0;
+        render(0);
+      } else {
+        loadVideo(config.video);
+        bindScroll();
+      }
+      runAir();
+    }
+    retry.onclick = () => setStatic(false);
+    motion.addEventListener('change',() => setStatic(motion.matches));
+    document.addEventListener('DOMContentLoaded',bindScroll);
+    window.addEventListener('resize',() => {
+      if (isStatic) return;
+      if (observer) observer.scrollTrigger.refresh();
+      else readScroll();
+    });
+    function step(direction) {
+      const stops = config.stops;
+      const p = direction > 0 ? stops.find(v => v > target+.002) ?? 1 :
+        [...stops].reverse().find(v => v < target-.002) ?? 0;
+      window.scrollTo({top:p*span(),behavior:'smooth'});
+    }
+    $('#next').onclick = () => step(1);
+    $('#prev').onclick = () => step(-1);
+    $('.hint').onclick = () => target >= .999 ? window.scrollTo({top:0,behavior:'smooth'}) : step(1);
+
+    /* Profundidade ambiente. A camada de brasas é independente do recorte do livro. */
+    const air = $('.particles'), ctx = air.getContext('2d');
+    let airFrame = 0, lastPaint = 0, dx = 0, dy = 0, x = 0, y = 0;
+    const motes = Array.from({length:146},() => [Math.random(),Math.random(),Math.random(),Math.random()*6.28]);
+    function resizeAir() {
+      const d = Math.min(1.5,window.devicePixelRatio);
+      air.width = Math.round(stage.clientWidth*d);
+      air.height = Math.round(stage.clientHeight*d);
+      ctx.setTransform(d,0,0,d,0,0);
+    }
+    function paint(now) {
+      airFrame = requestAnimationFrame(paint);
+      if (now-lastPaint < 33) return;
+      lastPaint = now;
+      x += (dx-x)*.075; y += (dy-y)*.075;
+      prop('--dx',x.toFixed(2)+'px');prop('--dy',y.toFixed(2)+'px');
+      const t = now*.001*config.motion.intensity, w = stage.clientWidth, h = stage.clientHeight;
+      ctx.clearRect(0,0,w,h);
+      ctx.shadowColor='#fb7622';
+      for (let i=0; i<(w<760 ? 48 : motes.length); i++) {
+        const [a,b,z,s] = motes[i];
+        const v = (b+t*(.009+z*.018)+position*.08)%1;
+        const px = a*w + Math.sin(t*.43+s)*19 + x*z*3;
+        const py = h*(1.06-v*.86)+y*z;
+        const size = .5 + z*z*1.15;
+        ctx.globalAlpha = (.57+.35*Math.sin(t*1.25+s))*(1-v*v*v);
+        ctx.fillStyle = z>.65?'#ffb154':'#f48230';
+        ctx.shadowBlur = z>.63 ? 5 : 0;
+        ctx.beginPath();ctx.ellipse(px,py,size*.62,size*(z>.8?1.58:1),.65,0,Math.PI*2);ctx.fill();
+      }
+    }
+    function runAir() {
+      cancelAnimationFrame(airFrame);
+      resizeAir();
+      if (!document.hidden && !isStatic) airFrame = requestAnimationFrame(paint);
+    }
+    window.addEventListener('resize',resizeAir);
+    document.addEventListener('visibilitychange',runAir);
+    stage.addEventListener('pointermove',e => {
+      if (isStatic || !finePointer.matches) return;
+      const amount = config.motion.parallaxPx*config.motion.intensity;
+      dx = (e.clientX/innerWidth-.5)*amount*2;
+      dy = (e.clientY/innerHeight-.5)*amount*2;
+    },{passive:true});
+    stage.addEventListener('pointerleave', () => { dx=dy=0; });
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('pointermove',e => {
+        if (isStatic || !finePointer.matches) return;
+        const r=card.getBoundingClientRect(), u=(e.clientX-r.left)/r.width, v=(e.clientY-r.top)/r.height;
+        card.style.setProperty('--sx',u*100+'%');card.style.setProperty('--sy',v*100+'%');
+        card.style.transform='perspective(900px) rotateY('+((u-.5)*3)+'deg) rotateX('+((.5-v)*3)+'deg) translateY(-2px)';
+      });
+      card.addEventListener('pointerleave',()=>card.removeAttribute('style'));
+    });
+    setStatic(motion.matches);
+  })();
+  </script>
+</body>
+</html>

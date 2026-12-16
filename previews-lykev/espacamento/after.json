@@ -1,0 +1,170 @@
+[
+  {
+    "width": 1440,
+    "whole": 8267,
+    "content": 4322,
+    "sections": [
+      {
+        "id": "historia",
+        "height": 475,
+        "padding": "76.32px"
+      },
+      {
+        "id": "lykev",
+        "height": 706,
+        "padding": "77.76px"
+      },
+      {
+        "id": "vinculos",
+        "height": 706,
+        "padding": "76.32px"
+      },
+      {
+        "id": "talus",
+        "height": 650,
+        "padding": "76.32px"
+      },
+      {
+        "id": "previa",
+        "height": 544,
+        "padding": "76.32px"
+      },
+      {
+        "id": "livro",
+        "height": 674,
+        "padding": "76.32px"
+      },
+      {
+        "id": "autor",
+        "height": 500,
+        "padding": "76.32px"
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "whole": 7993,
+    "content": 5068,
+    "sections": [
+      {
+        "id": "historia",
+        "height": 687,
+        "padding": "48px"
+      },
+      {
+        "id": "lykev",
+        "height": 806,
+        "padding": "40px 54px"
+      },
+      {
+        "id": "vinculos",
+        "height": 1036,
+        "padding": "48px"
+      },
+      {
+        "id": "talus",
+        "height": 687,
+        "padding": "160px 48px"
+      },
+      {
+        "id": "previa",
+        "height": 578,
+        "padding": "48px"
+      },
+      {
+        "id": "livro",
+        "height": 836,
+        "padding": "48px"
+      },
+      {
+        "id": "autor",
+        "height": 378,
+        "padding": "48px"
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "whole": 7695,
+    "content": 4170,
+    "sections": [
+      {
+        "id": "historia",
+        "height": 523,
+        "padding": "52px"
+      },
+      {
+        "id": "lykev",
+        "height": 591,
+        "padding": "52px"
+      },
+      {
+        "id": "vinculos",
+        "height": 953,
+        "padding": "52px"
+      },
+      {
+        "id": "talus",
+        "height": 620,
+        "padding": "52px"
+      },
+      {
+        "id": "previa",
+        "height": 445,
+        "padding": "52px"
+      },
+      {
+        "id": "livro",
+        "height": 571,
+        "padding": "52px"
+      },
+      {
+        "id": "autor",
+        "height": 392,
+        "padding": "52px"
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "whole": 7636,
+    "content": 5606,
+    "sections": [
+      {
+        "id": "historia",
+        "height": 741,
+        "padding": "48px"
+      },
+      {
+        "id": "lykev",
+        "height": 860,
+        "padding": "40px 54px"
+      },
+      {
+        "id": "vinculos",
+        "height": 1314,
+        "padding": "48px"
+      },
+      {
+        "id": "talus",
+        "height": 799,
+        "padding": "160px 48px"
+      },
+      {
+        "id": "previa",
+        "height": 614,
+        "padding": "48px"
+      },
+      {
+        "id": "livro",
+        "height": 813,
+        "padding": "48px"
+      },
+      {
+        "id": "autor",
+        "height": 406,
+        "padding": "48px"
+      }
+    ]
+  }
+]

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission IX-7 — Design System</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="assets/css/catalog.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+  </head>
+  <body>
+    <header class="catalog-header">
+      <div class="catalog-mark" aria-label="Mission IX-7 design system">
+        <span class="catalog-mark__icon" aria-hidden="true"></span>
+        <span>MISSION IX-7</span>
+      </div>
+      <nav class="catalog-nav" aria-label="Design system sections">
+        <a href="#overview" aria-current="page">OVERVIEW</a>
+        <a href="#components">COMPONENTS</a>
+      </nav>
+    </header>
+    <main class="catalog-main">
+      <section id="overview-view" class="catalog-view" aria-label="Overview">
+        <iframe src="assets/overview/index.html" title="Mission IX-7 overview"></iframe>
+      </section>
+      <section id="components-view" class="catalog-view components-view" aria-label="Components" hidden>
+        <div class="components-shell">
+          <aside class="components-sidebar" aria-label="Components sections">
+            <a href="#components-typography">Typography</a>
+            <a href="#components-colors">Colors</a>
+            <a href="#components-surfaces">Surfaces</a>
+            <a href="#components-icons">Icons</a>
+            <a href="#components-motion">Motion</a>
+            <a href="#components-actions">Actions</a>
+            <a href="#components-navigation">Navigation</a>
+            <a href="#components-inputs">Inputs &amp; Forms</a>
+            <a href="#components-cards">Cards &amp; Containers</a>
+            <a href="#components-data">Data Display</a>
+            <a href="#components-feedback">Feedback &amp; Status</a>
+            <a href="#components-content">Content &amp; Text Groups</a>
+            <a href="#components-controls">Selection &amp; Control</a>
+          </aside>
+          <div class="components-content">
+            <section class="component-group" id="components-typography">
+              <h1 class="component-group__title">Typography</h1>
+              <div class="type-list">
+                <div class="type-row" data-source=".h1"><div><strong>Heading 1</strong><span>Rajdhani · weight 500</span></div><p class="h1">IX-7 DESIGN SYSTEM</p><span>21px | 21px | 21px</span></div>
+                <div class="type-row" data-source=".h2"><div><strong>Heading 2</strong><span>Rajdhani · weight 500</span></div><p class="h2">#151410</p><span>20px | 20px | 20px</span></div>
+                <div class="type-row" data-source=".h3"><div><strong>Heading 3</strong><span>Rajdhani · weight 500</span></div><p class="h3">SPECIMENS</p><span>11px | 11px | 11px</span></div>
+                <div class="type-row" data-source=".t1"><div><strong>Text 1</strong><span>IBM Plex Mono · weight 400</span></div><p class="t1">MISSION CONTROL INTERFACE</p><span>11px | 11px | 11px</span></div>
+                <div class="type-row" data-source=".hero-description"><div><strong>Description</strong><span>IBM Plex Mono · weight 400</span></div><p class="hero-description">An interface language built from precise type, layered surfaces, and restrained signals.</p><span>10px | 10px | 10px</span></div>
+                <div class="type-row" data-source=".t2"><div><strong>Text 2</strong><span>IBM Plex Mono · weight 400</span></div><p class="t2">Maintain clear hierarchy</p><span>9px | 9px | 9px</span></div>
+                <div class="type-row" data-source=".btn2"><div><strong>Control</strong><span>IBM Plex Mono · weight 400</span></div><p class="btn2">VIEW FOUNDATIONS</p><span>8px | 8px | 8px</span></div>
+                <div class="type-row" data-source=".t3"><div><strong>Meta</strong><span>IBM Plex Mono · weight 400</span></div><p class="t3">SURFACE</p><span>8px | 8px | 8px</span></div>
+                <div class="type-row" data-source=".telemetry-card .t3"><div><strong>Micro</strong><span>IBM Plex Mono · weight 400</span></div><p class="t3 micro-sample">ACCENT</p><span>7px | 7px | 7px</span></div>
+                <div class="type-row" data-source=".camera-direction"><div><strong>Direction</strong><span>Rajdhani · weight 400</span></div><p class="camera-direction-sample">⌃</p><span>22px | 22px | 22px</span></div>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-colors">
+              <h1 class="component-group__title">Colors</h1>
+              <div class="color-groups">
+                <section class="card color-group" data-source="body, .scene-background, .card">
+                  <h2 class="h3">SURFACES</h2>
+                  <div class="color-list">
+                    <article data-source="--color-ink"><i style="--swatch:#151410"><code>#151410</code></i><div><strong>Page background</strong><span>--color-ink · body</span></div></article>
+                    <article data-source="--color-earth"><i style="--swatch:#4b4037"><code>#4B4037</code></i><div><strong>Scene base</strong><span>--color-earth · image fallback</span></div></article>
+                    <article data-source="--color-panel"><i class="swatch-over-scene" style="--swatch:rgba(31,29,25,.48)"><code>rgba(31,29,25,.48)</code></i><div><strong>Glass panel</strong><span>--color-panel · cards and strips</span></div></article>
+                  </div>
+                </section>
+
+                <section class="card color-group" data-source="body, .t3">
+                  <h2 class="h3">TEXT &amp; ICONS</h2>
+                  <div class="color-list color-list--compact">
+                    <article data-source="--color-light"><i style="--swatch:#d8cfc2"><code>#D8CFC2</code></i><div><strong>Primary</strong><span>--color-light · headings and controls</span><small>11.96:1 on page background</small></div></article>
+                    <article data-source="--color-muted"><i style="--swatch:rgba(224,216,205,.58)"><code>rgba(224,216,205,.58)</code></i><div><strong>Secondary</strong><span>--color-muted · labels and metadata</span><small>5.10:1 on page background</small></div></article>
+                  </div>
+                </section>
+
+                <section class="card color-group" data-source=".card, .lander-controls">
+                  <h2 class="h3">BORDERS</h2>
+                  <div class="color-list color-list--compact">
+                    <article data-source="--color-line"><i style="--swatch:rgba(225,216,203,.16)"><code>rgba(225,216,203,.16)</code></i><div><strong>Subtle</strong><span>--color-line · panels and icon frames</span></div></article>
+                    <article data-source="--color-line-strong"><i style="--swatch:rgba(225,216,203,.27)"><code>rgba(225,216,203,.27)</code></i><div><strong>Emphasized</strong><span>--color-line-strong · action panel</span></div></article>
+                  </div>
+                </section>
+
+                <section class="card color-group" data-source=".nominal-line, .online">
+                  <h2 class="h3">SIGNAL &amp; STATUS</h2>
+                  <div class="color-list color-list--single">
+                    <article data-source="--color-accent"><i style="--swatch:#8bb9a4"><code>#8BB9A4</code></i><div><strong>Nominal</strong><span>--color-accent · online signal and status</span></div></article>
+                  </div>
+                </section>
+
+                <section class="card color-group" data-source=".nav-item, .lander-controls button">
+                  <h2 class="h3">INTERACTIVE STATES</h2>
+                  <div class="state-families">
+                    <div class="state-family">
+                      <div><strong>Navigation text</strong><span>.nav-item</span></div>
+                      <article><i style="--swatch:rgba(224,217,207,.49)"></i><code>Default · rgba(224,217,207,.49)</code></article>
+                      <article><i style="--swatch:#d8cfc2"></i><code>Hover / focus · #D8CFC2</code></article>
+                    </div>
+                    <div class="state-family">
+                      <div><strong>Panel action</strong><span>.lander-controls button</span></div>
+                      <article><i style="--swatch:rgba(228,220,209,.69)"></i><code>Default · rgba(228,220,209,.69)</code></article>
+                      <article><i style="--swatch:#fff"></i><code>Hover / focus · #FFFFFF</code></article>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="card color-group" data-source=".scene-background::before, .scene-background::after">
+                  <h2 class="h3">OVERLAYS</h2>
+                  <div class="color-list color-list--compact">
+                    <article data-source="--color-glow"><i class="swatch-over-scene" style="--swatch:rgba(208,175,146,.16)"><code>rgba(208,175,146,.16)</code></i><div><strong>Atmospheric glow</strong><span>--color-glow · center illumination</span></div></article>
+                    <article data-source="--color-vignette"><i class="swatch-over-scene" style="--swatch:rgba(11,12,10,.72)"><code>rgba(11,12,10,.72)</code></i><div><strong>Scene vignette</strong><span>--color-vignette · edge darkening</span></div></article>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-surfaces">
+              <h1 class="component-group__title">Surfaces</h1>
+              <div class="surface-list">
+                <article data-source=".scene-background::before"><i class="surface-atmosphere"></i><strong>Atmospheric overlay</strong><code>linear-gradient + radial-gradient · multiply</code></article>
+                <article data-source=".card"><i class="surface-panel"></i><strong>Glass panel</strong><code>rgba(31,29,25,.48) · blur(4px)</code></article>
+                <article data-source=".map-placeholder"><i class="surface-map"></i><strong>Map field</strong><code>grid + radial-gradient</code></article>
+                <article data-source=".camera-control"><i class="surface-radar"></i><strong>Camera dial</strong><code>repeating-conic-gradient</code></article>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-icons">
+              <h1 class="component-group__title">Icons</h1>
+              <div class="icon-list" data-source=".ico"><div><span class="ico"></span><strong>Standard · 39px</strong></div><div><span class="ico mission-ico"></span><strong>Mission · 34px</strong></div><div><span class="ico compact-ico"></span><strong>Compact · 18px</strong></div></div>
+            </section>
+
+            <section class="component-group" id="components-motion">
+              <h1 class="component-group__title">Motion</h1>
+              <div class="motion-sample" data-source=".nav-item transition"><a class="lnk nav-item" href="#components-motion"><span class="ico" aria-hidden="true"></span><span>FOUNDATIONS</span></a><code>hover / focus · color · 160ms ease</code></div>
+            </section>
+
+            <section class="component-group" id="components-actions">
+              <h1 class="component-group__title">Actions</h1>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Action panel</h2>
+                <div class="card lander-controls component-lander-controls" data-source=".lander-controls"><h3 class="h3">SPECIMENS</h3><button class="btn2" type="button">VIEW FOUNDATIONS</button><button class="btn2" type="button">EXPLORE TYPE</button><button class="btn2" type="button">INSPECT SURFACES</button><button class="btn" type="button">VIEW COMPONENTS</button><button class="btn3 more-options" type="button">MORE PATTERNS <span aria-hidden="true">•••</span></button></div>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-navigation">
+              <h1 class="component-group__title">Navigation</h1>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Sidebar navigation</h2>
+                <nav class="side-nav component-side-nav" data-source=".side-nav" aria-label="Navigation specimen">
+                  <a class="btn nav-item" href="#components-navigation"><span class="ico" aria-hidden="true"></span><span>OVERVIEW</span></a>
+                  <a class="lnk nav-item" href="#components-navigation"><span class="ico" aria-hidden="true"></span><span>FOUNDATIONS</span></a>
+                  <a class="lnk nav-item" href="#components-navigation"><span class="ico" aria-hidden="true"></span><span>TYPOGRAPHY</span></a>
+                  <a class="lnk nav-item" href="#components-navigation"><span class="ico" aria-hidden="true"></span><span>PALETTE</span></a>
+                  <a class="lnk nav-item" href="#components-navigation"><span class="ico" aria-hidden="true"></span><span>COMPONENTS</span></a>
+                  <a class="lnk nav-item" href="#components-navigation"><span class="ico" aria-hidden="true"></span><span>PATTERNS</span></a>
+                </nav>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-inputs">
+              <h1 class="component-group__title">Inputs &amp; Forms</h1>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Principle checklist</h2>
+                <section class="card2 objectives-card component-objectives" data-source=".objectives-card"><div class="objectives-heading"><h3 class="h3">CORE PRINCIPLES</h3><span class="t3 count">2</span></div><label class="objective-row t2"><input type="checkbox"><span>Maintain clear hierarchy</span><span class="objective-status" aria-hidden="true"></span></label><label class="objective-row t2"><input type="checkbox"><span>Use color as signal</span><span class="objective-status" aria-hidden="true"></span></label><a class="lnk objectives-link" href="#components-inputs">VIEW ALL PRINCIPLES <span aria-hidden="true">›</span></a></section>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-cards">
+              <h1 class="component-group__title">Cards &amp; Containers</h1>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Surface panel</h2>
+                <section class="media map-card" data-source=".map-card" aria-label="Surface specimen"><div class="map-heading"><div><h3 class="h3">SURFACE LANGUAGE</h3><p class="t3">INK&nbsp;&nbsp;EARTH&nbsp;&nbsp;DUST</p></div><span class="ico compact-ico" aria-hidden="true"></span></div><div class="img map-placeholder" role="img" aria-label="Layered surface composition"><span class="map-target" aria-hidden="true"></span><span class="t3 map-scale">LAYERED</span></div><div class="map-tools" aria-hidden="true"><span class="ico compact-ico"></span><span class="ico compact-ico"></span><span class="ico compact-ico"></span><span class="ico compact-ico"></span></div></section>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-data">
+              <h1 class="component-group__title">Data Display</h1>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Foundation strip</h2>
+                <section class="card environment-card component-environment" data-source=".environment-card"><div class="section-heading"><h3 class="h3">FOUNDATIONS</h3><span class="t2" aria-hidden="true">›</span></div><dl class="environment-grid"><div><dd class="t1">RAJDHANI</dd><dt class="t3">DISPLAY</dt></div><div><dd class="t1">PLEX MONO</dd><dt class="t3">BODY</dt></div><div><dd class="t1">COMPACT</dd><dt class="t3">DENSITY</dt></div><div><dd class="t1">HIGH</dd><dt class="t3">CONTRAST</dt></div></dl></section>
+              </div>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Token cards</h2>
+                <section class="section telemetry-panel component-telemetry" data-source=".telemetry-panel"><article class="card telemetry-card"><h3 class="h3">INK</h3><p class="h2">#151410</p><p class="t3">BASE</p><div class="chart level level-78"><span></span></div></article><article class="card telemetry-card"><h3 class="h3">EARTH</h3><p class="h2">#4B4037</p><p class="t3">SURFACE</p><div class="chart level level-61"><span></span></div></article><article class="card telemetry-card"><h3 class="h3">DUST</h3><p class="h2">#A08773</p><p class="t3">TONE</p><div class="chart level level-92"><span></span></div></article><article class="card telemetry-card"><h3 class="h3">SIGNAL</h3><p class="h2">#8BB9A4</p><p class="t3">ACCENT</p><div class="chart level level-64"><span></span></div></article></section>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-feedback">
+              <h1 class="component-group__title">Feedback &amp; Status</h1>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Status strip</h2>
+                <section class="section status-strip component-status" data-source=".status-strip"><div><span class="t3">DISPLAY FACE</span><span class="t2 online">RAJDHANI</span></div><div><span class="t3">BODY FACE</span><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="t2">IBM PLEX</span></div><div><span class="t3">INTERFACE MODE</span><span class="t2 crew">COMPACT</span></div><div><span class="t3">SIGNAL COLOR</span><span class="t2">#8BB9A4</span></div></section>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-content">
+              <h1 class="component-group__title">Content &amp; Text Groups</h1>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Hero brief</h2>
+                <div class="hero-copy component-hero-copy" data-source=".hero-copy"><h3 class="h1">IX-7 DESIGN SYSTEM</h3><p class="t1 hero-subtitle">MISSION CONTROL INTERFACE</p><p class="t2 nominal-line"><span aria-hidden="true"></span>VISUAL LANGUAGE ONLINE</p><p class="t2 hero-description">An interface language built from<br>precise type, layered surfaces,<br>and restrained signals.</p></div>
+              </div>
+            </section>
+
+            <section class="component-group" id="components-controls">
+              <h1 class="component-group__title">Selection &amp; Control</h1>
+              <div class="component-specimen">
+                <h2 class="component-specimen__title">Directional control</h2>
+                <section class="media camera-panel component-camera" data-source=".camera-panel"><h3 class="h3">INTERACTION</h3><div class="chart camera-control" aria-label="Directional control specimen"><button class="camera-direction north" type="button" aria-label="Move control up">⌃</button><button class="camera-direction east" type="button" aria-label="Move control right">›</button><button class="camera-direction south" type="button" aria-label="Move control down">⌄</button><button class="camera-direction west" type="button" aria-label="Move control left">‹</button><span class="camera-center" aria-hidden="true"></span></div><div class="camera-zoom"><button class="btn2" type="button">+</button><button class="btn2" type="button">−</button></div><p class="t3">DIRECTIONAL CONTROL</p></section>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="assets/js/catalog.js"></script>
+  </body>
+</html>
