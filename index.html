@@ -56,7 +56,7 @@
     *{box-sizing:border-box}
     html,body,h1,p,figure,ol{margin:0;padding:0}
     html{background:var(--bg-void);color:var(--ink-bone);-webkit-text-size-adjust:100%}
-    body{font:400 16px/1.55 var(--font-editorial);-webkit-font-smoothing:antialiased}
+    body{isolation:isolate;font:400 16px/1.55 var(--font-editorial);-webkit-font-smoothing:antialiased}
     button,a{color:inherit;font:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;-webkit-tap-highlight-color:transparent}
     button:disabled{opacity:.34;cursor:default}
     :focus-visible{outline:2px solid var(--pale);outline-offset:5px}
@@ -340,7 +340,7 @@
     main{display:block}
     .skip-link{position:fixed;left:20px;top:12px;translate:0 -180%;z-index:40;padding:10px 20px;border-radius:30px;background:var(--pale);color:var(--bg-void)}
     .skip-link:focus{translate:0}
-    .journey{position:relative}
+    .journey{position:relative;z-index:2}
     .hero>.intro,.hero>.statement{opacity:var(--cover-copy,1)}
     .hero>.intro,.hero>.statement,.scene-word{will-change:opacity}
     .scene-word{position:absolute;top:var(--cy);right:var(--margin);translate:0 -50%;width:30.5%;z-index:3;text-align:right;opacity:var(--scene-opacity,0);pointer-events:none}
@@ -363,7 +363,7 @@
     .chapter-links a:hover{color:var(--pale)}
     .chapter-links a:hover:after{scale:1}
     .chapter-nav .continue-story{margin:0}
-    .editorial-section{position:relative;isolation:isolate;overflow:clip;padding:var(--section-space) var(--margin);background:var(--bg-void)}
+    .editorial-section{position:relative;overflow:clip;padding:var(--section-space) var(--margin)}
     .editorial-section:before{content:"";position:absolute;inset:-20% -10%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 35% 35% at 20% 55%,#e8b25a0a,transparent),radial-gradient(ellipse 32% 32% at 82% 35%,#7c553709,transparent);animation:ambient-drift 20s ease-in-out infinite alternate}
     .editorial-inner{max-width:1440px;margin-inline:auto}
     .section-label{display:flex;align-items:center;gap:16px;margin-bottom:20px;font:400 10px/1.5 var(--font-editorial);letter-spacing:.27em;text-transform:uppercase;color:var(--gold)}
@@ -382,7 +382,7 @@
     .section-rule:before,.section-rule:after{content:"";height:1px;background:linear-gradient(90deg,transparent,var(--border-gold-soft));flex:1}
     .section-rule:after{rotate:180deg}
     .section-rule svg{width:42px;height:29px}
-    .child-section{position:relative;isolation:isolate;min-height:clamp(560px,49vw,740px);display:flex;align-items:center;padding:clamp(52px,5.4vw,92px) var(--margin);overflow:clip;background:#0b0c0f}
+    .child-section{--chapter-background:#0b0c0f;position:relative;min-height:clamp(560px,49vw,740px);display:flex;align-items:center;padding:clamp(52px,5.4vw,92px) var(--margin);overflow:clip}
     .child-scene{position:absolute;inset:0;z-index:-2}
     .child-scene img{width:100%;height:100%;object-fit:cover;object-position:75% center}
     .child-section:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050609d9,#0506097a 35%,transparent 65%),linear-gradient(#050406,transparent 15% 80%,#050406)}
@@ -398,12 +398,11 @@
     .kin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
     .kin-card{position:relative;padding:24px 22px 28px;border-top:1px solid var(--border-gold-soft);border-bottom:1px solid var(--border-hair);background:linear-gradient(160deg,#e8b25a08,transparent 75%);transition:background .6s,translate .6s var(--ease-quart)}
     .kin-card:before{content:"";width:4px;height:4px;background:var(--gold);position:absolute;top:-2px;left:0;rotate:45deg}
-    .kin-card:hover{translate:0 -5px;background:linear-gradient(160deg,#e8b25a11,transparent 75%)}
     .kin-mark{font:500 clamp(42px,4.8vw,72px)/1 var(--font-prose);color:#d5b68942;display:block;margin-bottom:20px}
     .kin-card .label{font:500 clamp(11px,.75vw,13px)/1.5 var(--font-editorial);letter-spacing:.14em;color:var(--gold)}
     .kin-card h3{font:500 29px/1.15 var(--font-prose);margin:8px 0 14px}
     .kin-card p{font:300 16px/1.7 var(--font-editorial);color:var(--ink-sand);text-wrap:pretty}
-    .realm-section{min-height:620px;padding-block:var(--section-space);background:#0c0b0c}
+    .realm-section{--chapter-background:#0c0b0c;min-height:620px;padding-block:var(--section-space)}
     .realm-landscape{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 56%}
     .realm-section:before{inset:0;animation:none;background:linear-gradient(90deg,#05040612,#05040655 38%,#050406f2 76%),linear-gradient(#050406,transparent 17% 76%,#050406)}
     .realm-content{margin-left:52%;max-width:600px}
@@ -422,7 +421,7 @@
     .ae-btn-glass svg{width:16px}
     .small-note{font:300 13px/1.65 var(--font-editorial);color:var(--ink-sand);max-width:49ch}
     .preview-content .small-note{margin-top:18px}
-    .purchase-section{border-block:1px solid var(--border-hair);background:radial-gradient(ellipse at 30% 45%,#35231755,transparent 55%),#08060a}
+    .purchase-section{border-block:1px solid var(--border-hair)}
     .purchase-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--section-gap)}
     .purchase-book{position:relative;width:min(100%,480px);justify-self:center;aspect-ratio:1;display:grid;place-items:center}
     .purchase-book:before{content:"";position:absolute;inset:2%;border-radius:50%;border:1px solid var(--border-gold-soft);opacity:.4}
@@ -552,6 +551,335 @@
       .hero>.intro,.hero>.statement{opacity:1}
     }
 
+    /* 09. Acabamento Aether: reflexos, luz ambiente e movimento de leitura. */
+    :root {
+      --reading-light: rgba(234,192,132,.16);
+      --fine-gold: rgba(234,192,132,.34);
+    }
+
+    .hero .air {
+      background:
+        radial-gradient(ellipse 35% 47% at var(--cx) var(--cy), #ffd59724, #c18b4420 55%, transparent 90%),
+        radial-gradient(ellipse 38% 28% at 58% 67%, #ffac471a, transparent 80%);
+      opacity: calc(.68 + var(--spread) * .18 + var(--resolve) * .14);
+    }
+    .astrolabe .jewel {
+      filter: drop-shadow(0 0 5px #ffc36c) drop-shadow(0 0 10px #eeb25655);
+    }
+    .astrolabe::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: conic-gradient(from -45deg,transparent 0 60deg,#ffe2aa88 82deg,transparent 105deg);
+      mask-image: radial-gradient(circle closest-side,transparent 95.8%,#000 96.4% 97.1%,transparent 97.7%);
+      animation: orbit-reflection 4.2s .3s var(--ease-quart) both;
+    }
+    @keyframes orbit-reflection {
+      from { opacity: 0; rotate: -55deg; }
+      25% { opacity: .62; }
+      to { opacity: 0; rotate: 75deg; }
+    }
+    .mast .crest {
+      filter: drop-shadow(0 0 10px #eac08444);
+    }
+    .scene-word h2 em {
+      text-shadow: 0 3px 18px #eaad5726, 0 2px 6px #050406aa;
+    }
+
+    .ae-btn-aurora {
+      --button-light: calc(.23 + .24 * var(--resolve,0));
+      box-shadow: inset 0 1px 0 #fff9, 0 4px 24px -10px rgb(234 174 90 / var(--button-light));
+    }
+    .ae-btn-aurora:is(:hover,:focus-visible) {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 #fff9, 0 6px 35px -10px #f1b975a6;
+    }
+    .ae-btn-aurora:is(:hover,:focus-visible)::after {
+      background-position: -30% 0;
+    }
+    .ae-btn-aurora:active {
+      transform: translateY(0) scale(.985);
+    }
+    .ae-btn-aurora:focus-visible .ae-badge {
+      transform: translate(2px,-2px);
+    }
+    .ae-btn-glass {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(155deg,#f4d09810,#0b090c60);
+      box-shadow: inset 0 1px #ffedd80c;
+    }
+    .ae-btn-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg,transparent 32%,#ffd48e35,transparent 68%) 130% 0/250% 100%;
+      transition: background-position .9s var(--ease-wipe);
+    }
+    .ae-btn-glass:is(:hover,:focus-visible)::after {
+      background-position: -30% 0;
+    }
+    .ae-btn-glass svg, .continue-story svg, .colophon-bottom svg {
+      transition: transform .42s var(--ease-quart);
+    }
+    .ae-btn-glass:is(:hover,:focus-visible) svg,
+    .continue-story:is(:hover,:focus-visible) svg,
+    .colophon-bottom a:is(:hover,:focus-visible) svg {
+      transform: translateX(3px);
+    }
+    .close {
+      border: 1px solid transparent;
+      border-radius: 50%;
+      transition: background .3s, border-color .3s;
+    }
+    .close:is(:hover,:focus-visible) {
+      background: var(--reading-light);
+      border-color: var(--border-gold-soft);
+    }
+
+    .chapter-nav {
+      background: linear-gradient(180deg,#0c090ef2,#070509f0);
+    }
+    .chapter-nav::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg,#c4883640,var(--pale));
+      box-shadow: 0 0 9px #eac08466;
+      transform: scaleX(var(--reading-progress,0));
+      transform-origin: left;
+    }
+    .chapter-links a[aria-current="location"] {
+      color: var(--pale);
+    }
+    .chapter-links a[aria-current="location"]::after,
+    .chapter-links a:focus-visible::after {
+      scale: 1;
+    }
+    .chapter-actions {
+      display: flex;
+      gap: clamp(14px,2vw,30px);
+      align-items: center;
+    }
+    .chapter-nav .chapter-buy {
+      height: 42px;
+      padding: 0 17px;
+      gap: 9px;
+      font-size: 10px;
+      letter-spacing: .14em;
+    }
+    .chapter-buy .ae-badge {
+      width: 14px;
+    }
+
+    .section-rule {
+      transition: opacity .85s var(--ease-quart);
+    }
+    .section-rule::before, .section-rule::after {
+      transform: scaleX(var(--rule-scale,1));
+      transition: transform 1.25s var(--ease-expo);
+    }
+    .section-rule::before { transform-origin: right; }
+    .section-rule::after { transform-origin: right; }
+    .section-rule svg {
+      filter: drop-shadow(0 0 8px #eac08448);
+    }
+    .motion-ready #historia:not(.is-in-view) .section-rule {
+      --rule-scale: .8;
+      opacity: .6;
+    }
+    .child-scene img, .realm-landscape {
+      transform: scale(1.025);
+    }
+    .is-in-view .child-scene img,
+    .is-in-view .realm-landscape {
+      animation: landscape-settle 12s var(--ease-expo) both;
+    }
+    @keyframes landscape-settle {
+      from { transform: scale(1.025); }
+      to { transform: scale(1); }
+    }
+    .child-caption, .realm-caption {
+      text-shadow: 0 1px 8px #050406;
+    }
+
+    .kin-card, .preview-sheet {
+      isolation: isolate;
+      --light-x: 50%;
+      --light-y: 18%;
+    }
+    .kin-card {
+      background: linear-gradient(145deg,#e8b25a10 0%,#100d11 42%,#08070a 90%);
+      border: 1px solid var(--border-hair);
+      border-top-color: var(--fine-gold);
+      border-radius: 3px var(--radius-arch) var(--radius-arch) var(--radius-arch);
+    }
+    .kin-card::after, .preview-sheet::before {
+      content: "";
+      z-index: -1;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border: 0;
+      border-radius: inherit;
+      background: radial-gradient(ellipse 83% 70% at var(--light-x) var(--light-y),#ffd08724,transparent 90%);
+      opacity: 0;
+      transition: opacity .4s var(--ease-quart);
+    }
+    .kin-card .kin-mark {
+      transition: color .5s var(--ease-quart), text-shadow .5s var(--ease-quart);
+    }
+    .preview-sheet {
+      background: linear-gradient(150deg,#53372235,#100c13 52%,#08060a);
+      border-color: #eac08433;
+    }
+    .preview-sheet::after {
+      border-color: #eac08424;
+    }
+    .preview-sheet svg {
+      filter: drop-shadow(0 0 12px #eac08443);
+    }
+    .preview-box:focus-within .preview-sheet::before {
+      opacity: 1;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .kin-card:hover {
+        background: linear-gradient(145deg,#e8b25a15,#100d11 52%,#08070a 90%);
+        transform: translateY(-4px);
+      }
+      .kin-card:hover::after, .preview-sheet:hover::before {
+        opacity: 1;
+      }
+      .kin-card:hover .kin-mark {
+        color: #eac0847d;
+        text-shadow: 0 0 20px #eac08422;
+      }
+    }
+
+    .purchase-section {
+      --chapter-background: radial-gradient(ellipse 46% 70% at 29% 46%,#3a271d77,#0e0a0f 66%,transparent 95%), #08060a;
+    }
+    .purchase-book {
+      isolation: isolate;
+    }
+    .purchase-book::before {
+      inset: 0;
+      z-index: -1;
+      border-color: var(--fine-gold);
+      background: radial-gradient(circle at 49% 44%,#e8b25a1f 6%,#c2863c16 49%,transparent 71%);
+      box-shadow: inset 0 0 52px #eac0840c, 0 0 36px #eac0840b;
+      opacity: 1;
+    }
+    .purchase-book::after {
+      opacity: .65;
+      animation-play-state: paused;
+    }
+    .purchase-section.is-in-view .purchase-book::after {
+      animation-play-state: running;
+    }
+    .purchase-book img {
+      transition: transform .9s var(--ease-expo);
+      transform: translateY(0);
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .purchase-book:hover img,
+      .purchase-layout:focus-within .purchase-book img {
+        transform: translateY(-5px);
+      }
+    }
+    .purchase-copy .ae-btn-aurora {
+      --button-light: .54;
+    }
+    .purchase-copy .ae-btn-aurora::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(115deg,transparent 35%,#fff8 50%,transparent 65%);
+      transform: translateX(-110%);
+    }
+    .purchase-section.is-in-view .purchase-copy .ae-btn-aurora::before {
+      animation: purchase-reflection 1.1s .55s var(--ease-quart) both;
+    }
+    @keyframes purchase-reflection {
+      to { transform: translateX(110%); }
+    }
+    .author-watermark {
+      -webkit-text-stroke-color: #eac08442;
+      color: #eac08412;
+    }
+    .colophon-bottom a:is(:hover,:focus-visible) {
+      color: var(--pale);
+    }
+
+    .motion-ready [data-reveal] {
+      translate: 0 16px;
+      transition:
+        opacity .66s var(--ease-quart) var(--delay,0ms),
+        translate .85s var(--ease-expo) var(--delay,0ms),
+        transform .55s var(--ease-quart),
+        background .5s;
+    }
+    .motion-ready [data-reveal]:is(.revealed,:focus-within) {
+      opacity: 1;
+      translate: 0 0;
+    }
+    @media (max-width:650px) {
+      .chapter-nav { gap: 10px; }
+      .chapter-links { gap: clamp(12px,4vw,24px); }
+      .chapter-nav .chapter-buy {
+        min-height: 44px;
+        padding-inline: 10px;
+        font-size: 9px;
+        letter-spacing: .09em;
+      }
+      .chapter-buy .ae-badge { width: 10px; }
+      .kin-card { padding-inline: 12px; }
+      .purchase-section {
+        --chapter-background: radial-gradient(ellipse 74% 28% at 50% 22%,#3a271d8c,transparent 92%),#08060a;
+      }
+    }
+    @media (max-width:360px) {
+      .kin-card { grid-template-columns: 46px 1fr; gap: 0 12px; }
+      .chapter-nav .chapter-buy { padding-inline: 8px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .motion-ready [data-reveal] { opacity:1; translate:none; }
+      .motion-ready #historia:not(.is-in-view) .section-rule { --rule-scale:1; opacity:1; }
+      .child-scene img, .realm-landscape { transform:none; }
+      .kin-card:hover, .purchase-book:hover img, .purchase-layout:focus-within .purchase-book img { transform:none; }
+    }
+    /* Poeira dourada do Aether entre as paisagens e o conteúdo. */
+    .editorial-section::after, .child-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background: var(--chapter-background,var(--bg-void));
+    }
+    .reading-dust {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .88;
+    }
+    .editorial-inner, .child-copy, .colophon-bottom {
+      position: relative;
+      z-index: 2;
+    }
+    .child-caption { z-index: 2; }
+    @media (prefers-reduced-motion:reduce) {
+      .reading-dust { display: none; }
+    }
   </style>
   <script>
     // A mesma consulta governa o layout e o percurso. Celulares deitados usam a composição larga.
@@ -568,6 +896,7 @@
   </script>
 </head>
 <body>
+  <canvas class="reading-dust" aria-hidden="true"></canvas>
   <a class="skip-link" href="#historia">Ir para a história</a>
   <!-- Motivos originais em traço de ouro, inspirados na lombada e na capa. -->
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
@@ -689,9 +1018,15 @@
     <nav class="chapter-nav" aria-label="Explorar Crônicas de Talus">
       <a class="nav-brand" href="#abertura" aria-label="LYKEV, início">LYKEV</a>
       <div class="chapter-links">
-        <a href="#historia">A história</a><a href="#lykev">Lykev</a><a href="#livro">O livro</a>
+        <a href="#historia">A história</a><a href="#lykev">Lykev</a>
       </div>
-      <a class="continue-story" href="#autor">O autor <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="chapter-actions">
+        <a class="continue-story" href="#autor">O autor <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="ae-btn-aurora chapter-buy" href="#livro" aria-label="Ver aquisição do volume I">
+          Adquirir
+          <span class="ae-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></span>
+        </a>
+      </div>
     </nav>
 
     <!-- A história. Texto de apresentação, sem antecipar os acontecimentos do volume. -->
@@ -796,7 +1131,28 @@
           <div class="author-watermark" aria-hidden="true">LYKEV</div>
           <p class="section-label"><span>07</span> Por trás das Crônicas</p>
           <h2 class="section-heading" id="author-title">Guilherme<br><em>Machado.</em></h2>
-          <div class="body-copy"><p>Criador de Lykev e das Crônicas de Talus. É dele o universo, os personagens e a história que começa nestas páginas.</p></div>
+          <div class="body-copy">
+                <p>
+        Sempre fui fascinado pela capacidade que as histórias têm 
+        de nos transportar para outros mundos e, ao mesmo tempo, 
+        revelar algo sobre nós mesmos.
+    </p>
+
+    <p>
+        <strong>Lykev nasceu em uma mesa de RPG</strong>, 
+        mas, com o passar do tempo, sua jornada se tornou 
+        algo muito maior. Uma história sobre família, perdas, 
+        amadurecimento e o peso das escolhas.
+    </p>
+
+    <p>
+        <em>Crônicas de Talus</em> é a materialização dessa 
+        jornada e um convite para conhecer um personagem que, 
+        antes de aprender a enfrentar o mundo, precisará 
+        <strong>aprender a enfrentar a si mesmo.</strong>
+    </p>
+
+          </div>
           <a class="continue-story" href="#historia">Voltar à história <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -1211,7 +1567,7 @@
     // Mede exclusivamente a faixa inicial. O conteúdo seguinte não altera o vídeo.
     const start = () => wrap.getBoundingClientRect().top + window.scrollY;
     const span = () => Math.max(1,wrap.offsetHeight - stage.offsetHeight);
-    const storyTop = () => $('#historia').getBoundingClientRect().top + window.scrollY - $('.chapter-nav').offsetHeight;
+    const chapterNav = $('.chapter-nav');
     const scrollToY = top => window.scrollTo({top, behavior:isStatic ? 'auto' : 'smooth'});
     let scene = -1, target = 0, position = 0, duration = 0;
     let raf = 0, previous = 0, observer, nativeScroll = false, lastSeek = -1;
@@ -1511,7 +1867,11 @@
     }
     $('#next').onclick = () => step(1);
     $('#prev').onclick = () => step(-1);
-    $('.hint').onclick = () => target >= .999 ? scrollToY(storyTop()) : step(1);
+    $('.hint').onclick = () => {
+      const atEnd = window.scrollY >= start() + span() - 2;
+      if (atEnd) goToSection($('#historia'));
+      else step(1);
+    };
 
     /* Profundidade ambiente. A camada de brasas é independente do recorte do livro. */
     const air = $('.particles'), ctx = air.getContext('2d');
@@ -1559,6 +1919,91 @@
       dy = (e.clientY/innerHeight-.5)*amount*2;
     },{passive:true});
     stage.addEventListener('pointerleave', () => { dx=dy=0; });
+
+    function initReadingDust() {
+      const canvas = $('.reading-dust');
+      const ink = canvas.getContext('2d');
+      if (!ink) return;
+
+      // Movimento e distribuição de luz do canvas #dust do Aether.
+      const motes = Array.from({length:280}, () => ({
+        x:Math.random(), y:Math.random(), depth:Math.random(), phase:Math.random()*2*Math.PI
+      }));
+      let width = 0, height = 0, count = 0;
+      let frameId = 0, lastFrame = 0, seconds = 0;
+      let pointerX = 0, pointerY = 0, driftX = 0, driftY = 0;
+      let readingVisible = !('IntersectionObserver' in window);
+      const wrapPosition = (coordinate, extent) => {
+        const period = extent + 12;
+        return ((coordinate % period) + period) % period - 6;
+      };
+
+      function resizeDust() {
+        if (!readingVisible || motion.matches) return;
+        const ratio = Math.min(devicePixelRatio || 1, 1.5);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        ink.setTransform(ratio,0,0,ratio,0,0);
+        count = Math.min(motes.length, Math.max(36, Math.round(width * height / 4800)));
+      }
+
+      function drawDust(now) {
+        frameId = requestAnimationFrame(drawDust);
+        if (now - lastFrame < 32 || !width || !height) return;
+        if (lastFrame) seconds += Math.min(now - lastFrame,64) / 1000;
+        lastFrame = now;
+        driftX += (pointerX - driftX) * .085;
+        driftY += (pointerY - driftY) * .085;
+
+        ink.clearRect(0,0,width,height);
+        ink.fillStyle = '#ecc587';
+        ink.shadowColor = ink.fillStyle;
+        for (let i = 0; i < count; i++) {
+          const {x,y,depth,phase} = motes[i];
+          const left = wrapPosition(x * width + seconds * (2 + depth * 3) + driftX * depth * 14,width);
+          const top = wrapPosition(y * height - seconds * (1.8 + depth * 5) + Math.sin(seconds * .29 + phase) * 10 + driftY * depth * 9,height);
+          const distance = Math.hypot(left / width - .5,top / height - .48);
+          ink.globalAlpha = (.52 + .43 * Math.sin(seconds * .94 + phase)) * Math.min(1,distance * 2.4);
+          ink.shadowBlur = depth > .89 ? 6 : 0;
+          ink.beginPath();
+          ink.arc(left,top,.32 + 1.18 * depth ** 4,0,2 * Math.PI);
+          ink.fill();
+        }
+      }
+
+      function syncDust() {
+        if (readingVisible && !document.hidden && !motion.matches) {
+          if (frameId) return;
+          resizeDust();
+          frameId = requestAnimationFrame(drawDust);
+        } else if (frameId) {
+          cancelAnimationFrame(frameId);
+          frameId = lastFrame = 0;
+          ink.clearRect(0,0,width,height);
+        }
+      }
+
+      if ('IntersectionObserver' in window) {
+        const visibility = new IntersectionObserver(([entry]) => {
+          readingVisible = entry.isIntersecting;
+          syncDust();
+        });
+        visibility.observe(chapterNav);
+      }
+      window.addEventListener('resize',resizeDust);
+      window.addEventListener('pointermove',event => {
+        if (!frameId || !finePointer.matches || event.pointerType === 'touch') return;
+        pointerX = event.clientX / width * 2 - 1;
+        pointerY = event.clientY / height * 2 - 1;
+      },{passive:true});
+      document.addEventListener('visibilitychange',syncDust);
+      motion.addEventListener('change',syncDust);
+      syncDust();
+    }
+    initReadingDust();
+
     document.querySelectorAll('[data-tilt]').forEach(card => {
       card.addEventListener('pointermove',e => {
         if (isStatic || !finePointer.matches) return;
@@ -1568,6 +2013,16 @@
       });
       card.addEventListener('pointerleave',()=>card.removeAttribute('style'));
     });
+
+    // O reflexo acompanha o mouse apenas no card em uso.
+    for (const card of document.querySelectorAll('.kin-card,.preview-sheet')) {
+      card.addEventListener('pointermove', event => {
+        if (!finePointer.matches || motion.matches || event.pointerType === 'touch') return;
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty('--light-x', ((event.clientX - bounds.left) / bounds.width * 100) + '%');
+        card.style.setProperty('--light-y', ((event.clientY - bounds.top) / bounds.height * 100) + '%');
+      }, {passive:true});
+    }
     // Revelação progressiva usa o observador nativo. O conteúdo permanece acessível sem JS.
     const reveals = document.querySelectorAll('[data-reveal]');
     if ('IntersectionObserver' in window) {
@@ -1584,18 +2039,66 @@
         runAir();
       });
       stageObserver.observe(stage);
+      const lightObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+        }
+      });
+      for (const section of document.querySelectorAll('.editorial-section,.child-section')) {
+        lightObserver.observe(section);
+      }
     }
+
+    // A barra indica a leitura depois da apresentação animada.
+    const readingLinks = [...chapterNav.querySelectorAll('.chapter-links a,.chapter-actions a')];
+    const readingSections = readingLinks
+      .map(link => ({link, section:document.getElementById(link.hash.slice(1))}))
+      .sort((a,b) => a.section.offsetTop - b.section.offsetTop);
+    let readingFrame = 0;
+    let activeReadingLink = null;
+
+    function updateReadingPosition() {
+      readingFrame = 0;
+      const readingStart = start() + wrap.offsetHeight;
+      const readingHeight = Math.max(1, document.documentElement.scrollHeight - innerHeight - readingStart);
+      chapterNav.style.setProperty('--reading-progress', clamp((scrollY - readingStart) / readingHeight));
+
+      const readingLine = chapterNav.offsetHeight + 24;
+      let current = null;
+      for (const {link, section} of readingSections) {
+        if (section.getBoundingClientRect().top <= readingLine) current = link;
+      }
+      if (activeReadingLink !== current) {
+        activeReadingLink?.removeAttribute('aria-current');
+        current?.setAttribute('aria-current','location');
+        activeReadingLink = current;
+      }
+    }
+
+    function scheduleReadingUpdate() {
+      if (!readingFrame) readingFrame = requestAnimationFrame(updateReadingPosition);
+    }
+
+    for (const event of ['scroll','resize','load','pageshow']) {
+      window.addEventListener(event, scheduleReadingUpdate, {passive:true});
+    }
+    scheduleReadingUpdate();
+
+    function goToSection(destination) {
+      const offset = destination === wrap ? 0 : chapterNav.offsetHeight + 20;
+      scrollToY(destination.getBoundingClientRect().top + window.scrollY - offset);
+      destination.setAttribute('tabindex','-1');
+      destination.focus({preventScroll:true});
+      history.replaceState(null,'','#' + destination.id);
+    }
+
     // Navegação interna respeita movimento reduzido e a altura da barra de capítulos.
     document.querySelectorAll('a[href^="#"]:not([data-buy])').forEach(link => {
       link.addEventListener('click', e => {
         const destination = document.getElementById(link.hash.slice(1));
         if(!destination) return;
         e.preventDefault();
-        const offset = destination === wrap ? 0 : $('.chapter-nav').offsetHeight + 20;
-        scrollToY(destination.getBoundingClientRect().top + window.scrollY - offset);
-        destination.setAttribute('tabindex','-1');
-        destination.focus({preventScroll:true});
-        history.replaceState(null,'',link.hash);
+        goToSection(destination);
       });
     });
     window.addEventListener('load',()=>{bindScroll(); readScroll();});
