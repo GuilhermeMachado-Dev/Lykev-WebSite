@@ -43,6 +43,7 @@
   });
   window.LYKEV_PARTICLES.initReadingDust({ chapterNav, motion, finePointer });
   window.LYKEV_UI.initCardEffects({ finePointer, motion, getIsStatic: () => isStatic });
+  window.LYKEV_UI.initPerceptionTabs();
   window.LYKEV_UI.initReveals({
     stage,
     onStageVisibility: visible => embers.setVisible(visible)

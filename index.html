@@ -216,6 +216,68 @@
       </div>
     </section>
 
+    <!-- v0.3.0 — Percepção subjetiva de Lykev. Painel único com três manifestações selecionáveis. -->
+    <section class="editorial-section perception-section" id="percepcao" aria-labelledby="perception-title">
+      <div class="editorial-inner">
+        <header class="perception-heading">
+          <div data-reveal>
+            <p class="section-label"><span>05</span> Percepção</p>
+            <h2 class="section-heading" id="perception-title">Pelo olhar<br><em>de Lykev.</em></h2>
+          </div>
+          <p class="body-copy" data-reveal style="--delay:100ms">Desde criança, Lykev percebe cores e formas onde os outros não veem nada. Sentimentos ganham contornos, presenças deixam impressões e vínculos se tornam visíveis ao seu olhar. Antes de encontrar palavras para explicar o que sente, ele precisa viver em um mundo que só conhece assim.</p>
+        </header>
+
+        <div class="perception-panel" data-reveal style="--delay:160ms" data-perception>
+          <div class="perception-controls" role="tablist" aria-label="Manifestações pelo olhar de Lykev">
+            <button class="perception-tab" type="button" role="tab" id="tab-alegria" aria-selected="true" aria-controls="panel-alegria" tabindex="0" data-tone="alegria">
+              <span class="perception-dot" aria-hidden="true"></span>
+              <span class="perception-tab-label">Alegria</span>
+            </button>
+            <button class="perception-tab" type="button" role="tab" id="tab-afeto" aria-selected="false" aria-controls="panel-afeto" tabindex="-1" data-tone="afeto">
+              <span class="perception-dot" aria-hidden="true"></span>
+              <span class="perception-tab-label">Afeto</span>
+            </button>
+            <button class="perception-tab" type="button" role="tab" id="tab-surpresa" aria-selected="false" aria-controls="panel-surpresa" tabindex="-1" data-tone="surpresa">
+              <span class="perception-dot" aria-hidden="true"></span>
+              <span class="perception-tab-label">Surpresa</span>
+            </button>
+          </div>
+
+          <div class="perception-stage">
+            <div class="perception-view" role="tabpanel" id="panel-alegria" aria-labelledby="tab-alegria" tabindex="0">
+              <figure class="perception-media">
+                <img src="assets/images/percepcao/alegria-1280.webp" srcset="assets/images/percepcao/alegria-720.webp 720w, assets/images/percepcao/alegria-1280.webp 1280w" sizes="(max-width: 650px) calc(100vw - 48px), (max-width: 1200px) 88vw, 1040px" alt="Formas verdes translúcidas se sobrepõem em curvas ascendentes, com centro luminoso e bordas difusas." width="1280" height="720" loading="lazy" decoding="async">
+              </figure>
+              <div class="perception-caption">
+                <p class="label">Alegria</p>
+                <p class="perception-text">O verde se expande em correntes leves, abrindo espaço para uma sensação suave e viva.</p>
+              </div>
+            </div>
+
+            <div class="perception-view" role="tabpanel" id="panel-afeto" aria-labelledby="tab-afeto" tabindex="0" hidden>
+              <figure class="perception-media">
+                <img src="assets/images/percepcao/afeto-1280.webp" srcset="assets/images/percepcao/afeto-720.webp 720w, assets/images/percepcao/afeto-1280.webp 1280w" sizes="(max-width: 650px) calc(100vw - 48px), (max-width: 1200px) 88vw, 1040px" alt="Correntes azuis translúcidas formam curvas amplas e sobrepostas, com áreas claras e contornos suaves." width="1280" height="720" loading="lazy" decoding="async">
+              </figure>
+              <div class="perception-caption">
+                <p class="label">Afeto</p>
+                <p class="perception-text">Correntes azuis envolvem a percepção de Lykev, ganhando profundidade com a força de cada vínculo.</p>
+              </div>
+            </div>
+
+            <div class="perception-view" role="tabpanel" id="panel-surpresa" aria-labelledby="tab-surpresa" tabindex="0" hidden>
+              <figure class="perception-media">
+                <img src="assets/images/percepcao/surpresa-1280.webp" srcset="assets/images/percepcao/surpresa-720.webp 720w, assets/images/percepcao/surpresa-1280.webp 1280w" sizes="(max-width: 650px) calc(100vw - 48px), (max-width: 1200px) 88vw, 1040px" alt="Formas violetas irradiam de um centro luminoso irregular, com prolongamentos finos e rastros difusos." width="1280" height="720" loading="lazy" decoding="async">
+              </figure>
+              <div class="perception-caption">
+                <p class="label">Surpresa</p>
+                <p class="perception-text">Uma abertura roxa interrompe o instante, espalhando um rastro que logo começa a se desfazer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="editorial-section" id="previa" aria-labelledby="preview-title">
       <div class="editorial-inner preview-box">
         <div class="preview-sheet" aria-hidden="true" data-reveal>
@@ -223,7 +285,7 @@
           <span class="label">Crônicas de Talus &nbsp;·&nbsp; Volume I</span>
         </div>
         <div class="preview-content" data-reveal style="--delay:120ms">
-          <p class="section-label"><span>05</span> O começo da jornada</p>
+          <p class="section-label"><span>06</span> O começo da jornada</p>
           <h2 class="section-heading" id="preview-title">As primeiras páginas<br><em>estão por vir.</em></h2>
           <p class="body-copy">Uma oportunidade de conhecer a escrita e entrar na história de Lykev. A prévia de leitura está em preparação.</p>
           <button class="ae-btn-glass" type="button" data-preview aria-haspopup="dialog">Sobre a prévia <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -238,7 +300,7 @@
           <img src="assets/images/capa-lykev.jpg" width="1920" height="1080" alt="Capa de apresentação atual de LYKEV, Crônicas de Talus, Volume I, com o título provisório O Legado de Sangue." loading="lazy" decoding="async">
         </figure>
         <div class="purchase-copy" data-reveal style="--delay:120ms">
-          <p class="section-label"><span>06</span> O livro &nbsp;·&nbsp; Volume I</p>
+          <p class="section-label"><span>07</span> O livro &nbsp;·&nbsp; Volume I</p>
           <h2 class="section-heading" id="purchase-title">LYKEV</h2>
           <p class="purchase-subtitle">Crônicas de Talus</p>
           <dl class="book-data"><div><dt>Autor</dt><dd>Guilherme Machado</dd></div><div><dt>Volume</dt><dd>I</dd></div><div><dt>Título provisório</dt><dd>O Legado de Sangue</dd></div></dl>
@@ -254,7 +316,7 @@
         <div class="author-monogram" aria-hidden="true" data-reveal>GM</div>
         <div class="author-copy" data-reveal>
           <div class="author-watermark" aria-hidden="true">LYKEV</div>
-          <p class="section-label"><span>07</span> Por trás das Crônicas</p>
+          <p class="section-label"><span>08</span> Por trás das Crônicas</p>
           <h2 class="section-heading" id="author-title">Guilherme<br><em>Machado.</em></h2>
           <div class="body-copy">
                 <p>

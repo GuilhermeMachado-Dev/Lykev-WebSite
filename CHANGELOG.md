@@ -2,6 +2,18 @@
 
 As alterações relevantes serão registradas por versão. A versão 0.1.0 estabelece o estado existente como referência; não representa uma publicação ou tag Git automaticamente.
 
+## [0.3.0] — Em desenvolvimento (`feature/story-immersion`)
+
+### Seção “Pelo olhar de Lykev” — 2026-12-17
+
+- Adicionada a seção editorial `#percepcao` (“Pelo olhar de Lykev”) logo após a quarta dobra (`#talus`) e antes de `#previa`, preservando integralmente a hero, o vídeo controlado pela rolagem, os retratos da v0.2.0 e a experiência até a quarta dobra. Renumerados os rótulos editoriais subsequentes (`06`–`08`).
+- Implementado painel único (`.perception-panel`) com três botões identificados por texto (**Alegria**, **Afeto**, **Surpresa**) no padrão de abas WAI-ARIA (`role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, `aria-controls`, `aria-labelledby` e `tabindex` rotativo), mantendo no máximo uma manifestação ativa por vez e estado inicial legível (Alegria) mesmo sem interação.
+- Suporte completo a clique, toque e teclado (`ArrowLeft`, `ArrowRight`, `Home` e `End` com troca de foco e ativação), foco visível e estado selecionado perceptível além da cor (borda dourada sólida, barra indicadora inferior, fundo iluminado, peso tipográfico e anel no marcador).
+- Geradas seis cópias locais otimizadas em `assets/images/percepcao/` (`alegria`, `afeto` e `surpresa` em `720×405` e `1280×720`, WebP qualidade 87, total de 177,3 KB) a partir dos originais `2720×1530`, preservando exatamente a proporção 16:9 e as cores canônicas, sem URLs externas/Drive e sem alterar os originais.
+- Quadro com `aspect-ratio: 16 / 9`, dimensões explícitas, `srcset`/`sizes`, `loading="lazy"`, decodificação assíncrona e altura mínima estável na legenda para evitar saltos de layout ao alternar. Transição discreta de opacidade desativada em `prefers-reduced-motion`, sem flashes, áudio, carrossel automático ou dependência de WebGL.
+- **Verificações executadas:** sintaxe JS (`node --check`), dimensões exatas dos 6 WebP (`ffprobe`), auditoria case-sensitive de todas as referências e textos aprovados, testes funcionais de clique/teclado (`ArrowRight`, `ArrowLeft`, `Home`, `End`, foco e atributos ARIA) e resposta HTTP local (`200 OK` para os 6 WebP e demais assets + `206 Partial Content` em `Range` do MP4).
+- **Limitações desta entrega:** a conferência visual em navegador renderizado (desktop e celular físico/emulado) não pôde ser executada via Chrome headless dentro do sandbox local; recomenda-se revisar visualmente em `360`, `390`, `768` e `1366/1440 px` no navegador antes do commit. A seção do Grimório Marcial Sadreen permanece pendente para o próximo passo da v0.3.0.
+
 ## [0.2.0] — Em desenvolvimento
 
 ### Organização estrutural e modularização — 2026-12-16

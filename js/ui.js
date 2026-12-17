@@ -66,7 +66,7 @@ window.LYKEV_UI = (() => {
     });
 
     // O reflexo acompanha o mouse apenas no card em uso.
-    for (const card of document.querySelectorAll('.kin-card,.preview-sheet')) {
+    for (const card of document.querySelectorAll('.kin-card,.preview-sheet,.perception-panel')) {
       card.addEventListener('pointermove', event => {
         if (!finePointer.matches || motion.matches || event.pointerType === 'touch') return;
         const bounds = card.getBoundingClientRect();
@@ -166,5 +166,41 @@ window.LYKEV_UI = (() => {
     return { goToSection };
   }
 
-  return { initDialogs, initLineReveal, initCardEffects, initReveals, initReadingNav };
+  function initPerceptionTabs() {
+    for (const root of document.querySelectorAll('[data-perception]')) {
+      const tabs = [...root.querySelectorAll('[role="tab"]')];
+      const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+      if (!tabs.length || !panels.length) continue;
+
+      function activate(nextTab, moveFocus = false) {
+        const targetId = nextTab.getAttribute('aria-controls');
+        for (const tab of tabs) {
+          const active = tab === nextTab;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        }
+        for (const panel of panels) {
+          panel.hidden = panel.id !== targetId;
+        }
+        if (moveFocus) nextTab.focus();
+      }
+
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => activate(tab, false));
+        tab.addEventListener('keydown', e => {
+          const current = tabs.indexOf(tab);
+          let next = -1;
+          if (e.key === 'ArrowRight') next = (current + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          if (next === -1) return;
+          e.preventDefault();
+          activate(tabs[next], true);
+        });
+      }
+    }
+  }
+
+  return { initDialogs, initLineReveal, initCardEffects, initReveals, initReadingNav, initPerceptionTabs };
 })();

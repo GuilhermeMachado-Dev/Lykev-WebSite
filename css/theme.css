@@ -155,7 +155,7 @@
   text-shadow: 0 1px 8px #050406;
 }
 
-.kin-card, .preview-sheet {
+.kin-card, .preview-sheet, .perception-panel {
   isolation: isolate;
   --light-x: 50%;
   --light-y: 18%;
@@ -389,4 +389,47 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .kin-portrait::after, .child-portrait::after { transition:none; }
+}
+/* v0.3.0 — Acabamento Aether do painel de percepção. */
+.perception-panel {
+  position: relative;
+  border-top-color: var(--fine-gold);
+  box-shadow: 0 24px 68px #0006;
+}
+.perception-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 75% 65% at var(--light-x) var(--light-y), #ffd08716, transparent 88%);
+  opacity: 0;
+  transition: opacity .45s var(--ease-quart);
+}
+.perception-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid #eac08420;
+  background: radial-gradient(ellipse 92% 88% at 50% 50%, transparent 64%, rgba(5,4,6,.54) 100%);
+}
+.perception-tab:hover {
+  border-color: var(--border-gold-soft);
+  color: var(--pale);
+  background: rgba(240,232,220,.05);
+}
+.perception-tab:focus-visible {
+  outline: 2px solid var(--pale);
+  outline-offset: 4px;
+}
+.perception-panel:focus-within::before {
+  opacity: 1;
+}
+@media (hover:hover) and (pointer:fine) {
+  .perception-panel:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .perception-panel::before { transition: none; }
 }

@@ -59,6 +59,7 @@ O Design System utiliza fundo obsidiana, texto marfim/areia e acentos dourados, 
 | `assets/images/talus-hero.webp` | Paisagem de fundo da abertura (WebP otimizado). |
 | `assets/images/talus-atmosfera.webp` | Paisagem na seção Talus e fundo da seção Lykev. |
 | `assets/images/retratos/*-{360,720}.webp` | Cinco retratos aprovados em 3:4 com seleção responsiva por `srcset`. |
+| `assets/images/percepcao/*-{720,1280}.webp` | Três manifestações espectrais em 16:9 (Alegria, Afeto e Surpresa) na seção “Pelo olhar de Lykev”. |
 
 ## Pendências e próximos passos
 
