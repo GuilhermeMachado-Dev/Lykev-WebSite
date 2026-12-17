@@ -390,7 +390,22 @@
 @media (prefers-reduced-motion:reduce) {
   .kin-portrait::after, .child-portrait::after { transition:none; }
 }
-/* v0.3.0 — Acabamento Aether do painel de percepção. */
+/* v0.3.0 — Acabamento Aether do Grimório fechado e do painel de percepção. */
+.grimoire-media {
+  box-shadow: 0 24px 68px #0006, 0 0 42px #e8b25a08;
+}
+.grimoire-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid #eac08424;
+  background: radial-gradient(ellipse 92% 88% at 50% 50%, transparent 66%, rgba(5,4,6,.52) 100%);
+  transition: border-color .45s var(--ease-quart);
+}
+@media (hover:hover) and (pointer:fine) {
+  .grimoire-media:hover::after { border-color: #eac08455; }
+}
 .perception-panel {
   position: relative;
   border-top-color: var(--fine-gold);
@@ -431,5 +446,5 @@
   .perception-panel:hover::before { opacity: 1; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .perception-panel::before { transition: none; }
+  .grimoire-media::after, .perception-panel::before { transition: none; }
 }

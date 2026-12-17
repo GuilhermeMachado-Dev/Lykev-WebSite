@@ -4,6 +4,16 @@ As alterações relevantes serão registradas por versão. A versão 0.1.0 estab
 
 ## [0.3.0] — Em desenvolvimento (`feature/story-immersion`)
 
+### Seção “Grimório Marcial Sadreen” — 2026-12-17
+
+- Adicionada a seção compacta `#grimorio` (“Grimório Marcial Sadreen”) imediatamente após a quarta dobra (`#talus`) e antes de `#percepcao`, criando continuidade direta com a herança Sadreen e separando visualmente o Grimório fechado de `#previa` e `#livro`. Renumerados os rótulos editoriais subsequentes (`05`–`09`).
+- Composição compacta em duas colunas no desktop (texto à esquerda e imagem à direita, alternando com `#talus`) e empilhada no celular (`<= 650px`, imagem acima do texto), fechada com `.section-rule` (`#sigil`). Nenhum botão sem destino foi criado.
+- Geradas duas cópias locais otimizadas em `assets/images/grimorio/` (`grimorio-fechado-720.webp` de 45,1 KB e `grimorio-fechado-1280.webp` de 127,1 KB, WebP qualidade 87, total de 172,2 KB) a partir do original `2720×1530` preservado intacto, mantendo a silhueta inteira do livro fechado em 16:9 (`width`/`height`, `srcset`/`sizes`, `loading="lazy"`, `decoding="async"`).
+- Preservado integralmente o desenho do livro fechado, sem interação de abertura, sem páginas internas, sem runas/trechos inventados e sem transcrever as inscrições menores da capa em HTML ou texto alternativo.
+- Revelação de entrada reaproveita o mecanismo existente `[data-reveal]` (breve, respeita `prefers-reduced-motion` e mantém o conteúdo visível caso o JS falhe). Moldura fina dourada com transição desativada em movimento reduzido.
+- **Verificações executadas:** dimensões exatas `1280×720` e `720×405` (`ffprobe`), revisão visual do WebP gerado, auditoria case-sensitive de referências e textos aprovados (incluindo checagem negativa das inscrições menores), testes de clique/teclado das abas da seção seguinte, resposta HTTP local (`200 OK` nos 20 assets testados + `206 Partial Content` no MP4) e `git diff --check`.
+- **Limitações desta entrega:** a conferência visual renderizada em navegador real (desktop e celular físico/emulado, toque e teclado em tela) segue pendente da sua revisão local (`npx serve .`) antes do commit (`feat: add Sadreen grimoire section`) e do Passo 10 (revisão completa da jornada).
+
 ### Seção “Pelo olhar de Lykev” — 2026-12-17
 
 - Adicionada a seção editorial `#percepcao` (“Pelo olhar de Lykev”) logo após a quarta dobra (`#talus`) e antes de `#previa`, preservando integralmente a hero, o vídeo controlado pela rolagem, os retratos da v0.2.0 e a experiência até a quarta dobra. Renumerados os rótulos editoriais subsequentes (`06`–`08`).

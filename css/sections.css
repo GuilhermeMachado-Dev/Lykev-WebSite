@@ -73,6 +73,11 @@ main{display:block}
 .realm-content .body-copy{margin-top:22px}
 .realm-values{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:26px;padding-top:20px;border-top:1px solid var(--border-gold-soft);font:400 10px var(--font-editorial);letter-spacing:.2em;text-transform:uppercase;color:var(--pale)}
 .realm-caption{font:300 12px/1.6 var(--font-editorial);color:var(--ink-sand);margin-top:22px}
+/* v0.3.0 — Grimório Marcial Sadreen: seção compacta com imagem e texto. */
+.grimoire-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:var(--section-gap);align-items:center}
+.grimoire-copy .body-copy{margin-top:22px;max-width:52ch}
+.grimoire-media{position:relative;margin:0;width:100%;aspect-ratio:16 / 9;overflow:hidden;border:1px solid var(--border-gold-soft);border-radius:3px var(--radius-arch) 3px var(--radius-arch);background:#0c131d}
+.grimoire-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 /* v0.3.0 — Pelo olhar de Lykev: painel único com três seletores. */
 .perception-heading{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--section-gap);align-items:end;margin-bottom:36px}
 .perception-heading .body-copy{max-width:56ch}
@@ -146,6 +151,7 @@ main{display:block}
   .kin-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .bonds-heading{align-items:start;flex-direction:column;gap:20px}
   .bonds-heading .body-copy{max-width:50ch}
+  .grimoire-layout{grid-template-columns:1fr;gap:28px}
   .perception-heading{grid-template-columns:1fr;gap:20px}
   .child-copy{width:45%}
   .child-scene img{object-position:100% center}
@@ -201,6 +207,9 @@ main{display:block}
   .realm-section:before{background:linear-gradient(#05040655,transparent 20%,#050406d1 42%,#050406 68%)}
   .realm-content{margin:0}
   .realm-caption{margin-top:20px}
+  .grimoire-layout{gap:24px}
+  .grimoire-media{order:-1}
+  .grimoire-copy .body-copy{margin-top:18px}
   .perception-heading{margin-bottom:26px}
   .perception-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px}
   .perception-tab{justify-content:center;padding:0 10px;gap:7px;font-size:10px;letter-spacing:.1em}
