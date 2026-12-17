@@ -51,8 +51,10 @@ A abertura mantém uma cena `sticky` enquanto a rolagem controla o quadro do ví
 | `rawarch/LivroLykev.mp4` | Original configurado como alternativa. |
 | `rawarch/lykev-capa.jpg`, `rawarch/inicial.png` | Capa/poster e imagem de contingência. |
 | `rawarch/talus.png` | Paisagem da abertura. |
-| `media/lykev-infancia.webp` | Ilustração infantil na seção Lykev. |
-| `media/talus-atmosfera.webp` | Paisagem ilustrativa na seção Talus. |
+| `media/retratos/*-{360,720}.webp` | Cinco retratos aprovados, em 3:4, na seção Lykev e nos quatro cartões de vínculos; seleção responsiva por `srcset`. |
+| `retratos/*.jpg` | Originais aprovados, preservados; não são carregados pelo site. |
+| `media/lykev-infancia.webp` | Ilustração infantil anterior, preservada como histórico. |
+| `media/talus-atmosfera.webp` | Paisagem ilustrativa na seção Talus e fundo decorativo da seção Lykev. |
 
 `media/lykev-scrub-1080.mp4`, `media/lykev-scrub-720.mp4`, `media/lykev-first.jpg` e `media/lykev-last.jpg` são alternativas preservadas, não configuradas como mídia principal. `rawarch/` também guarda outras versões e referências; `entrega/` guarda originais e proposta da ilustração. A troca de capa deve considerar vídeo, poster, quadros e contornos em conjunto.
 

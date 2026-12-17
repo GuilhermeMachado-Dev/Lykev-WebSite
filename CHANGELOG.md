@@ -2,6 +2,33 @@
 
 As alterações relevantes serão registradas por versão. A versão 0.1.0 estabelece o estado existente como referência; não representa uma publicação ou tag Git automaticamente.
 
+## [0.2.0] — Em desenvolvimento
+
+### Retratos e refinamento editorial — 2026-12-16
+
+- Substituídas as iniciais de Maximus, Irgati, Aretha e Interka pelos retratos aprovados. Lykev utiliza seu retrato na seção existente, sem criar outro cartão ou seção. A paisagem local de Talus passa a compor o fundo desse bloco; a ilustração infantil anterior permanece preservada.
+- Criadas dez cópias WebP locais em `media/retratos/`: 360×480 e 720×960 para cada personagem, qualidade 87. Total: 700.280 bytes; arquivos individuais entre 30.874 e 142.764 bytes. Os cinco JPEG originais de 2720×1530 em `retratos/` permanecem intactos, com SHA-256 conferido.
+- Recortes individuais 3:4 de 1146×1528 px, com origem vertical em 0 e origem horizontal em: Maximus 800, Irgati 760, Aretha 660, Interka 800 e Lykev 750 px. Preservados cabelo, olhos e queixo; sem esticar, gerar ou retocar os personagens.
+- Molduras finas douradas, degradê restrito à parte inferior das imagens e revelação pelo mecanismo existente. Nomes, funções e descrições permanecem em HTML abaixo dos retratos, disponíveis sem hover. Textos aprovados preservados integralmente, incluindo a biografia.
+- Ajustados peso de leitura, largura de linha e entrelinha da biografia; hierarquia e espaçamentos dos cartões adaptados para quatro colunas no desktop e duas no celular de 360/390 px. Abaixo de 360 px, uma coluna.
+- Imagens com dimensões explícitas, `aspect-ratio`, `srcset`, `sizes`, `loading="lazy"`, decodificação assíncrona e descrições alternativas. Movimento reduzido respeitado. Nenhuma URL privada ou dependência de Drive.
+- Preservados a hero, capa, vídeo, scripts de rolagem, paleta, famílias tipográficas e partículas existentes. Corrigido o conflito entre a revelação e o alinhamento vertical do novo retrato de Lykev.
+- Arquivos: `index.html`, dez WebP em `media/retratos/`, tabela de mídia do `README.md`, este changelog e capturas em `previews-lykev/retratos/`.
+
+### Verificações desta entrega
+
+- Chrome headless, servido por HTTP local com suporte a byte ranges: retratos em 1440, 1024, 768, 390 e 360 px. Conferidos carregamento dos cinco arquivos locais, dimensões, proporção 3:4, textos no fluxo, ausência de sobreposição entre retrato e texto de Lykev e ausência de rolagem horizontal. Revisadas capturas de desktop e celular, incluindo os dois pares de cartões.
+- Executada a suíte de regressão existente em 1440, 390, 320 px com movimento reduzido e 768 px com CDN bloqueada: avanço do vídeo até aproximadamente 4,35 s, retorno ao início, quadro final acima de 14,9 s, navegação/foco, diálogos de aquisição e prévia, Escape, retorno ao topo, reflexo dos cartões e alternativa nativa sem GSAP. Todas as verificações passaram.
+- Conferido o modo de movimento reduzido dos novos retratos. Nenhum erro de JavaScript ou resposta HTTP local de erro nas execuções. Comparação com a implementação inicial confirmou os scripts, HTML da hero, parágrafos aprovados e conteúdo da biografia inalterados.
+- `git diff --check` sem erros de whitespace. Capturas são evidência visual, não substituem testes em aparelhos reais. Os scripts de automação utilizados são auxiliares locais em diretório temporário, sem nova dependência de execução para o site.
+
+### Pendências da v0.2.0
+
+- Esta entrega cobre os retratos e o refinamento editorial solicitado; **a v0.2.0 não está declarada concluída, publicada ou integrada**.
+- Configurar checkout real e disponibilizar trecho de leitura aprovado; confirmar título provisório e capa final. Contatos oficiais continuam dependentes de material do autor.
+- Validar Safari/Firefox e aparelhos reais, especialmente desempenho do vídeo de aproximadamente 27,3 MB e redes lentas. Não foi executada auditoria integral de acessibilidade nem medição de desempenho em dispositivos físicos.
+- Revisão final e aprovação do autor antes da integração à branch principal, conforme `rawarch/AGENTS.md`. Nenhum merge, publicação ou tag foi realizado.
+
 ## [0.1.0] — 2026-12-16
 
 ### Base existente

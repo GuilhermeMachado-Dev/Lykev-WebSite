@@ -880,6 +880,69 @@
     @media (prefers-reduced-motion:reduce) {
       .reading-dust { display: none; }
     }
+    /* v0.2.0 — Retratos aprovados: quadros 3:4 e legendas no fluxo.
+       Os originais são preservados em retratos/. Nenhum conteúdo depende de hover. */
+    .kin-card { padding:0; display:flex; flex-direction:column; }
+    .kin-portrait, .child-portrait {
+      margin:0; aspect-ratio:3 / 4; overflow:hidden; position:relative;
+      background:#11151c; border-bottom:1px solid var(--border-gold-soft);
+    }
+    .kin-portrait { flex:none; border-radius:3px 10px 0 0; }
+    .kin-portrait img, .child-portrait img {
+      display:block; width:100%; height:100%; object-fit:contain;
+    }
+    .kin-portrait::after, .child-portrait::after {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      border:1px solid #eac08424;
+      background:linear-gradient(180deg,transparent 78%,#05040638);
+      transition:border-color .5s var(--ease-quart);
+    }
+    .kin-copy { padding:22px 20px 26px; }
+    .kin-copy .label { min-height:1.5em; font-weight:500; }
+    .kin-copy h3 { font-size:clamp(26px,2.1vw,32px); letter-spacing:-.015em; }
+    .kin-copy > p:not(.label) { font-weight:400; color:var(--ink-sand); }
+    .child-portrait {
+      position:absolute; z-index:2; right:calc(var(--margin) + 3vw); top:50%;
+      transform:translateY(-50%); width:clamp(250px,30vw,420px);
+      border:1px solid var(--border-gold-soft); border-radius:3px 12px 3px 12px;
+      box-shadow:0 24px 70px #0005,0 0 45px #e8b25a06;
+    }
+    .child-scene img { opacity:.6; object-position:center; }
+    .child-copy { width:46%; max-width:650px; }
+    .author-copy .body-copy {
+      max-width:46ch; color:var(--ink-bone); font-weight:400; line-height:1.75;
+    }
+    .author-copy .body-copy p + p { margin-top:1em; }
+    @media (hover:hover) and (pointer:fine) {
+      .kin-card:hover .kin-portrait::after { border-color:#eac08466; }
+    }
+    @media (max-width:1000px) and (min-width:651px) {
+      .child-portrait { width:32vw; right:var(--margin); }
+      .kin-copy h3 { font-size:30px; }
+    }
+    @media (max-width:650px) {
+      .child-portrait {
+        position:relative; top:auto; right:auto; transform:none;
+        width:min(80%,260px); margin:0 auto 30px;
+      }
+      .child-copy { width:100%; margin-top:0; }
+      .child-scene { inset:0; height:auto; }
+      .child-section:before { background:linear-gradient(180deg,#05040655,#050406d9 70%,#050406); }
+      .kin-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 14px; }
+      .kin-card { display:flex; padding:0; gap:0; }
+      .kin-copy { padding:16px 12px 20px; }
+      .kin-copy .label { font-size:11px; letter-spacing:.08em; }
+      .kin-copy h3 { font-size:25px; margin:8px 0 12px; min-height:2.3em; }
+      .kin-copy > p:not(.label) { font-size:15px; line-height:1.65; }
+      .author-copy .body-copy { font-size:16.5px; line-height:1.72; }
+    }
+    @media (max-width:359px) {
+      .kin-grid { grid-template-columns:1fr; }
+      .kin-copy h3 { min-height:0; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .kin-portrait::after, .child-portrait::after { transition:none; }
+    }
   </style>
   <script>
     // A mesma consulta governa o layout e o percurso. Celulares deitados usam a composição larga.
@@ -1048,9 +1111,12 @@
       </div>
     </section>
 
-    <!-- Arte infantil aprovada pelo autor nesta conversa. A prancha técnica não é usada como arte final. -->
+    <!-- Retrato aprovado pelo autor, sem duplicar a apresentação do personagem. -->
     <section class="child-section" id="lykev" aria-labelledby="child-title">
-      <picture class="child-scene"><img src="media/lykev-infancia.webp" alt="Ilustração de Lykev criança, de olhos verdes e cabelo escuro ondulado, com machado e escudo de madeira diante de montanhas ao entardecer." width="1774" height="887" loading="lazy" decoding="async"></picture>
+      <picture class="child-scene"><img src="media/talus-atmosfera.webp" alt="" width="1440" height="810" loading="lazy" decoding="async"></picture>
+      <figure class="child-portrait" data-reveal>
+        <img src="media/retratos/lykev-720.webp" srcset="media/retratos/lykev-360.webp 360w, media/retratos/lykev-720.webp 720w" sizes="(max-width: 650px) 260px, (max-width: 1000px) 32vw, 420px" alt="Retrato aprovado de Lykev Sadreen" width="720" height="960" loading="lazy" decoding="async">
+      </figure>
       <div class="child-copy" data-reveal>
         <p class="section-label"><span>02</span> Conheça Lykev</p>
         <h2 class="section-heading" id="child-title">Um olhar atento.<br><em>Um lugar no mundo.</em></h2>
@@ -1070,10 +1136,10 @@
           <p class="body-copy" data-reveal>Entre o lar e as primeiras amizades, os vínculos que fazem parte da formação de Lykev.</p>
         </header>
         <div class="kin-grid">
-          <article class="kin-card" data-reveal><span class="kin-mark" aria-hidden="true">M</span><p class="label">Pai &nbsp;·&nbsp; General</p><h3>Maximus Sadreen</h3><p>General de Marglum e mestre de Lykev. Ensina com disciplina e atenção, sem deixar de participar da vida e das brincadeiras do filho.</p></article>
-          <article class="kin-card" data-reveal style="--delay:80ms"><span class="kin-mark" aria-hidden="true">I</span><p class="label">Mãe &nbsp;·&nbsp; Ferreira</p><h3>Irgati</h3><p>Na forja e em casa, compartilha o que sabe com paciência. Seu carinho torna o cotidiano um espaço de aprendizado e acolhimento.</p></article>
-          <article class="kin-card" data-reveal style="--delay:160ms"><span class="kin-mark" aria-hidden="true">A</span><p class="label">Amizade</p><h3>Aretha</h3><p>Na escola, permanece ao lado de Lykev e o defende quando outras crianças o rejeitam. Uma amizade que oferece confiança e companhia.</p></article>
-          <article class="kin-card" data-reveal style="--delay:240ms"><span class="kin-mark" aria-hidden="true">I</span><p class="label">Amizade</p><h3>Interka</h3><p>Seu amigo mais próximo no Feudo Sadreen. Brincalhão e curioso, compartilha a rotina e as descobertas da infância com Lykev.</p></article>
+          <article class="kin-card" data-reveal><figure class="kin-portrait"><img src="media/retratos/maximus-720.webp" srcset="media/retratos/maximus-360.webp 360w, media/retratos/maximus-720.webp 720w" sizes="(max-width: 359px) calc(100vw - 48px), (max-width: 650px) calc((100vw - 62px) / 2), (max-width: 1000px) 44vw, (max-width: 1600px) 22vw, 360px" alt="Retrato aprovado de Maximus Sadreen" width="720" height="960" loading="lazy" decoding="async"></figure><div class="kin-copy"><p class="label">Pai &nbsp;·&nbsp; General</p><h3>Maximus Sadreen</h3><p>General de Marglum e mestre de Lykev. Ensina com disciplina e atenção, sem deixar de participar da vida e das brincadeiras do filho.</p></div></article>
+          <article class="kin-card" data-reveal style="--delay:80ms"><figure class="kin-portrait"><img src="media/retratos/irgati-720.webp" srcset="media/retratos/irgati-360.webp 360w, media/retratos/irgati-720.webp 720w" sizes="(max-width: 359px) calc(100vw - 48px), (max-width: 650px) calc((100vw - 62px) / 2), (max-width: 1000px) 44vw, (max-width: 1600px) 22vw, 360px" alt="Retrato aprovado de Irgati" width="720" height="960" loading="lazy" decoding="async"></figure><div class="kin-copy"><p class="label">Mãe &nbsp;·&nbsp; Ferreira</p><h3>Irgati</h3><p>Na forja e em casa, compartilha o que sabe com paciência. Seu carinho torna o cotidiano um espaço de aprendizado e acolhimento.</p></div></article>
+          <article class="kin-card" data-reveal style="--delay:160ms"><figure class="kin-portrait"><img src="media/retratos/aretha-720.webp" srcset="media/retratos/aretha-360.webp 360w, media/retratos/aretha-720.webp 720w" sizes="(max-width: 359px) calc(100vw - 48px), (max-width: 650px) calc((100vw - 62px) / 2), (max-width: 1000px) 44vw, (max-width: 1600px) 22vw, 360px" alt="Retrato aprovado de Aretha" width="720" height="960" loading="lazy" decoding="async"></figure><div class="kin-copy"><p class="label">Amizade</p><h3>Aretha</h3><p>Na escola, permanece ao lado de Lykev e o defende quando outras crianças o rejeitam. Uma amizade que oferece confiança e companhia.</p></div></article>
+          <article class="kin-card" data-reveal style="--delay:240ms"><figure class="kin-portrait"><img src="media/retratos/interka-720.webp" srcset="media/retratos/interka-360.webp 360w, media/retratos/interka-720.webp 720w" sizes="(max-width: 359px) calc(100vw - 48px), (max-width: 650px) calc((100vw - 62px) / 2), (max-width: 1000px) 44vw, (max-width: 1600px) 22vw, 360px" alt="Retrato aprovado de Interka" width="720" height="960" loading="lazy" decoding="async"></figure><div class="kin-copy"><p class="label">Amizade</p><h3>Interka</h3><p>Seu amigo mais próximo no Feudo Sadreen. Brincalhão e curioso, compartilha a rotina e as descobertas da infância com Lykev.</p></div></article>
         </div>
       </div>
     </section>
