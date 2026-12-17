@@ -4,6 +4,15 @@ As alterações relevantes serão registradas por versão. A versão 0.1.0 estab
 
 ## [0.2.0] — Em desenvolvimento
 
+### Organização estrutural e modularização — 2026-12-16
+
+- Branch dedicada `refactor/organizacao` criada a partir de `develop` (preservando todo o estado anterior na branch `develop`).
+- Removidos diretórios e arquivos obsoletos/não utilizados em produção: `previews-lykev/` (110 capturas), `entrega/`, backups `.bak`, variantes HTML antigas (`index2.html`, `index.aetheris.html`), mídias duplicadas de `rawarch/` e `media/`, catálogos redundantes de `Assets/` e os originais não servidos de `retratos/` (preservados no histórico Git).
+- Consolidada a estrutura profissional em minúsculas e `kebab-case`: `assets/fonts/` (incluindo as 3 fontes antes espalhadas em `Assets/` e suas licenças OFL em `assets/fonts/licenses/`), `assets/images/` (com `talus-hero.webp` e `capa-fallback.webp` convertidos para WebP, economizando ~3,5 MB), `assets/video/` e `docs/design-system/` (catálogo enxuto e funcional).
+- Movido `AGENTS.md` de `rawarch/AGENTS.md` para a raiz do repositório e criado `.gitignore`.
+- Modularizado `index.html` (de 2.175 para 282 linhas) em cinco folhas de estilo na ordem exata de cascata (`css/tokens.css`, `css/base.css`, `css/hero.css`, `css/sections.css`, `css/theme.css`) e seis scripts (`js/config.js`, `js/layout.js`, `js/book-outlines.js`, `js/particles.js`, `js/ui.js`, `js/hero-video.js`), preservando integralmente o conteúdo narrativo, a hero, o vídeo controlado por rolagem, partículas, retratos e acessibilidade.
+- Validados sintaxe JS (`node --check`), integridade byte a byte dos binários restaurados contra `develop`, auditoria case-sensitive de todas as referências locais (0 ausentes, 0 obsoletas) e teste HTTP local (200 OK para todos os assets e 206 Partial Content para Range do MP4).
+
 ### Retratos e refinamento editorial — 2026-12-16
 
 - Substituídas as iniciais de Maximus, Irgati, Aretha e Interka pelos retratos aprovados. Lykev utiliza seu retrato na seção existente, sem criar outro cartão ou seção. A paisagem local de Talus passa a compor o fundo desse bloco; a ilustração infantil anterior permanece preservada.

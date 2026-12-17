@@ -1,0 +1,21 @@
+# Backups e arquivos temporários
+*.bak
+*.tmp
+*.orig
+*~
+
+# Capturas de QA / previews locais
+previews/
+previews-lykev/
+screenshots/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs e dependências locais (caso adicionadas no futuro)
+*.log
+node_modules/
