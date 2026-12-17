@@ -2,7 +2,19 @@
 
 As alterações relevantes serão registradas por versão. A versão 0.1.0 estabelece o estado existente como referência; não representa uma publicação ou tag Git automaticamente.
 
-## [0.3.0] — Em desenvolvimento (`feature/story-immersion`)
+## [0.3.0] — 2026-12-17
+
+### Revisão completa da jornada — 2026-12-17
+
+- Revisada a v0.3.0 completa na branch `feature/story-immersion` sem ampliação de escopo. Confirmado via `git diff` contra `develop` que `css/hero.css`, `css/base.css`, `css/tokens.css`, `js/config.js`, `js/layout.js`, `js/book-outlines.js`, `js/particles.js`, `assets/images/retratos/` e `assets/video/` permanecem inalterados.
+- **Correções aplicadas na revisão:**
+  - Ajustada a largura máxima de `.perception-panel` para `880 px` (melhor enquadramento vertical em telas `1366×768`), mantidos os três botões em linha única em `360 px` (empilhamento apenas abaixo de `340 px`) e elevada a altura mínima de `.perception-caption` no celular para `136 px`, eliminando uma variação de `13 px` detectada em `390 px`.
+  - Reposicionados os `<script defer>` locais (`book-outlines.js`, `particles.js`, `ui.js`, `hero-video.js`) antes dos scripts da CDN do GSAP em `index.html`, garantindo ativação imediata das abas, diálogos e `prefers-reduced-motion` sem depender do tempo de resposta da CDN (preservando o upgrade automático do GSAP no evento `load`).
+- **Verificações executadas (Chrome headless via CDP sobre servidor HTTP local com suporte a `Range`):**
+  - Viewports `1366×820`, `768×1024`, `390×844` e `360×800`: **0 erros de JS**, **0 erros de console**, **0 HTTP 404**, **0 rolagem horizontal** e **0 px de salto vertical** ao alternar entre Alegria, Afeto e Surpresa (`[705,705,705]`, `[586,586,586]`, `[398,398,398]` e `[381,381,381]`).
+  - Hero e vídeo de rolagem preservados (`duration = 15 s`, avanço validado até `4,27 s` com pintura no `<canvas>`), 5 retratos da v0.2.0 carregados sem erros, Grimório fechado sem controle de abertura (lado a lado em `1366 px` e empilhado em `768`/`390`/`360 px`), prévia e aquisição acessíveis via `.chapter-nav` e diálogos abrindo/fechando normalmente.
+  - Teclado (`ArrowRight`, `End`, `Home` com foco e painéis sincronizados), `prefers-reduced-motion: reduce` (`hero.static`, `opacity: 1`, `animationName: none`) e leitura com JavaScript desabilitado (`opacity: 1`, estado inicial Alegria visível) aprovados; capturas inspecionadas visualmente em `1366` e `360 px`.
+- **Pendências remanescentes:** validação em dispositivos físicos (toque real), Safari/Firefox e aprovação final do autor antes do encerramento da v0.3.0 (nenhuma publicação, merge ou tag criada).
 
 ### Seção “Grimório Marcial Sadreen” — 2026-12-17
 

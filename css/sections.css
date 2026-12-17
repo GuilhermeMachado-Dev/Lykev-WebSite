@@ -81,7 +81,7 @@ main{display:block}
 /* v0.3.0 — Pelo olhar de Lykev: painel único com três seletores. */
 .perception-heading{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--section-gap);align-items:end;margin-bottom:36px}
 .perception-heading .body-copy{max-width:56ch}
-.perception-panel{max-width:1040px;margin-inline:auto;overflow:hidden;border:1px solid var(--border-hair);border-top-color:var(--border-gold-soft);border-radius:var(--radius-arch);background:linear-gradient(155deg,#121017cc,#08070bf2 60%,#060508)}
+.perception-panel{max-width:880px;margin-inline:auto;overflow:hidden;border:1px solid var(--border-hair);border-top-color:var(--border-gold-soft);border-radius:var(--radius-arch);background:linear-gradient(155deg,#121017cc,#08070bf2 60%,#060508)}
 .perception-controls{display:flex;flex-wrap:wrap;gap:10px;padding:18px 22px;border-bottom:1px solid var(--border-hair)}
 .perception-tab{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid var(--border-hair);border-radius:var(--radius-pill);font:400 12px/1 var(--font-editorial);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-sand);transition:border-color .35s,background .35s,color .35s}
 .perception-dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--tone-color,var(--gold));opacity:.75;transition:transform .35s var(--ease-quart),opacity .35s,box-shadow .35s}
@@ -211,11 +211,11 @@ main{display:block}
   .grimoire-media{order:-1}
   .grimoire-copy .body-copy{margin-top:18px}
   .perception-heading{margin-bottom:26px}
-  .perception-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px}
-  .perception-tab{justify-content:center;padding:0 10px;gap:7px;font-size:10px;letter-spacing:.1em}
-  .perception-tab::after{left:12px;right:12px}
-  .perception-caption{min-height:126px;padding:18px 18px 20px}
-  .perception-text{font-size:15.5px;line-height:1.62}
+  .perception-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px}
+  .perception-tab{justify-content:center;padding:0 8px;gap:6px;font-size:10px;letter-spacing:.08em}
+  .perception-tab::after{left:10px;right:10px}
+  .perception-caption{min-height:136px;padding:16px 16px 18px}
+  .perception-text{font-size:15px;line-height:1.6}
   .preview-sheet{display:flex;justify-content:flex-start;align-items:center;gap:20px;max-width:none;aspect-ratio:auto;min-height:108px;padding:24px}
   .preview-sheet svg{width:44px}
   .preview-sheet .label{position:static;font-size:8px;line-height:1.6;letter-spacing:.15em;max-width:24ch}
@@ -247,6 +247,8 @@ main{display:block}
   .kin-card p{grid-column:2}
   .kin-card .label{font-size:11px}
   .kin-card h3{margin-top:5px}
+}
+@media(max-width:339px){
   .perception-controls{grid-template-columns:1fr}
   .perception-tab{justify-content:flex-start;padding:0 16px;font-size:11px;letter-spacing:.13em}
 }
